@@ -87,6 +87,12 @@ Plans:
 
 **Rationale:** Dependencies inform timeline and reveal blockers. This view is critical for CEO/COO planning discussions. Research emphasizes concrete naming (actual feature names, not generic labels) and labeled arrows.
 
+**Plans:** 2 plans
+
+Plans:
+- [ ] 03-01-PLAN.md - Layer dependency overview + DEPENDS ON blocker diagram
+- [ ] 03-02-PLAN.md - FEEDS INTO enabler diagram + build script Mermaid support
+
 ---
 
 ### Phase 4: Revenue Visualization
@@ -135,7 +141,7 @@ Plans:
 |-------|------|--------|--------------|
 | 1 | Foundation & Tooling | Complete | CORE-02, CORE-03, CORE-04 |
 | 2 | Primary Hierarchy View | Complete | HIER-01, HIER-02, HIER-03, HIER-04 |
-| 3 | Dependency & Flow Diagrams | Pending | DEP-01, DEP-02, DEP-03, DEP-04, DEP-05 |
+| 3 | Dependency & Flow Diagrams | Planned | DEP-01, DEP-02, DEP-03, DEP-04, DEP-05 |
 | 4 | Revenue Visualization | Pending | REV-01, REV-02, REV-03 |
 | 5 | Polish & Export | Pending | CORE-01 |
 
@@ -167,4 +173,5 @@ Plans:
 ---
 *Roadmap created: 2026-01-29*
 *Phase 2 completed: 2026-01-29*
-*Next: `/gsd:plan-phase 3`*
+*Phase 3 planned: 2026-01-29*
+*Next: `/gsd:execute-phase 3`*
