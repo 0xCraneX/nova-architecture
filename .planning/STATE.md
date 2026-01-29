@@ -4,22 +4,22 @@
 
 **Core Value:** Make Nova's 8-layer architecture understandable at a glance with drill-down capability
 
-**Current Focus:** Phase 3.1 - Interactive Dependency Explorer (PIVOTED TO EXCALIDRAW)
+**Current Focus:** Phase 3.1 - Interactive Dependency Explorer (PIVOTED TO EXCALIDRAW TREE)
 
 ## Current Position
 
 **Phase:** 3.1 of 6 (Interactive Dependency Explorer)
-**Plan:** 1 of 2 (03.1-03 complete)
-**Status:** In progress - Excalidraw diagram created
-**Last activity:** 2026-01-29 - Completed 03.1-03-PLAN.md (Architecture Diagram)
+**Plan:** 1 of 2 (03.1-03 complete - tree diagrams created)
+**Status:** In progress - Tree diagrams created, ready for polish
+**Last activity:** 2026-01-29 - Recreated diagrams as top-down tree layout
 
 **Progress:** [#######...] 70%
 
 ### Phase Goal
-Create clean, professional Excalidraw diagram combining hierarchy and dependencies in single visual.
+Create clean, professional Excalidraw tree diagrams showing hierarchy and dependencies.
 
 ### Success Criteria
-1. [x] Single Excalidraw file with full architecture (INT-01)
+1. [x] Excalidraw files with full architecture (INT-01)
 2. [x] All 8 layers visually grouped with features (INT-02)
 3. [x] DEPENDS ON/BLOCKED BY shown as arrows (INT-03)
 4. [x] FEEDS INTO shown as arrows (INT-04)
@@ -32,7 +32,7 @@ Create clean, professional Excalidraw diagram combining hierarchy and dependenci
 | Phases Completed | 3/6 |
 | Requirements Completed | 18/21 |
 | Plans Executed | 6 |
-| Blockers Encountered | 1 (Cytoscape layout - pivoted) |
+| Blockers Encountered | 2 (Cytoscape layout, swim-lane layout) |
 
 ## Accumulated Context
 
@@ -53,7 +53,9 @@ Create clean, professional Excalidraw diagram combining hierarchy and dependenci
 | LR flowchart for value chains | Left-to-right for enabler -> enabled readability | 03 |
 | Pivot from Cytoscape.js to Excalidraw | Cytoscape layout algorithms produced messy results; Excalidraw gives full control | 03.1 |
 | Add .excalidraw to gitignore exceptions | Primary deliverable should be version controlled | 03.1 |
-| Node.js script for arrow generation | Programmatic arrow generation more reliable than manual JSON editing | 03.1 |
+| Node.js script for diagram generation | Programmatic generation more reliable than manual JSON editing | 03.1 |
+| Top-down tree layout (not swim-lane) | User rejected swim-lane, wanted mindmap-style tree | 03.1 |
+| Two diagrams (clean + deps) | Clean hierarchy for presentations, deps version for analysis | 03.1 |
 
 ### Technical Notes
 
@@ -63,7 +65,10 @@ Create clean, professional Excalidraw diagram combining hierarchy and dependenci
 - ApexCharts or Excalidraw for revenue heatmaps (decision point in Phase 4)
 - Source markdown in source/ directory
 - Generated outputs in output/ directory
-- Interactive explorer: output/nova-architecture-diagram.excalidraw (111KB, 172 elements)
+- **Tree diagrams:**
+  - output/nova-tree.excalidraw (192 elements) - clean hierarchy
+  - output/nova-tree-deps.excalidraw (226 elements) - with dependency arrows
+- **Generator script:** scripts/generate-tree.cjs
 - Build script at scripts/build.ps1 requires markmap-cli: `npm install -g markmap-cli`
 - Mermaid export requires: `npm install -g @mermaid-js/mermaid-cli`
 - Build pipeline validated and working
@@ -73,7 +78,6 @@ Create clean, professional Excalidraw diagram combining hierarchy and dependenci
 - Mermaid config via YAML frontmatter (theme, flowchart curve, spacing)
 - classDef naming convention: blocked, external, live, layer, enabler, multiplier
 - Dependency diagrams: source/deps-overview.md, deps-depends-on.md, deps-feeds-into.md
-- Excalidraw diagram: 8 layer containers, 50+ features, 34 dependency arrows
 
 ### Roadmap Evolution
 
@@ -81,6 +85,7 @@ Create clean, professional Excalidraw diagram combining hierarchy and dependenci
   - Reason: Combine hierarchy + dependencies into single visual
   - User request: "one big chart with clicking"
   - PIVOTED: Cytoscape.js produced messy layouts -> switching to Excalidraw
+  - PIVOTED AGAIN: Swim-lane layout rejected -> top-down tree layout
   - Excalidraw gives full manual control over positioning
 
 ### TODOs
@@ -94,7 +99,7 @@ Create clean, professional Excalidraw diagram combining hierarchy and dependenci
 - [x] Execute Phase 3 Plan 02 (FEEDS INTO flows + build script update)
 - [x] Discuss Phase 3.1 (Excalidraw approach)
 - [x] Plan Phase 3.1 (Excalidraw diagram) - 2 plans created
-- [x] Execute Phase 3.1 Plan 03 (Architecture diagram with dependencies)
+- [x] Execute Phase 3.1 Plan 03 (Tree diagrams with dependencies)
 - [ ] Execute Phase 3.1 Plan 04 (Polish and export)
 - [ ] Plan Phase 4 (Revenue heatmaps)
 - [ ] Execute Phase 4
@@ -107,12 +112,12 @@ Create clean, professional Excalidraw diagram combining hierarchy and dependenci
 
 ### Last Session
 **Date:** 2026-01-29
-**Completed:** Executed 03.1-03-PLAN.md (Complete Excalidraw Architecture Diagram)
+**Completed:** Recreated Excalidraw diagrams as top-down tree layout
 **Stopped at:** Ready for 03.1-04 (Polish and Export)
 
 ### Next Session
 **Resume with:** Execute 03.1-04-PLAN.md
-**Context needed:** None - Excalidraw diagram exists and is complete
+**Context needed:** None - Tree diagrams exist and are complete
 
 ---
 *State initialized: 2026-01-29*
