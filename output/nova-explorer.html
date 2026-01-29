@@ -347,6 +347,14 @@
             <button id="filter-enablers" class="filter-btn">Enablers</button>
             <button id="filter-revenue" class="filter-btn">Revenue</button>
         </div>
+        <div class="export-group" style="margin-bottom: 10px; display: flex; gap: 8px;">
+          <button id="export-png" class="filter-btn" style="background: #27ae60; color: white; border-color: #27ae60;">
+            Export PNG
+          </button>
+          <button id="export-svg" class="filter-btn" style="background: #3498db; color: white; border-color: #3498db;">
+            Export SVG
+          </button>
+        </div>
         <p style="margin-top: 10px;">Click any node to explore dependencies:</p>
         <p style="margin-top: 8px;">
             <strong style="color: #e74c3c;">Red highlight</strong> = What blocks this<br>
@@ -1083,6 +1091,34 @@
             // Toggle revenue legend visibility
             document.getElementById('revenue-legend').style.display = revenueMode ? 'block' : 'none';
             infoPanel.style.display = 'none';
+        });
+
+        // PNG Export - High resolution for presentations
+        document.getElementById('export-png').addEventListener('click', async function() {
+          try {
+            // Clear any highlights before export
+            cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight');
+
+            const blob = await cy.png({
+              output: 'blob-promise',
+              scale: 2,              // 2x for retina/4K quality
+              bg: '#ffffff',         // White background for presentations
+              full: true             // Entire graph
+            });
+
+            // Create download link
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'nova-architecture-' + new Date().toISOString().slice(0,10) + '.png';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+          } catch (err) {
+            console.error('PNG export failed:', err);
+            alert('PNG export failed. See console for details.');
+          }
         });
 
         // Node tap handler (for feature nodes)
