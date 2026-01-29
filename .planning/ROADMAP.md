@@ -2,7 +2,7 @@
 
 **Created:** 2026-01-29
 **Depth:** Standard
-**Phases:** 5
+**Phases:** 6 (includes 1 inserted)
 **Coverage:** 16/16 requirements mapped
 
 ## Overview
@@ -95,6 +95,36 @@ Plans:
 
 ---
 
+### Phase 3.1: Interactive Dependency Explorer (INSERTED)
+
+**Goal:** Create a single interactive HTML visualization combining hierarchy and dependencies with click-to-explore behavior.
+
+**Dependencies:** Phase 3 (uses hierarchy and dependency data)
+
+**Requirements:**
+- INT-01: Single HTML file with embedded visualization (no build step to view)
+- INT-02: Hierarchy tree with all 8 layers and features
+- INT-03: Click node to highlight its dependencies (DEPENDS ON, BLOCKED BY)
+- INT-04: Click node to highlight what it enables (FEEDS INTO)
+- INT-05: Toggle filters for relationship types (blockers, enablers, all)
+
+**Success Criteria:**
+1. User can open single HTML file in browser and see full architecture
+2. User can click any feature node and see its blockers highlighted
+3. User can click any feature node and see what it enables highlighted
+4. User can toggle between showing blockers only, enablers only, or all relationships
+5. Blocked features visually distinct (red), external dependencies visually distinct (gray/dashed)
+
+**Rationale:** Combines the hierarchy (Phase 2) and dependency diagrams (Phase 3) into one interactive experience. Eliminates need to switch between 4 separate files. Better for CEO/COO exploration.
+
+**Plans:** 2 plans
+
+Plans:
+- [ ] 03.1-01-PLAN.md - Core interactive explorer with Cytoscape.js and click-to-highlight
+- [ ] 03.1-02-PLAN.md - Filter toggles and user verification checkpoint
+
+---
+
 ### Phase 4: Revenue Visualization
 
 **Goal:** Display revenue potential hierarchy with visual emphasis from $$$$$ to $.
@@ -142,6 +172,7 @@ Plans:
 | 1 | Foundation & Tooling | Complete | CORE-02, CORE-03, CORE-04 |
 | 2 | Primary Hierarchy View | Complete | HIER-01, HIER-02, HIER-03, HIER-04 |
 | 3 | Dependency & Flow Diagrams | Complete | DEP-01, DEP-02, DEP-03, DEP-04, DEP-05 |
+| 3.1 | Interactive Dependency Explorer | Planned | INT-01, INT-02, INT-03, INT-04, INT-05 |
 | 4 | Revenue Visualization | Pending | REV-01, REV-02, REV-03 |
 | 5 | Polish & Export | Pending | CORE-01 |
 
@@ -162,6 +193,11 @@ Plans:
 | DEP-03 | 3 | Feature-level FEEDS INTO relationships |
 | DEP-04 | 3 | Blocker highlighting |
 | DEP-05 | 3 | Mermaid-based for version control |
+| INT-01 | 3.1 | Single HTML file with embedded visualization |
+| INT-02 | 3.1 | Hierarchy tree with all 8 layers |
+| INT-03 | 3.1 | Click to highlight dependencies |
+| INT-04 | 3.1 | Click to highlight what it enables |
+| INT-05 | 3.1 | Toggle filters for relationship types |
 | REV-01 | 4 | Color-coded emphasis $$$$$ to $ |
 | REV-02 | 4 | Summary table ranking by revenue |
 | REV-03 | 4 | Visual distinction live/planned/blocked |
@@ -174,4 +210,6 @@ Plans:
 *Roadmap created: 2026-01-29*
 *Phase 2 completed: 2026-01-29*
 *Phase 3 completed: 2026-01-29*
-*Next: `/gsd:discuss-phase 4` or `/gsd:plan-phase 4`*
+*Phase 3.1 inserted: 2026-01-29 — Interactive Dependency Explorer*
+*Phase 3.1 planned: 2026-01-29 — 2 plans in 2 waves*
+*Next: `/gsd:execute-phase 3.1`*
