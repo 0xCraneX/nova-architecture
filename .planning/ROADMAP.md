@@ -117,10 +117,11 @@ Plans:
 
 **Rationale:** Cytoscape.js layout algorithms produced messy results. Excalidraw provides full control over positioning, clean professional aesthetic, and easy updates via Claude. Better for CEO/COO presentations.
 
-**Plans:** TBD (needs planning)
+**Plans:** 2 plans
 
 Plans:
-- [ ] TBD - Excalidraw diagram creation
+- [ ] 03.1-03-PLAN.md - Create Excalidraw diagram with 8-layer hierarchy and dependency arrows
+- [ ] 03.1-04-PLAN.md - User verification checkpoint
 
 ---
 
