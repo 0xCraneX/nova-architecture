@@ -120,8 +120,10 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 03.1-03-PLAN.md - Create Excalidraw diagram with 8-layer hierarchy and dependency arrows
-- [ ] 03.1-04-PLAN.md - User verification checkpoint
+- [x] 03.1-01-PLAN.md - Cytoscape.js interactive explorer
+- [x] 03.1-02-PLAN.md - Filter toggle controls
+- [x] 03.1-03-PLAN.md - Excalidraw tree diagrams
+- [x] 03.1-04-PLAN.md - User verification checkpoint
 
 ---
 
@@ -172,7 +174,7 @@ Plans:
 | 1 | Foundation & Tooling | Complete | CORE-02, CORE-03, CORE-04 |
 | 2 | Primary Hierarchy View | Complete | HIER-01, HIER-02, HIER-03, HIER-04 |
 | 3 | Dependency & Flow Diagrams | Complete | DEP-01, DEP-02, DEP-03, DEP-04, DEP-05 |
-| 3.1 | Interactive Dependency Explorer | Planned | INT-01, INT-02, INT-03, INT-04, INT-05 |
+| 3.1 | Interactive Dependency Explorer | Complete | INT-01, INT-02, INT-03, INT-04, INT-05 |
 | 4 | Revenue Visualization | Pending | REV-01, REV-02, REV-03 |
 | 5 | Polish & Export | Pending | CORE-01 |
 

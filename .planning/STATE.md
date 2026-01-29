@@ -4,35 +4,33 @@
 
 **Core Value:** Make Nova's 8-layer architecture understandable at a glance with drill-down capability
 
-**Current Focus:** Phase 3.1 - Interactive Dependency Explorer (PIVOTED TO EXCALIDRAW TREE)
+**Current Focus:** Phase 4 - Revenue Visualization (Cytoscape enhancement)
 
 ## Current Position
 
-**Phase:** 3.1 of 6 (Interactive Dependency Explorer)
-**Plan:** 1 of 2 (03.1-03 complete - tree diagrams created)
-**Status:** In progress - Tree diagrams created, ready for polish
-**Last activity:** 2026-01-29 - Recreated diagrams as top-down tree layout
+**Phase:** 4 of 6 (Revenue Visualization)
+**Plan:** 0 of ? (not yet planned)
+**Status:** Ready to plan
+**Last activity:** 2026-01-29 - Completed Phase 3.1, approved Cytoscape explorer
 
-**Progress:** [#######...] 70%
+**Progress:** [########..] 80%
 
 ### Phase Goal
-Create clean, professional Excalidraw tree diagrams showing hierarchy and dependencies.
+Display revenue potential with visual emphasis from $$$$$ (hot) to $ (cool).
 
 ### Success Criteria
-1. [x] Excalidraw files with full architecture (INT-01)
-2. [x] All 8 layers visually grouped with features (INT-02)
-3. [x] DEPENDS ON/BLOCKED BY shown as arrows (INT-03)
-4. [x] FEEDS INTO shown as arrows (INT-04)
-5. [x] Clear visual distinction by status (INT-05)
+1. [ ] Color-coded emphasis from $$$$$ (hot) to $ (cool) (REV-01)
+2. [ ] Summary table ranking features by revenue potential (REV-02)
+3. [ ] Visual distinction between live, planned, and blocked features (REV-03)
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Phases Completed | 3/6 |
+| Phases Completed | 4/6 (including 3.1) |
 | Requirements Completed | 18/21 |
-| Plans Executed | 6 |
-| Blockers Encountered | 2 (Cytoscape layout, swim-lane layout) |
+| Plans Executed | 7 |
+| Blockers Encountered | 2 (Cytoscape layout - resolved, swim-lane layout - resolved) |
 
 ## Accumulated Context
 
@@ -51,42 +49,30 @@ Create clean, professional Excalidraw tree diagrams showing hierarchy and depend
 | mermaid-cli optional with graceful degradation | markmap-cli required, mermaid-cli optional (warns, skips) | 03 |
 | File categorization by prefix | deps-* -> Mermaid, test-* -> skip, others -> Markmap | 03 |
 | LR flowchart for value chains | Left-to-right for enabler -> enabled readability | 03 |
-| Pivot from Cytoscape.js to Excalidraw | Cytoscape layout algorithms produced messy results; Excalidraw gives full control | 03.1 |
-| Add .excalidraw to gitignore exceptions | Primary deliverable should be version controlled | 03.1 |
-| Node.js script for diagram generation | Programmatic generation more reliable than manual JSON editing | 03.1 |
-| Top-down tree layout (not swim-lane) | User rejected swim-lane, wanted mindmap-style tree | 03.1 |
-| Two diagrams (clean + deps) | Clean hierarchy for presentations, deps version for analysis | 03.1 |
+| Cytoscape.js with dagre LR layout | Tree structure with hidden hierarchy edges, dependency arrows visible | 03.1 |
+| Playwright for auto-debug screenshots | Enables iterative visual debugging without manual browser checks | 03.1 |
+| Phase 4 in Cytoscape | Extend existing explorer with revenue visualization | 03.1→04 |
 
 ### Technical Notes
 
 - Markmap for hierarchy views (VSCode extension configured)
 - Mermaid for dependency diagrams
-- Excalidraw for interactive architecture diagram (Phase 3.1 pivot)
-- ApexCharts or Excalidraw for revenue heatmaps (decision point in Phase 4)
+- **Cytoscape.js for interactive explorer** (output/nova-explorer.html)
+  - Dagre LR layout for tree structure
+  - Playwright screenshot automation for debugging
+  - Filter toggles: All / Blockers / Enablers
+  - Click-to-highlight dependencies
+- Excalidraw tree diagrams (output/nova-tree.excalidraw, output/nova-tree-deps.excalidraw)
 - Source markdown in source/ directory
 - Generated outputs in output/ directory
-- **Tree diagrams:**
-  - output/nova-tree.excalidraw (192 elements) - clean hierarchy
-  - output/nova-tree-deps.excalidraw (226 elements) - with dependency arrows
-- **Generator script:** scripts/generate-tree.cjs
-- Build script at scripts/build.ps1 requires markmap-cli: `npm install -g markmap-cli`
-- Mermaid export requires: `npm install -g @mermaid-js/mermaid-cli`
-- Build pipeline validated and working
-- Primary architecture mindmap: source/nova-architecture.md (426 lines, 8 sections)
-- colorFreezeLevel: 2 locks colors at layer level
-- initialExpandLevel: 2 for manageable default view
-- Mermaid config via YAML frontmatter (theme, flowchart curve, spacing)
-- classDef naming convention: blocked, external, live, layer, enabler, multiplier
-- Dependency diagrams: source/deps-overview.md, deps-depends-on.md, deps-feeds-into.md
+- Build script at scripts/build.ps1
+- Screenshot script: scripts/screenshot-cytoscape.js
 
 ### Roadmap Evolution
 
-- Phase 3.1 inserted after Phase 3: Interactive Dependency Explorer
-  - Reason: Combine hierarchy + dependencies into single visual
-  - User request: "one big chart with clicking"
-  - PIVOTED: Cytoscape.js produced messy layouts -> switching to Excalidraw
-  - PIVOTED AGAIN: Swim-lane layout rejected -> top-down tree layout
-  - Excalidraw gives full manual control over positioning
+- Phase 3.1 completed with Cytoscape explorer as primary deliverable
+- Phase 4 will extend Cytoscape with revenue heatmap coloring
+- User decision: "Cytoscape is the real MVP if finetuned"
 
 ### TODOs
 
@@ -95,13 +81,9 @@ Create clean, professional Excalidraw tree diagrams showing hierarchy and depend
 - [x] Plan Phase 2 (Nova content creation)
 - [x] Execute Phase 2 (1/1 plans complete)
 - [x] Plan Phase 3 (Dependency diagrams)
-- [x] Execute Phase 3 Plan 01 (dependency overview + blocker diagram)
-- [x] Execute Phase 3 Plan 02 (FEEDS INTO flows + build script update)
-- [x] Discuss Phase 3.1 (Excalidraw approach)
-- [x] Plan Phase 3.1 (Excalidraw diagram) - 2 plans created
-- [x] Execute Phase 3.1 Plan 03 (Tree diagrams with dependencies)
-- [ ] Execute Phase 3.1 Plan 04 (Polish and export)
-- [ ] Plan Phase 4 (Revenue heatmaps)
+- [x] Execute Phase 3 (2/2 plans complete)
+- [x] Execute Phase 3.1 (Interactive explorer - Cytoscape approved)
+- [ ] Plan Phase 4 (Revenue visualization in Cytoscape)
 - [ ] Execute Phase 4
 
 ### Blockers
@@ -112,12 +94,12 @@ Create clean, professional Excalidraw tree diagrams showing hierarchy and depend
 
 ### Last Session
 **Date:** 2026-01-29
-**Completed:** Recreated Excalidraw diagrams as top-down tree layout
-**Stopped at:** Ready for 03.1-04 (Polish and Export)
+**Completed:** Phase 3.1 - Cytoscape explorer with tree layout approved
+**Stopped at:** Ready for Phase 4
 
 ### Next Session
-**Resume with:** Execute 03.1-04-PLAN.md
-**Context needed:** None - Tree diagrams exist and are complete
+**Resume with:** `/gsd:plan-phase 4` or `/gsd:discuss-phase 4`
+**Context needed:** Phase 4 will extend Cytoscape with revenue visualization
 
 ---
 *State initialized: 2026-01-29*
