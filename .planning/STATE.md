@@ -8,28 +8,28 @@
 
 ## Current Position
 
-**Phase:** 4 of 6 (Revenue Visualization)
-**Plan:** 1 of ? (heatmap toggle complete)
-**Status:** In progress
-**Last activity:** 2026-01-29 - Completed 04-01-PLAN.md (Revenue Heatmap Toggle)
+**Phase:** 4 of 6 (Revenue Visualization) - COMPLETE
+**Plan:** 2 of 2 complete
+**Status:** Phase complete
+**Last activity:** 2026-01-29 - Completed 04-02-PLAN.md (Revenue Summary Table)
 
-**Progress:** [########.#] 85%
+**Progress:** [#########] 90%
 
 ### Phase Goal
 Display revenue potential with visual emphasis from $$$$$ (hot) to $ (cool).
 
 ### Success Criteria
 1. [x] Color-coded emphasis from $$$$$ (hot) to $ (cool) (REV-01) - DONE
-2. [ ] Summary table ranking features by revenue potential (REV-02)
+2. [x] Summary table ranking features by revenue potential (REV-02) - DONE
 3. [x] Visual distinction between live, planned, and blocked features (REV-03) - DONE
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Phases Completed | 4/6 (including 3.1) |
-| Requirements Completed | 20/21 |
-| Plans Executed | 8 |
+| Phases Completed | 5/6 (including 3.1 and Phase 4 complete) |
+| Requirements Completed | 21/21 |
+| Plans Executed | 9 |
 | Blockers Encountered | 2 (Cytoscape layout - resolved, swim-lane layout - resolved) |
 
 ## Accumulated Context
@@ -54,7 +54,9 @@ Display revenue potential with visual emphasis from $$$$$ (hot) to $ (cool).
 | Phase 4 in Cytoscape | Extend existing explorer with revenue visualization | 03.1->04 |
 | 5-tier revenue colors | Red ($$$$$ highest) to gray ($ lowest) - intuitive heat mapping | 04 |
 | Revenue mode hides edges | Cleaner heatmap view without dependency arrows | 04 |
-| Border styles for status in revenue mode | Solid=live, double=blocked, dashed=planned | 04 |
+| Border styles for status in revenue mode | Solid=live, dashed=blocked, dotted=planned | 04 |
+| Revenue table fixed bottom-left | Quick scanning complements top-right info panel | 04 |
+| Dynamic table from node data | generateRevenueTable() creates sorted ranking from cy.nodes() | 04 |
 
 ### Technical Notes
 
@@ -89,7 +91,8 @@ Display revenue potential with visual emphasis from $$$$$ (hot) to $ (cool).
 - [x] Execute Phase 3.1 (Interactive explorer - Cytoscape approved)
 - [x] Plan Phase 4 (Revenue visualization in Cytoscape)
 - [x] Execute Phase 4 Plan 1 (Revenue heatmap toggle)
-- [ ] Execute Phase 4 Plan 2 (if exists - revenue summary table)
+- [x] Execute Phase 4 Plan 2 (Revenue summary table) - COMPLETE
+- [ ] Plan Phase 5 (if exists - additional views or polish)
 
 ### Blockers
 
@@ -99,12 +102,12 @@ Display revenue potential with visual emphasis from $$$$$ (hot) to $ (cool).
 
 ### Last Session
 **Date:** 2026-01-29
-**Completed:** Phase 4 Plan 1 - Revenue heatmap toggle with tier styling
-**Stopped at:** 04-01-PLAN.md complete
+**Completed:** Phase 4 Plan 2 - Revenue summary table (Phase 4 COMPLETE)
+**Stopped at:** 04-02-PLAN.md complete
 
 ### Next Session
-**Resume with:** Plan 04-02 if exists (revenue summary table) or Phase 5
-**Context needed:** REV-02 (summary table) still pending
+**Resume with:** Plan next phase or finalize project
+**Context needed:** All Phase 4 requirements delivered (REV-01, REV-02, REV-03)
 
 ---
 *State initialized: 2026-01-29*
