@@ -12,7 +12,7 @@ Write-Host "============================================" -ForegroundColor Cyan
 # Check for markmap-cli
 $markmapInstalled = $null
 try {
-    $markmapInstalled = npm list -g @markmap/cli 2>$null
+    $markmapInstalled = npm list -g markmap-cli 2>$null
 } catch {}
 
 if (-not $markmapInstalled -or $markmapInstalled -match "empty") {
