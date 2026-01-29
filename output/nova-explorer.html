@@ -7,6 +7,7 @@
     <script src="https://unpkg.com/cytoscape@3.33.0/dist/cytoscape.min.js"></script>
     <script src="https://unpkg.com/dagre@0.7.4/dist/dagre.js"></script>
     <script src="https://unpkg.com/cytoscape-dagre@2.5.0/cytoscape-dagre.js"></script>
+    <script src="https://unpkg.com/cytoscape-svg@0.4.0/cytoscape-svg.js"></script>
     <style>
         * {
             margin: 0;
@@ -1118,6 +1119,40 @@
           } catch (err) {
             console.error('PNG export failed:', err);
             alert('PNG export failed. See console for details.');
+          }
+        });
+
+        // SVG Export - Vector format for presentations
+        document.getElementById('export-svg').addEventListener('click', function() {
+          try {
+            // Clear any highlights before export
+            cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight');
+
+            // Check if svg extension is available
+            if (typeof cy.svg !== 'function') {
+              alert('SVG export not available. Extension failed to load.');
+              return;
+            }
+
+            const svgContent = cy.svg({
+              scale: 1,
+              full: true,
+              bg: '#ffffff'
+            });
+
+            // Create download
+            const blob = new Blob([svgContent], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'nova-architecture-' + new Date().toISOString().slice(0,10) + '.svg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+          } catch (err) {
+            console.error('SVG export failed:', err);
+            alert('SVG export failed. See console for details.');
           }
         });
 
