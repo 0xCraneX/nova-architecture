@@ -379,6 +379,10 @@
             <span class="info-label">Revenue:</span>
             <span class="info-value" id="info-revenue">-</span>
         </div>
+        <div id="info-description-section" style="margin-top: 12px; display: none; border-top: 1px solid #eee; padding-top: 10px;">
+            <div class="info-label" style="margin-bottom: 4px;">Description:</div>
+            <div id="info-description" style="font-size: 12px; color: #444; line-height: 1.5;"></div>
+        </div>
     </div>
 
     <div id="legend">
@@ -479,67 +483,67 @@
                 { data: { id: 'layer-core', label: 'Core Wallet', isLayer: true, layerColor: '#34495e' } },
 
                 // EXTERNAL SYSTEMS (no direct revenue)
-                { data: { id: 'hydration', label: 'Hydration', layer: 'External', status: 'external', revenue: 0 } },
-                { data: { id: 'parity', label: 'Parity Primitives', layer: 'External', status: 'external', revenue: 0 } },
-                { data: { id: 'legal', label: 'Legal Structure', layer: 'External', status: 'external', revenue: 0 } },
+                { data: { id: 'hydration', label: 'Hydration', layer: 'External', status: 'external', revenue: 0, description: 'Hydration DeFi hub - required for lending and LP.' } },
+                { data: { id: 'parity', label: 'Parity Primitives', layer: 'External', status: 'external', revenue: 0, description: 'Parity primitives for P2P messaging and identity.' } },
+                { data: { id: 'legal', label: 'Legal Structure', layer: 'External', status: 'external', revenue: 0, description: 'Legal entity structure for gambling/predictions.' } },
 
                 // FINANCIAL LAYER
-                { data: { id: 'swaps', label: 'Swaps', layer: 'Financial', status: 'live', revenue: 3 } },
-                { data: { id: 'lending', label: 'Lending', layer: 'Financial', status: 'blocked', revenue: 3 } },
-                { data: { id: 'lp', label: 'LP Provision', layer: 'Financial', status: 'blocked', revenue: 2 } },
-                { data: { id: 'bridges', label: 'Bridges', layer: 'Financial', status: 'live', revenue: 2 } },
-                { data: { id: 'yieldv1', label: 'Yield V1', layer: 'Financial', status: 'blocked', revenue: 4 } },
-                { data: { id: 'yieldv2', label: 'Yield V2', layer: 'Financial', status: 'blocked', revenue: 5 } },
-                { data: { id: 'staking', label: 'Staking', layer: 'Financial', status: 'live', revenue: 3 } },
-                { data: { id: 'onoff-ramps', label: 'On/Off Ramps', layer: 'Financial', status: 'live', revenue: 1 } },
-                { data: { id: 'debit-card', label: 'Debit Card', layer: 'Financial', status: 'live', revenue: 1 } },
-                { data: { id: 'payment-rails', label: 'Payment Rails', layer: 'Financial', status: 'planned', revenue: 0 } },
-                { data: { id: 'shots-f2p', label: 'Nova Shots F2P', layer: 'Financial', status: 'live', revenue: 0 } },
-                { data: { id: 'shots-real', label: 'Nova Shots Real', layer: 'Financial', status: 'blocked', revenue: 5 } },
+                { data: { id: 'swaps', label: 'Swaps', layer: 'Financial', status: 'live', revenue: 3, description: 'Current: ~$2.1M volume/month. Revenue from Hydration referral fees.' } },
+                { data: { id: 'lending', label: 'Lending', layer: 'Financial', status: 'blocked', revenue: 3, description: 'Blocked by Hydration DeFi hub. Enables staking yield strategies.' } },
+                { data: { id: 'lp', label: 'LP Provision', layer: 'Financial', status: 'blocked', revenue: 2, description: 'LP Provision - Blocked by Hydration. Required for Yield V1.' } },
+                { data: { id: 'bridges', label: 'Bridges', layer: 'Financial', status: 'live', revenue: 2, description: 'Cross-chain transfers between Polkadot and external chains.' } },
+                { data: { id: 'yieldv1', label: 'Yield V1', layer: 'Financial', status: 'blocked', revenue: 4, description: 'Aggregated yield from Swaps + Lending + LP. First yield product.' } },
+                { data: { id: 'yieldv2', label: 'Yield V2', layer: 'Financial', status: 'blocked', revenue: 5, description: 'Multi-chain yield aggregation. Highest revenue potential ($$$$$).' } },
+                { data: { id: 'staking', label: 'Staking', layer: 'Financial', status: 'live', revenue: 3, description: 'Native DOT/KSM staking with nomination pools support.' } },
+                { data: { id: 'onoff-ramps', label: 'On/Off Ramps', layer: 'Financial', status: 'live', revenue: 1, description: 'Fiat on/off ramps via third-party integrations.' } },
+                { data: { id: 'debit-card', label: 'Debit Card', layer: 'Financial', status: 'live', revenue: 1, description: 'Crypto debit card for real-world spending.' } },
+                { data: { id: 'payment-rails', label: 'Payment Rails', layer: 'Financial', status: 'planned', revenue: 0, description: 'Planned rails for social payments and B2B transactions.' } },
+                { data: { id: 'shots-f2p', label: 'Nova Shots F2P', layer: 'Financial', status: 'live', revenue: 0, description: 'Free-to-play prediction game. User acquisition funnel.' } },
+                { data: { id: 'shots-real', label: 'Nova Shots Real', layer: 'Financial', status: 'blocked', revenue: 5, description: 'Real-money predictions. Blocked by legal structure. ($$$$$)' } },
 
                 // SOCIAL LAYER (no direct revenue)
-                { data: { id: 'chat', label: 'Chat', layer: 'Social', status: 'planned', revenue: 0 } },
-                { data: { id: 'contacts', label: 'Contacts', layer: 'Social', status: 'planned', revenue: 0 } },
-                { data: { id: 'groups', label: 'Groups', layer: 'Social', status: 'planned', revenue: 0 } },
-                { data: { id: 'social-payments', label: 'Social Payments', layer: 'Social', status: 'planned', revenue: 0 } },
+                { data: { id: 'chat', label: 'Chat', layer: 'Social', status: 'planned', revenue: 0, description: 'P2P encrypted messaging built on Parity primitives.' } },
+                { data: { id: 'contacts', label: 'Contacts', layer: 'Social', status: 'planned', revenue: 0, description: 'On-chain contacts with optional DID linking.' } },
+                { data: { id: 'groups', label: 'Groups', layer: 'Social', status: 'planned', revenue: 0, description: 'Group chats with credential-gated access.' } },
+                { data: { id: 'social-payments', label: 'Social Payments', layer: 'Social', status: 'planned', revenue: 0, description: 'Payments integrated into chat flows.' } },
 
                 // IDENTITY LAYER (no direct revenue)
-                { data: { id: 'did', label: 'DID', layer: 'Identity', status: 'planned', revenue: 0 } },
-                { data: { id: 'credentials', label: 'Credentials', layer: 'Identity', status: 'planned', revenue: 0 } },
-                { data: { id: 'reputation', label: 'Reputation', layer: 'Identity', status: 'planned', revenue: 0 } },
-                { data: { id: 'pop', label: 'Proof of Personhood', layer: 'Identity', status: 'planned', revenue: 0 } },
+                { data: { id: 'did', label: 'DID', layer: 'Identity', status: 'planned', revenue: 0, description: 'Decentralized identity anchored on-chain.' } },
+                { data: { id: 'credentials', label: 'Credentials', layer: 'Identity', status: 'planned', revenue: 0, description: 'Verifiable credentials for KYC, membership, access.' } },
+                { data: { id: 'reputation', label: 'Reputation', layer: 'Identity', status: 'planned', revenue: 0, description: 'On-chain reputation scoring.' } },
+                { data: { id: 'pop', label: 'Proof of Personhood', layer: 'Identity', status: 'planned', revenue: 0, description: 'Proof of Personhood for sybil resistance.' } },
 
                 // CUSTOMIZATION LAYER (no direct revenue)
-                { data: { id: 'themes', label: 'Themes', layer: 'Customization', status: 'planned', revenue: 0 } },
-                { data: { id: 'profiles', label: 'Profiles', layer: 'Customization', status: 'planned', revenue: 0 } },
-                { data: { id: 'stickers', label: 'Stickers', layer: 'Customization', status: 'planned', revenue: 0 } },
-                { data: { id: 'rarity', label: 'Rarity Tiers', layer: 'Customization', status: 'planned', revenue: 0 } },
+                { data: { id: 'themes', label: 'Themes', layer: 'Customization', status: 'planned', revenue: 0, description: 'Visual themes unlocked through XP.' } },
+                { data: { id: 'profiles', label: 'Profiles', layer: 'Customization', status: 'planned', revenue: 0, description: 'Customizable user profiles.' } },
+                { data: { id: 'stickers', label: 'Stickers', layer: 'Customization', status: 'planned', revenue: 0, description: 'Digital stickers for chat, tradeable.' } },
+                { data: { id: 'rarity', label: 'Rarity Tiers', layer: 'Customization', status: 'planned', revenue: 0, description: 'Tier system for collectibles (Common to Mythic).' } },
 
                 // DISCOVERY LAYER
-                { data: { id: 'dapp-browser', label: 'DApp Browser', layer: 'Discovery', status: 'live', revenue: 1 } },
-                { data: { id: 'news-feed', label: 'News Feed', layer: 'Discovery', status: 'planned', revenue: 0 } },
-                { data: { id: 'alerts', label: 'Alerts', layer: 'Discovery', status: 'live', revenue: 0 } },
-                { data: { id: 'banner-ads', label: 'Banner Ads', layer: 'Discovery', status: 'planned', revenue: 1 } },
-                { data: { id: 'push-notifs', label: 'Push Notifications', layer: 'Discovery', status: 'live', revenue: 1 } },
-                { data: { id: 'asset-screen', label: 'Asset Screen', layer: 'Discovery', status: 'live', revenue: 1 } },
+                { data: { id: 'dapp-browser', label: 'DApp Browser', layer: 'Discovery', status: 'live', revenue: 1, description: 'Integrated DApp browser with WalletConnect.' } },
+                { data: { id: 'news-feed', label: 'News Feed', layer: 'Discovery', status: 'planned', revenue: 0, description: 'Curated crypto news and alerts.' } },
+                { data: { id: 'alerts', label: 'Alerts', layer: 'Discovery', status: 'live', revenue: 0, description: 'Price and transaction alerts.' } },
+                { data: { id: 'banner-ads', label: 'Banner Ads', layer: 'Discovery', status: 'planned', revenue: 1, description: 'Sponsored placement revenue stream.' } },
+                { data: { id: 'push-notifs', label: 'Push Notifications', layer: 'Discovery', status: 'live', revenue: 1, description: 'Push notification service with targeting.' } },
+                { data: { id: 'asset-screen', label: 'Asset Screen', layer: 'Discovery', status: 'live', revenue: 1, description: 'Portfolio view with sponsored token listings.' } },
 
                 // ENTERTAINMENT LAYER (no direct revenue)
-                { data: { id: 'quests', label: 'Quests', layer: 'Entertainment', status: 'planned', revenue: 0 } },
+                { data: { id: 'quests', label: 'Quests', layer: 'Entertainment', status: 'planned', revenue: 0, description: 'Gamified tasks that reward XP.' } },
 
                 // XP SYSTEM
-                { data: { id: 'xp-core', label: 'XP Core', layer: 'XP System', status: 'planned', revenue: 0 } },
-                { data: { id: 'leaderboards', label: 'Leaderboards', layer: 'XP System', status: 'planned', revenue: 0 } },
-                { data: { id: 'partner-tasks', label: 'Partner Tasks', layer: 'XP System', status: 'planned', revenue: 2 } },
+                { data: { id: 'xp-core', label: 'XP Core', layer: 'XP System', status: 'planned', revenue: 0, description: 'Central XP tracking and leveling system.' } },
+                { data: { id: 'leaderboards', label: 'Leaderboards', layer: 'XP System', status: 'planned', revenue: 0, description: 'Competitive rankings across features.' } },
+                { data: { id: 'partner-tasks', label: 'Partner Tasks', layer: 'XP System', status: 'planned', revenue: 2, description: 'Sponsored tasks for B2B revenue ($$).' } },
 
                 // CORE WALLET
-                { data: { id: 'account-mgmt', label: 'Account Mgmt', layer: 'Core Wallet', status: 'live', revenue: 0 } },
-                { data: { id: 'network-support', label: 'Networks', layer: 'Core Wallet', status: 'live', revenue: 0 } },
-                { data: { id: 'connectivity', label: 'Connectivity', layer: 'Core Wallet', status: 'live', revenue: 0 } },
-                { data: { id: 'hardware-wallets', label: 'Hardware Wallets', layer: 'Core Wallet', status: 'live', revenue: 0 } },
-                { data: { id: 'governance', label: 'Governance', layer: 'Core Wallet', status: 'live', revenue: 1 } },
-                { data: { id: 'address-book', label: 'Address Book', layer: 'Core Wallet', status: 'planned', revenue: 0 } },
-                { data: { id: 'multichain-history', label: 'History', layer: 'Core Wallet', status: 'planned', revenue: 0 } },
-                { data: { id: 'light-clients', label: 'Light Clients', layer: 'Core Wallet', status: 'planned', revenue: 0 } }
+                { data: { id: 'account-mgmt', label: 'Account Mgmt', layer: 'Core Wallet', status: 'live', revenue: 0, description: 'Multi-account and derivation path management.' } },
+                { data: { id: 'network-support', label: 'Networks', layer: 'Core Wallet', status: 'live', revenue: 0, description: '50+ chain support including parachains.' } },
+                { data: { id: 'connectivity', label: 'Connectivity', layer: 'Core Wallet', status: 'live', revenue: 0, description: 'WalletConnect v2 and dApp connections.' } },
+                { data: { id: 'hardware-wallets', label: 'Hardware Wallets', layer: 'Core Wallet', status: 'live', revenue: 0, description: 'Ledger, Polkadot Vault, Parity Signer support.' } },
+                { data: { id: 'governance', label: 'Governance', layer: 'Core Wallet', status: 'live', revenue: 1, description: 'On-chain voting for DOT, KSM, parachains.' } },
+                { data: { id: 'address-book', label: 'Address Book', layer: 'Core Wallet', status: 'planned', revenue: 0, description: 'Saved addresses with labels.' } },
+                { data: { id: 'multichain-history', label: 'History', layer: 'Core Wallet', status: 'planned', revenue: 0, description: 'Unified transaction history across chains.' } },
+                { data: { id: 'light-clients', label: 'Light Clients', layer: 'Core Wallet', status: 'planned', revenue: 0, description: 'Smoldot-based light client support.' } }
             ],
 
             edges: [
@@ -1151,6 +1155,17 @@
             var tierSymbols = { 5: '$$$$$', 4: '$$$$', 3: '$$$', 2: '$$', 1: '$', 0: '-' };
             document.getElementById('info-revenue').textContent = tierSymbols[revenueValue];
             document.getElementById('info-revenue-row').style.display = revenueMode ? 'block' : 'none';
+
+            // Description handling
+            var descSection = document.getElementById('info-description-section');
+            var descText = document.getElementById('info-description');
+
+            if (nodeData.description) {
+                descText.textContent = nodeData.description;
+                descSection.style.display = 'block';
+            } else {
+                descSection.style.display = 'none';
+            }
 
             infoPanel.style.display = 'block';
         });
