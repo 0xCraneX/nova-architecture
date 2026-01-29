@@ -268,6 +268,69 @@
         .revenue-swatch.tier-3 { background: #f1c40f; }
         .revenue-swatch.tier-2 { background: #3498db; }
         .revenue-swatch.tier-1 { background: #bdc3c7; }
+
+        #revenue-table {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+            min-width: 280px;
+        }
+
+        #revenue-table h3 {
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #revenue-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        #revenue-table th {
+            text-align: left;
+            padding: 6px 8px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #ddd;
+            font-weight: 600;
+            color: #333;
+        }
+
+        #revenue-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        #revenue-table tr:hover {
+            background: #f0f8ff;
+            cursor: pointer;
+        }
+
+        #revenue-table .tier-symbol {
+            font-weight: 700;
+            font-family: monospace;
+        }
+
+        #revenue-table .tier-5 .tier-symbol { color: #e74c3c; }
+        #revenue-table .tier-4 .tier-symbol { color: #f39c12; }
+        #revenue-table .tier-3 .tier-symbol { color: #d4ac0d; }
+        #revenue-table .tier-2 .tier-symbol { color: #3498db; }
+        #revenue-table .tier-1 .tier-symbol { color: #7f8c8d; }
+
+        #revenue-table .status-live { color: #27ae60; font-weight: 600; }
+        #revenue-table .status-blocked { color: #e74c3c; font-weight: 600; }
+        #revenue-table .status-planned { color: #f39c12; font-weight: 600; }
     </style>
 </head>
 <body>
@@ -375,6 +438,22 @@
                 <span>$ (Lowest)</span>
             </div>
         </div>
+    </div>
+
+    <div id="revenue-table">
+        <h3>Revenue Ranking</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Tier</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="revenue-tbody">
+                <!-- Populated dynamically -->
+            </tbody>
+        </table>
     </div>
 
     <script>
@@ -840,6 +919,55 @@
         var infoBlockers = document.getElementById('info-blockers');
         var infoEnables = document.getElementById('info-enables');
 
+        // Generate revenue table from node data
+        function generateRevenueTable() {
+            var features = [];
+            cy.nodes('[layer][revenue]').forEach(function(node) {
+                var data = node.data();
+                if (data.revenue > 0) {
+                    features.push({
+                        id: data.id,
+                        label: data.label,
+                        revenue: data.revenue,
+                        status: data.status,
+                        layer: data.layer
+                    });
+                }
+            });
+
+            // Sort by revenue descending, then by label
+            features.sort(function(a, b) {
+                if (b.revenue !== a.revenue) return b.revenue - a.revenue;
+                return a.label.localeCompare(b.label);
+            });
+
+            var tierSymbols = { 5: '$$$$$', 4: '$$$$', 3: '$$$', 2: '$$', 1: '$' };
+
+            var rows = features.map(function(f) {
+                return '<tr class="tier-' + f.revenue + '" data-node-id="' + f.id + '">' +
+                    '<td>' + f.label + '</td>' +
+                    '<td class="tier-symbol">' + tierSymbols[f.revenue] + '</td>' +
+                    '<td class="status-' + f.status + '">' + f.status.charAt(0).toUpperCase() + f.status.slice(1) + '</td>' +
+                    '</tr>';
+            }).join('');
+
+            document.getElementById('revenue-tbody').innerHTML = rows;
+
+            // Add click handlers to table rows
+            document.querySelectorAll('#revenue-tbody tr').forEach(function(row) {
+                row.addEventListener('click', function() {
+                    var nodeId = this.getAttribute('data-node-id');
+                    var node = cy.getElementById(nodeId);
+                    if (node.length > 0) {
+                        // Trigger the same behavior as clicking the node
+                        cy.zoom(1.5);
+                        cy.center(node);
+                        node.emit('tap');
+                    }
+                });
+            });
+        }
+
         // Filter state
         var currentFilter = 'all';
 
@@ -916,11 +1044,16 @@
                 cy.nodes('[layer]').addClass('revenue-mode');
                 // Hide dependency edges for cleaner view
                 cy.edges('[type!="hierarchy"]').hide();
+                // Generate and show revenue table
+                generateRevenueTable();
+                document.getElementById('revenue-table').style.display = 'block';
             } else {
                 // Disable revenue styling
                 cy.nodes().removeClass('revenue-mode');
                 // Show all edges
                 cy.edges().show();
+                // Hide revenue table
+                document.getElementById('revenue-table').style.display = 'none';
             }
 
             cy.endBatch();
