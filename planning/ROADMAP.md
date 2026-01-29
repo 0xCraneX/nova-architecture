@@ -30,6 +30,12 @@ This roadmap delivers a multi-view visualization system for Nova Wallet's 6-laye
 
 **Rationale:** Research identified export fragility and tool sprawl as critical pitfalls. Validating the complete workflow (edit -> preview -> export) before investing in content prevents rework from discovering limitations mid-project.
 
+**Plans:** 2 plans
+
+Plans:
+- [ ] 01-01-PLAN.md - Project structure, test content, and build script
+- [ ] 01-02-PLAN.md - Workflow verification checkpoint
+
 ---
 
 ### Phase 2: Primary Hierarchy View
@@ -155,4 +161,5 @@ This roadmap delivers a multi-view visualization system for Nova Wallet's 6-laye
 
 ---
 *Roadmap created: 2026-01-29*
-*Next: `/gsd:plan-phase 1`*
+*Phase 1 planned: 2026-01-29*
+*Next: `/gsd:execute-phase 1`*
