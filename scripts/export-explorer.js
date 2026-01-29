@@ -14,9 +14,13 @@
  *   npx playwright install chromium
  */
 
-const { chromium } = require('playwright');
-const path = require('path');
-const fs = require('fs');
+import { chromium } from 'playwright';
+import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 async function exportExplorer() {
   const args = process.argv.slice(2);
