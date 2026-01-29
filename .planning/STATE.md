@@ -4,32 +4,32 @@
 
 **Core Value:** Make Nova's 8-layer architecture understandable at a glance with drill-down capability
 
-**Current Focus:** Phase 4 - Revenue Visualization (Cytoscape enhancement)
+**Current Focus:** Phase 4 - Revenue Visualization (Plan 1 complete)
 
 ## Current Position
 
 **Phase:** 4 of 6 (Revenue Visualization)
-**Plan:** 0 of ? (not yet planned)
-**Status:** Ready to plan
-**Last activity:** 2026-01-29 - Completed Phase 3.1, approved Cytoscape explorer
+**Plan:** 1 of ? (heatmap toggle complete)
+**Status:** In progress
+**Last activity:** 2026-01-29 - Completed 04-01-PLAN.md (Revenue Heatmap Toggle)
 
-**Progress:** [########..] 80%
+**Progress:** [########.#] 85%
 
 ### Phase Goal
 Display revenue potential with visual emphasis from $$$$$ (hot) to $ (cool).
 
 ### Success Criteria
-1. [ ] Color-coded emphasis from $$$$$ (hot) to $ (cool) (REV-01)
+1. [x] Color-coded emphasis from $$$$$ (hot) to $ (cool) (REV-01) - DONE
 2. [ ] Summary table ranking features by revenue potential (REV-02)
-3. [ ] Visual distinction between live, planned, and blocked features (REV-03)
+3. [x] Visual distinction between live, planned, and blocked features (REV-03) - DONE
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
 | Phases Completed | 4/6 (including 3.1) |
-| Requirements Completed | 18/21 |
-| Plans Executed | 7 |
+| Requirements Completed | 20/21 |
+| Plans Executed | 8 |
 | Blockers Encountered | 2 (Cytoscape layout - resolved, swim-lane layout - resolved) |
 
 ## Accumulated Context
@@ -51,7 +51,10 @@ Display revenue potential with visual emphasis from $$$$$ (hot) to $ (cool).
 | LR flowchart for value chains | Left-to-right for enabler -> enabled readability | 03 |
 | Cytoscape.js with dagre LR layout | Tree structure with hidden hierarchy edges, dependency arrows visible | 03.1 |
 | Playwright for auto-debug screenshots | Enables iterative visual debugging without manual browser checks | 03.1 |
-| Phase 4 in Cytoscape | Extend existing explorer with revenue visualization | 03.1→04 |
+| Phase 4 in Cytoscape | Extend existing explorer with revenue visualization | 03.1->04 |
+| 5-tier revenue colors | Red ($$$$$ highest) to gray ($ lowest) - intuitive heat mapping | 04 |
+| Revenue mode hides edges | Cleaner heatmap view without dependency arrows | 04 |
+| Border styles for status in revenue mode | Solid=live, double=blocked, dashed=planned | 04 |
 
 ### Technical Notes
 
@@ -60,8 +63,9 @@ Display revenue potential with visual emphasis from $$$$$ (hot) to $ (cool).
 - **Cytoscape.js for interactive explorer** (output/nova-explorer.html)
   - Dagre LR layout for tree structure
   - Playwright screenshot automation for debugging
-  - Filter toggles: All / Blockers / Enablers
+  - Filter toggles: All / Blockers / Enablers / Revenue
   - Click-to-highlight dependencies
+  - Revenue heatmap mode with 5-tier coloring
 - Excalidraw tree diagrams (output/nova-tree.excalidraw, output/nova-tree-deps.excalidraw)
 - Source markdown in source/ directory
 - Generated outputs in output/ directory
@@ -71,7 +75,7 @@ Display revenue potential with visual emphasis from $$$$$ (hot) to $ (cool).
 ### Roadmap Evolution
 
 - Phase 3.1 completed with Cytoscape explorer as primary deliverable
-- Phase 4 will extend Cytoscape with revenue heatmap coloring
+- Phase 4 Plan 1 complete: Revenue heatmap toggle added to Cytoscape
 - User decision: "Cytoscape is the real MVP if finetuned"
 
 ### TODOs
@@ -83,8 +87,9 @@ Display revenue potential with visual emphasis from $$$$$ (hot) to $ (cool).
 - [x] Plan Phase 3 (Dependency diagrams)
 - [x] Execute Phase 3 (2/2 plans complete)
 - [x] Execute Phase 3.1 (Interactive explorer - Cytoscape approved)
-- [ ] Plan Phase 4 (Revenue visualization in Cytoscape)
-- [ ] Execute Phase 4
+- [x] Plan Phase 4 (Revenue visualization in Cytoscape)
+- [x] Execute Phase 4 Plan 1 (Revenue heatmap toggle)
+- [ ] Execute Phase 4 Plan 2 (if exists - revenue summary table)
 
 ### Blockers
 
@@ -94,12 +99,12 @@ Display revenue potential with visual emphasis from $$$$$ (hot) to $ (cool).
 
 ### Last Session
 **Date:** 2026-01-29
-**Completed:** Phase 3.1 - Cytoscape explorer with tree layout approved
-**Stopped at:** Ready for Phase 4
+**Completed:** Phase 4 Plan 1 - Revenue heatmap toggle with tier styling
+**Stopped at:** 04-01-PLAN.md complete
 
 ### Next Session
-**Resume with:** `/gsd:plan-phase 4` or `/gsd:discuss-phase 4`
-**Context needed:** Phase 4 will extend Cytoscape with revenue visualization
+**Resume with:** Plan 04-02 if exists (revenue summary table) or Phase 5
+**Context needed:** REV-02 (summary table) still pending
 
 ---
 *State initialized: 2026-01-29*
