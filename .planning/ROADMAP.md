@@ -156,7 +156,7 @@ Plans:
 
 ### Phase 5: Polish & Export
 
-**Goal:** Ensure consistent styling, complete documentation, and presentation-ready exports.
+**Goal:** Significantly improve Cytoscape explorer visual quality to Figma/FigJam-level aesthetics, add feature descriptions, and implement presentation-ready exports.
 
 **Dependencies:** Phases 2, 3, 4 (all content must exist before polish pass)
 
@@ -170,6 +170,12 @@ Plans:
 4. User can see "Last Updated" date on all diagrams
 
 **Rationale:** Polish pass makes sense only after all content exists. Research warns about export fragility (works in editor but breaks in export) and inconsistent styling across views. This phase validates the complete presentation workflow.
+
+**Plans:** 2 plans
+
+Plans:
+- [ ] 05-01-PLAN.md - Visual overhaul + feature descriptions + timestamp
+- [ ] 05-02-PLAN.md - PNG/SVG export buttons + Playwright automation + verification
 
 ---
 
