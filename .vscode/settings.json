@@ -1,0 +1,9 @@
+{
+  "markmap.autoFold": 2,
+  "files.associations": {
+    "*.md": "markdown"
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on"
+  }
+}

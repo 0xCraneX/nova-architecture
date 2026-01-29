@@ -1,0 +1,7 @@
+# Generated outputs
+output/*
+!output/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
