@@ -181,23 +181,25 @@
         }
 
         .legend-node.live {
-            background: #d4edda;
-            border-color: #27ae60;
+            background: #e8f5e9;
+            border-color: #2e7d32;
+            border-width: 2.5px;
         }
 
         .legend-node.blocked {
-            background: #ffcccc;
-            border-color: #e74c3c;
+            background: #ffebee;
+            border-color: #c62828;
+            border-width: 3px;
         }
 
         .legend-node.planned {
-            background: #fff3cd;
-            border-color: #ffc107;
+            background: #fff8e1;
+            border-color: #f9a825;
         }
 
         .legend-node.external {
-            background: #f5f5f5;
-            border-color: #999;
+            background: #fafafa;
+            border-color: #9e9e9e;
             border-style: dashed;
         }
 
@@ -662,11 +664,11 @@
                         'label': 'data(label)',
                         'text-valign': 'center',
                         'text-halign': 'center',
-                        'font-size': '16px',
+                        'font-size': '18px',
                         'font-weight': '700',
                         'color': '#fff',
-                        'width': '120px',
-                        'height': '40px',
+                        'width': '150px',
+                        'height': '48px',
                         'background-color': '#2c3e50',
                         'border-width': 3,
                         'border-color': '#1a252f',
@@ -681,15 +683,16 @@
                         'label': 'data(label)',
                         'text-valign': 'center',
                         'text-halign': 'center',
-                        'font-size': '12px',
-                        'font-weight': '600',
+                        'font-size': '14px',
+                        'font-weight': '700',
                         'color': '#fff',
-                        'width': '100px',
-                        'height': '32px',
+                        'width': '140px',
+                        'height': '44px',
                         'background-color': 'data(layerColor)',
-                        'border-width': 2,
+                        'border-width': 2.5,
                         'border-color': '#333',
-                        'shape': 'roundrectangle'
+                        'shape': 'roundrectangle',
+                        'corner-radius': 8
                     }
                 },
 
@@ -700,52 +703,55 @@
                         'label': 'data(label)',
                         'text-valign': 'center',
                         'text-halign': 'center',
-                        'font-size': '10px',
+                        'font-size': '12px',
                         'font-weight': '500',
                         'color': '#333',
                         'width': 'label',
-                        'height': '26px',
-                        'padding': '6px',
+                        'height': '36px',
+                        'padding': '12px',
                         'shape': 'roundrectangle',
                         'background-color': '#f8f9fa',
                         'border-width': 2,
-                        'border-color': '#6c757d'
+                        'border-color': '#6c757d',
+                        'corner-radius': 6,
+                        'min-zoomed-font-size': 8
                     }
                 },
 
-                // Status-based colors
+                // Status-based colors (refined warm-neutral palette)
                 {
                     selector: 'node[status="live"]',
                     style: {
-                        'background-color': '#d4edda',
-                        'border-color': '#27ae60',
-                        'border-width': 2
+                        'background-color': '#e8f5e9',
+                        'border-color': '#2e7d32',
+                        'border-width': 2.5
                     }
                 },
                 {
                     selector: 'node[status="blocked"]',
                     style: {
-                        'background-color': '#ffcccc',
-                        'border-color': '#e74c3c',
+                        'background-color': '#ffebee',
+                        'border-color': '#c62828',
                         'border-width': 3
                     }
                 },
                 {
                     selector: 'node[status="planned"]',
                     style: {
-                        'background-color': '#fff3cd',
-                        'border-color': '#ffc107',
+                        'background-color': '#fff8e1',
+                        'border-color': '#f9a825',
                         'border-width': 2
                     }
                 },
                 {
                     selector: 'node[status="external"]',
                     style: {
-                        'background-color': '#ecf0f1',
-                        'border-color': '#7f8c8d',
+                        'background-color': '#fafafa',
+                        'border-color': '#9e9e9e',
                         'border-style': 'dashed',
                         'border-width': 2,
-                        'font-style': 'italic'
+                        'font-style': 'italic',
+                        'color': '#616161'
                     }
                 },
 
@@ -897,8 +903,8 @@
             layout: {
                 name: 'dagre',
                 rankDir: 'LR',
-                nodeSep: 25,
-                rankSep: 120,
+                nodeSep: 35,
+                rankSep: 150,
                 edgeSep: 10,
                 fit: true,
                 padding: 50,
