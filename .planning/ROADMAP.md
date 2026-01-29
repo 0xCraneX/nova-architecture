@@ -61,7 +61,7 @@ Plans:
 **Plans:** 1 plan
 
 Plans:
-- [ ] 02-01-PLAN.md - Transform nova-2.0-architecture.txt to Markmap markdown with 8-color layer coding
+- [x] 02-01-PLAN.md - Transform nova-2.0-architecture.txt to Markmap markdown with 8-color layer coding
 
 ---
 
@@ -134,7 +134,7 @@ Plans:
 | Phase | Name | Status | Requirements |
 |-------|------|--------|--------------|
 | 1 | Foundation & Tooling | Complete | CORE-02, CORE-03, CORE-04 |
-| 2 | Primary Hierarchy View | Pending | HIER-01, HIER-02, HIER-03, HIER-04 |
+| 2 | Primary Hierarchy View | Complete | HIER-01, HIER-02, HIER-03, HIER-04 |
 | 3 | Dependency & Flow Diagrams | Pending | DEP-01, DEP-02, DEP-03, DEP-04, DEP-05 |
 | 4 | Revenue Visualization | Pending | REV-01, REV-02, REV-03 |
 | 5 | Polish & Export | Pending | CORE-01 |
@@ -166,5 +166,5 @@ Plans:
 
 ---
 *Roadmap created: 2026-01-29*
-*Phase 1 planned: 2026-01-29*
-*Next: `/gsd:execute-phase 1`*
+*Phase 2 completed: 2026-01-29*
+*Next: `/gsd:plan-phase 3`*
