@@ -2,6 +2,7 @@
 output/*
 !output/.gitkeep
 !output/nova-explorer.html
+!output/nova-architecture-diagram.excalidraw
 
 # OS files
 .DS_Store
