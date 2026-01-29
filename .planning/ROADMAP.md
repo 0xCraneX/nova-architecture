@@ -146,6 +146,12 @@ Plans:
 
 **Rationale:** Revenue view is strategic - CEO/COO use this to prioritize investment. Research recommends heatmap overlay or treemap. This phase integrates hierarchy (what exists) with dependencies (what's blocked) into a prioritization view.
 
+**Plans:** 2 plans
+
+Plans:
+- [ ] 04-01-PLAN.md - Revenue data attributes + heatmap styling + toggle filter (REV-01, REV-03)
+- [ ] 04-02-PLAN.md - Revenue summary table + verification checkpoint (REV-02)
+
 ---
 
 ### Phase 5: Polish & Export
