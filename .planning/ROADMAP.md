@@ -95,33 +95,32 @@ Plans:
 
 ---
 
-### Phase 3.1: Interactive Dependency Explorer (INSERTED)
+### Phase 3.1: Interactive Dependency Explorer (PIVOTED)
 
-**Goal:** Create a single interactive HTML visualization combining hierarchy and dependencies with click-to-explore behavior.
+**Goal:** Create a clean, professional Excalidraw diagram combining hierarchy and dependencies in a single visual.
 
 **Dependencies:** Phase 3 (uses hierarchy and dependency data)
 
 **Requirements:**
-- INT-01: Single HTML file with embedded visualization (no build step to view)
-- INT-02: Hierarchy tree with all 8 layers and features
-- INT-03: Click node to highlight its dependencies (DEPENDS ON, BLOCKED BY)
-- INT-04: Click node to highlight what it enables (FEEDS INTO)
-- INT-05: Toggle filters for relationship types (blockers, enablers, all)
+- INT-01: Single file visualization (Excalidraw format, exportable to SVG/PNG)
+- INT-02: All 8 layers visually grouped with their features
+- INT-03: DEPENDS ON / BLOCKED BY relationships shown as arrows
+- INT-04: FEEDS INTO relationships shown as arrows
+- INT-05: Clear visual distinction by status (live/blocked/planned/external)
 
 **Success Criteria:**
-1. User can open single HTML file in browser and see full architecture
-2. User can click any feature node and see its blockers highlighted
-3. User can click any feature node and see what it enables highlighted
-4. User can toggle between showing blockers only, enablers only, or all relationships
+1. User can open Excalidraw file and see full architecture at a glance
+2. User can see which features are blocked and by what (red arrows to blockers)
+3. User can see value flows (green arrows showing FEEDS INTO)
+4. Layers are visually grouped and color-coded
 5. Blocked features visually distinct (red), external dependencies visually distinct (gray/dashed)
 
-**Rationale:** Combines the hierarchy (Phase 2) and dependency diagrams (Phase 3) into one interactive experience. Eliminates need to switch between 4 separate files. Better for CEO/COO exploration.
+**Rationale:** Cytoscape.js layout algorithms produced messy results. Excalidraw provides full control over positioning, clean professional aesthetic, and easy updates via Claude. Better for CEO/COO presentations.
 
-**Plans:** 2 plans
+**Plans:** TBD (needs planning)
 
 Plans:
-- [ ] 03.1-01-PLAN.md - Core interactive explorer with Cytoscape.js and click-to-highlight
-- [ ] 03.1-02-PLAN.md - Filter toggles and user verification checkpoint
+- [ ] TBD - Excalidraw diagram creation
 
 ---
 
@@ -193,11 +192,11 @@ Plans:
 | DEP-03 | 3 | Feature-level FEEDS INTO relationships |
 | DEP-04 | 3 | Blocker highlighting |
 | DEP-05 | 3 | Mermaid-based for version control |
-| INT-01 | 3.1 | Single HTML file with embedded visualization |
-| INT-02 | 3.1 | Hierarchy tree with all 8 layers |
-| INT-03 | 3.1 | Click to highlight dependencies |
-| INT-04 | 3.1 | Click to highlight what it enables |
-| INT-05 | 3.1 | Toggle filters for relationship types |
+| INT-01 | 3.1 | Single file visualization (Excalidraw) |
+| INT-02 | 3.1 | All 8 layers visually grouped |
+| INT-03 | 3.1 | DEPENDS ON/BLOCKED BY shown as arrows |
+| INT-04 | 3.1 | FEEDS INTO shown as arrows |
+| INT-05 | 3.1 | Visual distinction by status |
 | REV-01 | 4 | Color-coded emphasis $$$$$ to $ |
 | REV-02 | 4 | Summary table ranking by revenue |
 | REV-03 | 4 | Visual distinction live/planned/blocked |
@@ -211,5 +210,5 @@ Plans:
 *Phase 2 completed: 2026-01-29*
 *Phase 3 completed: 2026-01-29*
 *Phase 3.1 inserted: 2026-01-29 — Interactive Dependency Explorer*
-*Phase 3.1 planned: 2026-01-29 — 2 plans in 2 waves*
-*Next: `/gsd:execute-phase 3.1`*
+*Phase 3.1 pivoted: 2026-01-29 — Cytoscape.js → Excalidraw (layout issues)*
+*Next: `/gsd:discuss-phase 3.1`*
