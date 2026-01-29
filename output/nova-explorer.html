@@ -340,68 +340,68 @@
                 { data: { id: 'layer-xp', label: 'XP System', isLayer: true, layerColor: '#2ecc71' } },
                 { data: { id: 'layer-core', label: 'Core Wallet', isLayer: true, layerColor: '#34495e' } },
 
-                // EXTERNAL SYSTEMS
-                { data: { id: 'hydration', label: 'Hydration', layer: 'External', status: 'external' } },
-                { data: { id: 'parity', label: 'Parity Primitives', layer: 'External', status: 'external' } },
-                { data: { id: 'legal', label: 'Legal Structure', layer: 'External', status: 'external' } },
+                // EXTERNAL SYSTEMS (no direct revenue)
+                { data: { id: 'hydration', label: 'Hydration', layer: 'External', status: 'external', revenue: 0 } },
+                { data: { id: 'parity', label: 'Parity Primitives', layer: 'External', status: 'external', revenue: 0 } },
+                { data: { id: 'legal', label: 'Legal Structure', layer: 'External', status: 'external', revenue: 0 } },
 
                 // FINANCIAL LAYER
-                { data: { id: 'swaps', label: 'Swaps', layer: 'Financial', status: 'live' } },
-                { data: { id: 'lending', label: 'Lending', layer: 'Financial', status: 'blocked' } },
-                { data: { id: 'lp', label: 'LP Provision', layer: 'Financial', status: 'blocked' } },
-                { data: { id: 'bridges', label: 'Bridges', layer: 'Financial', status: 'live' } },
-                { data: { id: 'yieldv1', label: 'Yield V1', layer: 'Financial', status: 'blocked' } },
-                { data: { id: 'yieldv2', label: 'Yield V2', layer: 'Financial', status: 'blocked' } },
-                { data: { id: 'staking', label: 'Staking', layer: 'Financial', status: 'live' } },
-                { data: { id: 'onoff-ramps', label: 'On/Off Ramps', layer: 'Financial', status: 'live' } },
-                { data: { id: 'debit-card', label: 'Debit Card', layer: 'Financial', status: 'live' } },
-                { data: { id: 'payment-rails', label: 'Payment Rails', layer: 'Financial', status: 'planned' } },
-                { data: { id: 'shots-f2p', label: 'Nova Shots F2P', layer: 'Financial', status: 'live' } },
-                { data: { id: 'shots-real', label: 'Nova Shots Real', layer: 'Financial', status: 'blocked' } },
+                { data: { id: 'swaps', label: 'Swaps', layer: 'Financial', status: 'live', revenue: 3 } },
+                { data: { id: 'lending', label: 'Lending', layer: 'Financial', status: 'blocked', revenue: 3 } },
+                { data: { id: 'lp', label: 'LP Provision', layer: 'Financial', status: 'blocked', revenue: 2 } },
+                { data: { id: 'bridges', label: 'Bridges', layer: 'Financial', status: 'live', revenue: 2 } },
+                { data: { id: 'yieldv1', label: 'Yield V1', layer: 'Financial', status: 'blocked', revenue: 4 } },
+                { data: { id: 'yieldv2', label: 'Yield V2', layer: 'Financial', status: 'blocked', revenue: 5 } },
+                { data: { id: 'staking', label: 'Staking', layer: 'Financial', status: 'live', revenue: 3 } },
+                { data: { id: 'onoff-ramps', label: 'On/Off Ramps', layer: 'Financial', status: 'live', revenue: 1 } },
+                { data: { id: 'debit-card', label: 'Debit Card', layer: 'Financial', status: 'live', revenue: 1 } },
+                { data: { id: 'payment-rails', label: 'Payment Rails', layer: 'Financial', status: 'planned', revenue: 0 } },
+                { data: { id: 'shots-f2p', label: 'Nova Shots F2P', layer: 'Financial', status: 'live', revenue: 0 } },
+                { data: { id: 'shots-real', label: 'Nova Shots Real', layer: 'Financial', status: 'blocked', revenue: 5 } },
 
-                // SOCIAL LAYER
-                { data: { id: 'chat', label: 'Chat', layer: 'Social', status: 'planned' } },
-                { data: { id: 'contacts', label: 'Contacts', layer: 'Social', status: 'planned' } },
-                { data: { id: 'groups', label: 'Groups', layer: 'Social', status: 'planned' } },
-                { data: { id: 'social-payments', label: 'Social Payments', layer: 'Social', status: 'planned' } },
+                // SOCIAL LAYER (no direct revenue)
+                { data: { id: 'chat', label: 'Chat', layer: 'Social', status: 'planned', revenue: 0 } },
+                { data: { id: 'contacts', label: 'Contacts', layer: 'Social', status: 'planned', revenue: 0 } },
+                { data: { id: 'groups', label: 'Groups', layer: 'Social', status: 'planned', revenue: 0 } },
+                { data: { id: 'social-payments', label: 'Social Payments', layer: 'Social', status: 'planned', revenue: 0 } },
 
-                // IDENTITY LAYER
-                { data: { id: 'did', label: 'DID', layer: 'Identity', status: 'planned' } },
-                { data: { id: 'credentials', label: 'Credentials', layer: 'Identity', status: 'planned' } },
-                { data: { id: 'reputation', label: 'Reputation', layer: 'Identity', status: 'planned' } },
-                { data: { id: 'pop', label: 'Proof of Personhood', layer: 'Identity', status: 'planned' } },
+                // IDENTITY LAYER (no direct revenue)
+                { data: { id: 'did', label: 'DID', layer: 'Identity', status: 'planned', revenue: 0 } },
+                { data: { id: 'credentials', label: 'Credentials', layer: 'Identity', status: 'planned', revenue: 0 } },
+                { data: { id: 'reputation', label: 'Reputation', layer: 'Identity', status: 'planned', revenue: 0 } },
+                { data: { id: 'pop', label: 'Proof of Personhood', layer: 'Identity', status: 'planned', revenue: 0 } },
 
-                // CUSTOMIZATION LAYER
-                { data: { id: 'themes', label: 'Themes', layer: 'Customization', status: 'planned' } },
-                { data: { id: 'profiles', label: 'Profiles', layer: 'Customization', status: 'planned' } },
-                { data: { id: 'stickers', label: 'Stickers', layer: 'Customization', status: 'planned' } },
-                { data: { id: 'rarity', label: 'Rarity Tiers', layer: 'Customization', status: 'planned' } },
+                // CUSTOMIZATION LAYER (no direct revenue)
+                { data: { id: 'themes', label: 'Themes', layer: 'Customization', status: 'planned', revenue: 0 } },
+                { data: { id: 'profiles', label: 'Profiles', layer: 'Customization', status: 'planned', revenue: 0 } },
+                { data: { id: 'stickers', label: 'Stickers', layer: 'Customization', status: 'planned', revenue: 0 } },
+                { data: { id: 'rarity', label: 'Rarity Tiers', layer: 'Customization', status: 'planned', revenue: 0 } },
 
                 // DISCOVERY LAYER
-                { data: { id: 'dapp-browser', label: 'DApp Browser', layer: 'Discovery', status: 'live' } },
-                { data: { id: 'news-feed', label: 'News Feed', layer: 'Discovery', status: 'planned' } },
-                { data: { id: 'alerts', label: 'Alerts', layer: 'Discovery', status: 'live' } },
-                { data: { id: 'banner-ads', label: 'Banner Ads', layer: 'Discovery', status: 'planned' } },
-                { data: { id: 'push-notifs', label: 'Push Notifications', layer: 'Discovery', status: 'live' } },
-                { data: { id: 'asset-screen', label: 'Asset Screen', layer: 'Discovery', status: 'live' } },
+                { data: { id: 'dapp-browser', label: 'DApp Browser', layer: 'Discovery', status: 'live', revenue: 1 } },
+                { data: { id: 'news-feed', label: 'News Feed', layer: 'Discovery', status: 'planned', revenue: 0 } },
+                { data: { id: 'alerts', label: 'Alerts', layer: 'Discovery', status: 'live', revenue: 0 } },
+                { data: { id: 'banner-ads', label: 'Banner Ads', layer: 'Discovery', status: 'planned', revenue: 1 } },
+                { data: { id: 'push-notifs', label: 'Push Notifications', layer: 'Discovery', status: 'live', revenue: 1 } },
+                { data: { id: 'asset-screen', label: 'Asset Screen', layer: 'Discovery', status: 'live', revenue: 1 } },
 
-                // ENTERTAINMENT LAYER
-                { data: { id: 'quests', label: 'Quests', layer: 'Entertainment', status: 'planned' } },
+                // ENTERTAINMENT LAYER (no direct revenue)
+                { data: { id: 'quests', label: 'Quests', layer: 'Entertainment', status: 'planned', revenue: 0 } },
 
                 // XP SYSTEM
-                { data: { id: 'xp-core', label: 'XP Core', layer: 'XP System', status: 'planned' } },
-                { data: { id: 'leaderboards', label: 'Leaderboards', layer: 'XP System', status: 'planned' } },
-                { data: { id: 'partner-tasks', label: 'Partner Tasks', layer: 'XP System', status: 'planned' } },
+                { data: { id: 'xp-core', label: 'XP Core', layer: 'XP System', status: 'planned', revenue: 0 } },
+                { data: { id: 'leaderboards', label: 'Leaderboards', layer: 'XP System', status: 'planned', revenue: 0 } },
+                { data: { id: 'partner-tasks', label: 'Partner Tasks', layer: 'XP System', status: 'planned', revenue: 2 } },
 
                 // CORE WALLET
-                { data: { id: 'account-mgmt', label: 'Account Mgmt', layer: 'Core Wallet', status: 'live' } },
-                { data: { id: 'network-support', label: 'Networks', layer: 'Core Wallet', status: 'live' } },
-                { data: { id: 'connectivity', label: 'Connectivity', layer: 'Core Wallet', status: 'live' } },
-                { data: { id: 'hardware-wallets', label: 'Hardware Wallets', layer: 'Core Wallet', status: 'live' } },
-                { data: { id: 'governance', label: 'Governance', layer: 'Core Wallet', status: 'live' } },
-                { data: { id: 'address-book', label: 'Address Book', layer: 'Core Wallet', status: 'planned' } },
-                { data: { id: 'multichain-history', label: 'History', layer: 'Core Wallet', status: 'planned' } },
-                { data: { id: 'light-clients', label: 'Light Clients', layer: 'Core Wallet', status: 'planned' } }
+                { data: { id: 'account-mgmt', label: 'Account Mgmt', layer: 'Core Wallet', status: 'live', revenue: 0 } },
+                { data: { id: 'network-support', label: 'Networks', layer: 'Core Wallet', status: 'live', revenue: 0 } },
+                { data: { id: 'connectivity', label: 'Connectivity', layer: 'Core Wallet', status: 'live', revenue: 0 } },
+                { data: { id: 'hardware-wallets', label: 'Hardware Wallets', layer: 'Core Wallet', status: 'live', revenue: 0 } },
+                { data: { id: 'governance', label: 'Governance', layer: 'Core Wallet', status: 'live', revenue: 1 } },
+                { data: { id: 'address-book', label: 'Address Book', layer: 'Core Wallet', status: 'planned', revenue: 0 } },
+                { data: { id: 'multichain-history', label: 'History', layer: 'Core Wallet', status: 'planned', revenue: 0 } },
+                { data: { id: 'light-clients', label: 'Light Clients', layer: 'Core Wallet', status: 'planned', revenue: 0 } }
             ],
 
             edges: [
