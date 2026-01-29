@@ -149,8 +149,8 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 04-01-PLAN.md - Revenue data attributes + heatmap styling + toggle filter (REV-01, REV-03)
-- [ ] 04-02-PLAN.md - Revenue summary table + verification checkpoint (REV-02)
+- [x] 04-01-PLAN.md - Revenue data attributes + heatmap styling + toggle filter (REV-01, REV-03)
+- [x] 04-02-PLAN.md - Revenue summary table + verification checkpoint (REV-02)
 
 ---
 
@@ -181,7 +181,7 @@ Plans:
 | 2 | Primary Hierarchy View | Complete | HIER-01, HIER-02, HIER-03, HIER-04 |
 | 3 | Dependency & Flow Diagrams | Complete | DEP-01, DEP-02, DEP-03, DEP-04, DEP-05 |
 | 3.1 | Interactive Dependency Explorer | Complete | INT-01, INT-02, INT-03, INT-04, INT-05 |
-| 4 | Revenue Visualization | Pending | REV-01, REV-02, REV-03 |
+| 4 | Revenue Visualization | Complete | REV-01, REV-02, REV-03 |
 | 5 | Polish & Export | Pending | CORE-01 |
 
 ## Coverage Validation
@@ -220,4 +220,5 @@ Plans:
 *Phase 3 completed: 2026-01-29*
 *Phase 3.1 inserted: 2026-01-29 — Interactive Dependency Explorer*
 *Phase 3.1 pivoted: 2026-01-29 — Cytoscape.js → Excalidraw (layout issues)*
-*Next: `/gsd:discuss-phase 3.1`*
+*Phase 4 completed: 2026-01-29 — Revenue heatmap + summary table in Cytoscape*
+*Next: `/gsd:plan-phase 5`*
