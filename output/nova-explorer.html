@@ -52,6 +52,41 @@
             line-height: 1.5;
         }
 
+        .filter-group {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            color: #666;
+            margin-right: 6px;
+        }
+
+        .filter-btn {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: #f8f9fa;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: inherit;
+            transition: all 0.15s ease;
+        }
+
+        .filter-btn:hover {
+            background: #e9ecef;
+        }
+
+        .filter-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+
         #info-panel {
             position: fixed;
             top: 20px;
@@ -211,7 +246,13 @@
 
     <div id="control-panel">
         <h1>Nova 2.0 Architecture</h1>
-        <p>Click any node to explore dependencies:</p>
+        <div class="filter-group">
+            <span class="filter-label">Show:</span>
+            <button id="filter-all" class="filter-btn active">All</button>
+            <button id="filter-blockers" class="filter-btn">Blockers</button>
+            <button id="filter-enablers" class="filter-btn">Enablers</button>
+        </div>
+        <p style="margin-top: 10px;">Click any node to explore dependencies:</p>
         <p style="margin-top: 8px;">
             <strong style="color: #e74c3c;">Red highlight</strong> = What blocks this<br>
             <strong style="color: #27ae60;">Green highlight</strong> = What this enables
@@ -617,41 +658,114 @@
         var infoBlockers = document.getElementById('info-blockers');
         var infoEnables = document.getElementById('info-enables');
 
+        // Filter state
+        var currentFilter = 'all';
+
+        // Apply filter function
+        function applyFilter(filterType) {
+            currentFilter = filterType;
+
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            document.getElementById('filter-' + filterType).classList.add('active');
+
+            cy.startBatch();
+
+            // Clear any highlights first
+            cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight');
+
+            // Show all elements first
+            cy.elements().show();
+
+            switch(filterType) {
+                case 'blockers':
+                    // Hide feeds_into edges, show only blocked_by and depends_on
+                    cy.edges().filter('[type="feeds_into"]').hide();
+                    break;
+                case 'enablers':
+                    // Hide blocked_by and depends_on edges, show only feeds_into
+                    cy.edges().filter('[type="blocked_by"],[type="depends_on"]').hide();
+                    break;
+                case 'all':
+                    // Already showing all
+                    break;
+            }
+
+            // Hide info panel when filter changes
+            infoPanel.style.display = 'none';
+
+            cy.endBatch();
+        }
+
+        // Attach click handlers to filter buttons
+        document.getElementById('filter-all').addEventListener('click', function() {
+            applyFilter('all');
+        });
+        document.getElementById('filter-blockers').addEventListener('click', function() {
+            applyFilter('blockers');
+        });
+        document.getElementById('filter-enablers').addEventListener('click', function() {
+            applyFilter('enablers');
+        });
+
         // Node tap handler
         cy.on('tap', 'node', function(evt) {
             var node = evt.target;
 
             cy.startBatch();
 
-            // Reset all styles
+            // Reset all styles but preserve filter visibility
             cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight');
+
+            // Re-apply current filter to ensure edge visibility is correct
+            cy.edges().show();
+            if (currentFilter === 'blockers') {
+                cy.edges().filter('[type="feeds_into"]').hide();
+            } else if (currentFilter === 'enablers') {
+                cy.edges().filter('[type="blocked_by"],[type="depends_on"]').hide();
+            }
 
             // Highlight selected node
             node.addClass('highlighted');
 
-            // Find blockers (what this node is blocked by / depends on)
-            var blockerEdges = node.outgoers('edge').filter('[type="blocked_by"],[type="depends_on"]');
-            var blockerNodes = blockerEdges.targets();
-            blockerEdges.addClass('highlighted');
-            blockerNodes.addClass('blocker-highlight');
+            // Track connected elements for fading
+            var connected = node;
+            var blockerNodesCount = 0;
+            var enablerNodesCount = 0;
 
-            // Find what feeds into this node (things that enable this)
-            var enablerEdges = node.incomers('edge').filter('[type="feeds_into"]');
-            var enabledByNodes = enablerEdges.sources();
-            enablerEdges.addClass('highlighted');
-            enabledByNodes.addClass('enabler-highlight');
+            // Find blockers (what this node is blocked by / depends on) - only if filter allows
+            if (currentFilter === 'all' || currentFilter === 'blockers') {
+                var blockerEdges = node.outgoers('edge').filter('[type="blocked_by"],[type="depends_on"]');
+                var blockerNodes = blockerEdges.targets();
+                blockerEdges.addClass('highlighted');
+                blockerNodes.addClass('blocker-highlight');
+                connected = connected.union(blockerEdges).union(blockerNodes);
+                blockerNodesCount = blockerNodes.length;
+            }
 
-            // Also find what this node feeds into (what it enables)
-            var feedsIntoEdges = node.outgoers('edge').filter('[type="feeds_into"]');
-            var feedsIntoNodes = feedsIntoEdges.targets();
-            feedsIntoEdges.addClass('highlighted');
-            feedsIntoNodes.addClass('enabler-highlight');
+            // Find what feeds into this node and what this node feeds into - only if filter allows
+            if (currentFilter === 'all' || currentFilter === 'enablers') {
+                // Find what feeds into this node (things that enable this)
+                var enablerEdges = node.incomers('edge').filter('[type="feeds_into"]');
+                var enabledByNodes = enablerEdges.sources();
+                enablerEdges.addClass('highlighted');
+                enabledByNodes.addClass('enabler-highlight');
+                connected = connected.union(enablerEdges).union(enabledByNodes);
 
-            // Fade everything not connected
-            var connected = node.union(blockerEdges).union(blockerNodes)
-                               .union(enablerEdges).union(enabledByNodes)
-                               .union(feedsIntoEdges).union(feedsIntoNodes);
-            cy.elements().not(connected).addClass('faded');
+                // Also find what this node feeds into (what it enables)
+                var feedsIntoEdges = node.outgoers('edge').filter('[type="feeds_into"]');
+                var feedsIntoNodes = feedsIntoEdges.targets();
+                feedsIntoEdges.addClass('highlighted');
+                feedsIntoNodes.addClass('enabler-highlight');
+                connected = connected.union(feedsIntoEdges).union(feedsIntoNodes);
+
+                enablerNodesCount = feedsIntoNodes.length + enabledByNodes.length;
+            }
+
+            // Fade everything not connected (only visible elements)
+            cy.elements(':visible').not(connected).addClass('faded');
 
             cy.endBatch();
 
@@ -664,16 +778,28 @@
             infoStatus.textContent = nodeData.status.charAt(0).toUpperCase() + nodeData.status.slice(1);
             infoStatus.className = 'info-value ' + statusClass;
 
-            infoBlockers.textContent = blockerNodes.length;
-            infoEnables.textContent = feedsIntoNodes.length + enabledByNodes.length;
+            // Calculate counts based on all relationships, not just filtered
+            var allBlockerEdges = node.outgoers('edge').filter('[type="blocked_by"],[type="depends_on"]');
+            var allFeedsIntoEdges = node.outgoers('edge').filter('[type="feeds_into"]');
+            var allEnabledByEdges = node.incomers('edge').filter('[type="feeds_into"]');
+
+            infoBlockers.textContent = allBlockerEdges.targets().length;
+            infoEnables.textContent = allFeedsIntoEdges.targets().length + allEnabledByEdges.sources().length;
 
             infoPanel.style.display = 'block';
         });
 
-        // Background tap to reset
+        // Background tap to reset (preserves filter state)
         cy.on('tap', function(evt) {
             if (evt.target === cy) {
                 cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight');
+                // Re-apply current filter to maintain edge visibility
+                cy.edges().show();
+                if (currentFilter === 'blockers') {
+                    cy.edges().filter('[type="feeds_into"]').hide();
+                } else if (currentFilter === 'enablers') {
+                    cy.edges().filter('[type="blocked_by"],[type="depends_on"]').hide();
+                }
                 infoPanel.style.display = 'none';
             }
         });
