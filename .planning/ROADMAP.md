@@ -58,6 +58,11 @@ Plans:
 
 **Rationale:** Hierarchy is foundational - it establishes the structure that dependency and revenue views will reference. Research recommends max 4 hierarchy levels with clear abstraction boundaries.
 
+**Plans:** 1 plan
+
+Plans:
+- [ ] 02-01-PLAN.md - Transform nova-2.0-architecture.txt to Markmap markdown with 8-color layer coding
+
 ---
 
 ### Phase 3: Dependency & Flow Diagrams
