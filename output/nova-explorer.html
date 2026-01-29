@@ -322,175 +322,193 @@
 
     <script>
         // Nova 2.0 Architecture Data Model
-        // Extracted from: nova-architecture.md, deps-depends-on.md, deps-feeds-into.md
+        // Flat nodes with tree edges (no compound nesting)
 
         var elements = {
             nodes: [
-                // ========================================
+                // ROOT
+                { data: { id: 'nova', label: 'Nova 2.0', isRoot: true } },
+
+                // LAYER NODES
+                { data: { id: 'layer-external', label: 'External', isLayer: true, layerColor: '#7f8c8d' } },
+                { data: { id: 'layer-financial', label: 'Financial', isLayer: true, layerColor: '#e74c3c' } },
+                { data: { id: 'layer-social', label: 'Social', isLayer: true, layerColor: '#3498db' } },
+                { data: { id: 'layer-identity', label: 'Identity', isLayer: true, layerColor: '#9b59b6' } },
+                { data: { id: 'layer-customization', label: 'Customization', isLayer: true, layerColor: '#1abc9c' } },
+                { data: { id: 'layer-discovery', label: 'Discovery', isLayer: true, layerColor: '#f39c12' } },
+                { data: { id: 'layer-entertainment', label: 'Entertainment', isLayer: true, layerColor: '#e91e63' } },
+                { data: { id: 'layer-xp', label: 'XP System', isLayer: true, layerColor: '#2ecc71' } },
+                { data: { id: 'layer-core', label: 'Core Wallet', isLayer: true, layerColor: '#34495e' } },
+
                 // EXTERNAL SYSTEMS
-                // ========================================
                 { data: { id: 'hydration', label: 'Hydration', layer: 'External', status: 'external' } },
                 { data: { id: 'parity', label: 'Parity Primitives', layer: 'External', status: 'external' } },
                 { data: { id: 'legal', label: 'Legal Structure', layer: 'External', status: 'external' } },
 
-                // ========================================
-                // FINANCIAL LAYER - DeFi Corner
-                // ========================================
+                // FINANCIAL LAYER
                 { data: { id: 'swaps', label: 'Swaps', layer: 'Financial', status: 'live' } },
                 { data: { id: 'lending', label: 'Lending', layer: 'Financial', status: 'blocked' } },
                 { data: { id: 'lp', label: 'LP Provision', layer: 'Financial', status: 'blocked' } },
                 { data: { id: 'bridges', label: 'Bridges', layer: 'Financial', status: 'live' } },
-                { data: { id: 'yieldv1', label: 'Yield Optimizer V1', layer: 'Financial', status: 'blocked' } },
-                { data: { id: 'yieldv2', label: 'Yield Optimizer V2', layer: 'Financial', status: 'blocked' } },
-
-                // FINANCIAL LAYER - Staking
+                { data: { id: 'yieldv1', label: 'Yield V1', layer: 'Financial', status: 'blocked' } },
+                { data: { id: 'yieldv2', label: 'Yield V2', layer: 'Financial', status: 'blocked' } },
                 { data: { id: 'staking', label: 'Staking', layer: 'Financial', status: 'live' } },
-                { data: { id: 'dot-staking', label: 'DOT/KSM Staking', layer: 'Financial', status: 'live' } },
-                { data: { id: 'parachain-staking', label: 'Parachain Staking', layer: 'Financial', status: 'live' } },
-
-                // FINANCIAL LAYER - Payments & Fiat
                 { data: { id: 'onoff-ramps', label: 'On/Off Ramps', layer: 'Financial', status: 'live' } },
-                { data: { id: 'debit-card', label: 'Polkadot Debit Card', layer: 'Financial', status: 'live' } },
+                { data: { id: 'debit-card', label: 'Debit Card', layer: 'Financial', status: 'live' } },
                 { data: { id: 'payment-rails', label: 'Payment Rails', layer: 'Financial', status: 'planned' } },
-
-                // FINANCIAL LAYER - Prediction Markets
                 { data: { id: 'shots-f2p', label: 'Nova Shots F2P', layer: 'Financial', status: 'live' } },
-                { data: { id: 'shots-real', label: 'Nova Shots Real-Money', layer: 'Financial', status: 'blocked' } },
+                { data: { id: 'shots-real', label: 'Nova Shots Real', layer: 'Financial', status: 'blocked' } },
 
-                // ========================================
                 // SOCIAL LAYER
-                // ========================================
                 { data: { id: 'chat', label: 'Chat', layer: 'Social', status: 'planned' } },
                 { data: { id: 'contacts', label: 'Contacts', layer: 'Social', status: 'planned' } },
                 { data: { id: 'groups', label: 'Groups', layer: 'Social', status: 'planned' } },
                 { data: { id: 'social-payments', label: 'Social Payments', layer: 'Social', status: 'planned' } },
 
-                // ========================================
                 // IDENTITY LAYER
-                // ========================================
                 { data: { id: 'did', label: 'DID', layer: 'Identity', status: 'planned' } },
                 { data: { id: 'credentials', label: 'Credentials', layer: 'Identity', status: 'planned' } },
                 { data: { id: 'reputation', label: 'Reputation', layer: 'Identity', status: 'planned' } },
                 { data: { id: 'pop', label: 'Proof of Personhood', layer: 'Identity', status: 'planned' } },
 
-                // ========================================
                 // CUSTOMIZATION LAYER
-                // ========================================
-                { data: { id: 'themes', label: 'Wallet Themes', layer: 'Customization', status: 'planned' } },
-                { data: { id: 'profiles', label: 'Profile Customization', layer: 'Customization', status: 'planned' } },
-                { data: { id: 'stickers', label: 'Stickers & Emojis', layer: 'Customization', status: 'planned' } },
+                { data: { id: 'themes', label: 'Themes', layer: 'Customization', status: 'planned' } },
+                { data: { id: 'profiles', label: 'Profiles', layer: 'Customization', status: 'planned' } },
+                { data: { id: 'stickers', label: 'Stickers', layer: 'Customization', status: 'planned' } },
                 { data: { id: 'rarity', label: 'Rarity Tiers', layer: 'Customization', status: 'planned' } },
 
-                // ========================================
                 // DISCOVERY LAYER
-                // ========================================
                 { data: { id: 'dapp-browser', label: 'DApp Browser', layer: 'Discovery', status: 'live' } },
                 { data: { id: 'news-feed', label: 'News Feed', layer: 'Discovery', status: 'planned' } },
-                { data: { id: 'alerts', label: 'Alerts & Opportunities', layer: 'Discovery', status: 'live' } },
+                { data: { id: 'alerts', label: 'Alerts', layer: 'Discovery', status: 'live' } },
                 { data: { id: 'banner-ads', label: 'Banner Ads', layer: 'Discovery', status: 'planned' } },
                 { data: { id: 'push-notifs', label: 'Push Notifications', layer: 'Discovery', status: 'live' } },
                 { data: { id: 'asset-screen', label: 'Asset Screen', layer: 'Discovery', status: 'live' } },
 
-                // ========================================
                 // ENTERTAINMENT LAYER
-                // ========================================
                 { data: { id: 'quests', label: 'Quests', layer: 'Entertainment', status: 'planned' } },
 
-                // ========================================
                 // XP SYSTEM
-                // ========================================
                 { data: { id: 'xp-core', label: 'XP Core', layer: 'XP System', status: 'planned' } },
                 { data: { id: 'leaderboards', label: 'Leaderboards', layer: 'XP System', status: 'planned' } },
-                { data: { id: 'partner-tasks', label: 'Partner Task Integration', layer: 'XP System', status: 'planned' } },
+                { data: { id: 'partner-tasks', label: 'Partner Tasks', layer: 'XP System', status: 'planned' } },
 
-                // ========================================
                 // CORE WALLET
-                // ========================================
-                { data: { id: 'account-mgmt', label: 'Account Management', layer: 'Core Wallet', status: 'live' } },
-                { data: { id: 'network-support', label: 'Network Support', layer: 'Core Wallet', status: 'live' } },
+                { data: { id: 'account-mgmt', label: 'Account Mgmt', layer: 'Core Wallet', status: 'live' } },
+                { data: { id: 'network-support', label: 'Networks', layer: 'Core Wallet', status: 'live' } },
                 { data: { id: 'connectivity', label: 'Connectivity', layer: 'Core Wallet', status: 'live' } },
                 { data: { id: 'hardware-wallets', label: 'Hardware Wallets', layer: 'Core Wallet', status: 'live' } },
                 { data: { id: 'governance', label: 'Governance', layer: 'Core Wallet', status: 'live' } },
                 { data: { id: 'address-book', label: 'Address Book', layer: 'Core Wallet', status: 'planned' } },
-                { data: { id: 'multichain-history', label: 'Multi-chain History', layer: 'Core Wallet', status: 'planned' } },
+                { data: { id: 'multichain-history', label: 'History', layer: 'Core Wallet', status: 'planned' } },
                 { data: { id: 'light-clients', label: 'Light Clients', layer: 'Core Wallet', status: 'planned' } }
             ],
 
             edges: [
-                // ========================================
-                // BLOCKED BY / DEPENDS ON RELATIONSHIPS
-                // (from deps-depends-on.md)
-                // ========================================
+                // TREE STRUCTURE EDGES (hierarchy)
+                { data: { source: 'nova', target: 'layer-external', type: 'hierarchy' } },
+                { data: { source: 'nova', target: 'layer-financial', type: 'hierarchy' } },
+                { data: { source: 'nova', target: 'layer-social', type: 'hierarchy' } },
+                { data: { source: 'nova', target: 'layer-identity', type: 'hierarchy' } },
+                { data: { source: 'nova', target: 'layer-customization', type: 'hierarchy' } },
+                { data: { source: 'nova', target: 'layer-discovery', type: 'hierarchy' } },
+                { data: { source: 'nova', target: 'layer-entertainment', type: 'hierarchy' } },
+                { data: { source: 'nova', target: 'layer-xp', type: 'hierarchy' } },
+                { data: { source: 'nova', target: 'layer-core', type: 'hierarchy' } },
 
-                // DeFi blocked by Hydration
-                { data: { id: 'e1', source: 'lending', target: 'hydration', type: 'blocked_by' } },
-                { data: { id: 'e2', source: 'lp', target: 'hydration', type: 'blocked_by' } },
-                { data: { id: 'e3', source: 'yieldv1', target: 'hydration', type: 'depends_on' } },
+                // Layer to features
+                { data: { source: 'layer-external', target: 'hydration', type: 'hierarchy' } },
+                { data: { source: 'layer-external', target: 'parity', type: 'hierarchy' } },
+                { data: { source: 'layer-external', target: 'legal', type: 'hierarchy' } },
 
-                // Yield V1 requires internal features
-                { data: { id: 'e4', source: 'yieldv1', target: 'swaps', type: 'depends_on' } },
-                { data: { id: 'e5', source: 'yieldv1', target: 'lending', type: 'depends_on' } },
-                { data: { id: 'e6', source: 'yieldv1', target: 'lp', type: 'depends_on' } },
+                { data: { source: 'layer-financial', target: 'swaps', type: 'hierarchy' } },
+                { data: { source: 'layer-financial', target: 'lending', type: 'hierarchy' } },
+                { data: { source: 'layer-financial', target: 'lp', type: 'hierarchy' } },
+                { data: { source: 'layer-financial', target: 'bridges', type: 'hierarchy' } },
+                { data: { source: 'layer-financial', target: 'yieldv1', type: 'hierarchy' } },
+                { data: { source: 'layer-financial', target: 'yieldv2', type: 'hierarchy' } },
+                { data: { source: 'layer-financial', target: 'staking', type: 'hierarchy' } },
+                { data: { source: 'layer-financial', target: 'onoff-ramps', type: 'hierarchy' } },
+                { data: { source: 'layer-financial', target: 'debit-card', type: 'hierarchy' } },
+                { data: { source: 'layer-financial', target: 'payment-rails', type: 'hierarchy' } },
+                { data: { source: 'layer-financial', target: 'shots-f2p', type: 'hierarchy' } },
+                { data: { source: 'layer-financial', target: 'shots-real', type: 'hierarchy' } },
 
-                // Yield V2 requires V1 and bridges
-                { data: { id: 'e7', source: 'yieldv2', target: 'yieldv1', type: 'depends_on' } },
-                { data: { id: 'e8', source: 'yieldv2', target: 'bridges', type: 'depends_on' } },
+                { data: { source: 'layer-social', target: 'chat', type: 'hierarchy' } },
+                { data: { source: 'layer-social', target: 'contacts', type: 'hierarchy' } },
+                { data: { source: 'layer-social', target: 'groups', type: 'hierarchy' } },
+                { data: { source: 'layer-social', target: 'social-payments', type: 'hierarchy' } },
 
-                // Nova Shots Real-Money blocked by Legal
-                { data: { id: 'e9', source: 'shots-real', target: 'legal', type: 'blocked_by' } },
+                { data: { source: 'layer-identity', target: 'did', type: 'hierarchy' } },
+                { data: { source: 'layer-identity', target: 'credentials', type: 'hierarchy' } },
+                { data: { source: 'layer-identity', target: 'reputation', type: 'hierarchy' } },
+                { data: { source: 'layer-identity', target: 'pop', type: 'hierarchy' } },
 
-                // Social Layer depends on Parity
-                { data: { id: 'e10', source: 'chat', target: 'parity', type: 'depends_on' } },
-                { data: { id: 'e11', source: 'contacts', target: 'parity', type: 'depends_on' } },
-                { data: { id: 'e12', source: 'groups', target: 'parity', type: 'depends_on' } },
+                { data: { source: 'layer-customization', target: 'themes', type: 'hierarchy' } },
+                { data: { source: 'layer-customization', target: 'profiles', type: 'hierarchy' } },
+                { data: { source: 'layer-customization', target: 'stickers', type: 'hierarchy' } },
+                { data: { source: 'layer-customization', target: 'rarity', type: 'hierarchy' } },
 
-                // Groups requires DID
-                { data: { id: 'e13', source: 'groups', target: 'did', type: 'depends_on' } },
+                { data: { source: 'layer-discovery', target: 'dapp-browser', type: 'hierarchy' } },
+                { data: { source: 'layer-discovery', target: 'news-feed', type: 'hierarchy' } },
+                { data: { source: 'layer-discovery', target: 'alerts', type: 'hierarchy' } },
+                { data: { source: 'layer-discovery', target: 'banner-ads', type: 'hierarchy' } },
+                { data: { source: 'layer-discovery', target: 'push-notifs', type: 'hierarchy' } },
+                { data: { source: 'layer-discovery', target: 'asset-screen', type: 'hierarchy' } },
 
-                // Social Payments depends on Chat + Contacts
-                { data: { id: 'e14', source: 'social-payments', target: 'chat', type: 'depends_on' } },
-                { data: { id: 'e15', source: 'social-payments', target: 'contacts', type: 'depends_on' } },
+                { data: { source: 'layer-entertainment', target: 'quests', type: 'hierarchy' } },
 
-                // Identity Layer depends on Parity
-                { data: { id: 'e16', source: 'did', target: 'parity', type: 'depends_on' } },
-                { data: { id: 'e17', source: 'credentials', target: 'parity', type: 'depends_on' } },
-                { data: { id: 'e18', source: 'reputation', target: 'parity', type: 'depends_on' } },
-                { data: { id: 'e19', source: 'pop', target: 'parity', type: 'depends_on' } },
+                { data: { source: 'layer-xp', target: 'xp-core', type: 'hierarchy' } },
+                { data: { source: 'layer-xp', target: 'leaderboards', type: 'hierarchy' } },
+                { data: { source: 'layer-xp', target: 'partner-tasks', type: 'hierarchy' } },
 
-                // ========================================
-                // FEEDS INTO / ENABLES RELATIONSHIPS
-                // (from deps-feeds-into.md)
-                // ========================================
+                { data: { source: 'layer-core', target: 'account-mgmt', type: 'hierarchy' } },
+                { data: { source: 'layer-core', target: 'network-support', type: 'hierarchy' } },
+                { data: { source: 'layer-core', target: 'connectivity', type: 'hierarchy' } },
+                { data: { source: 'layer-core', target: 'hardware-wallets', type: 'hierarchy' } },
+                { data: { source: 'layer-core', target: 'governance', type: 'hierarchy' } },
+                { data: { source: 'layer-core', target: 'address-book', type: 'hierarchy' } },
+                { data: { source: 'layer-core', target: 'multichain-history', type: 'hierarchy' } },
+                { data: { source: 'layer-core', target: 'light-clients', type: 'hierarchy' } },
 
-                // Nova Shots F2P feeds into monetizable features
-                { data: { id: 'f1', source: 'shots-f2p', target: 'swaps', type: 'feeds_into' } },
-                { data: { id: 'f2', source: 'shots-f2p', target: 'lending', type: 'feeds_into' } },
-                { data: { id: 'f3', source: 'shots-f2p', target: 'staking', type: 'feeds_into' } },
-                { data: { id: 'f4', source: 'shots-f2p', target: 'social-payments', type: 'feeds_into' } },
-                { data: { id: 'f5', source: 'shots-f2p', target: 'yieldv1', type: 'feeds_into' } },
+                // DEPENDENCY EDGES (blocked_by, depends_on, feeds_into)
+                { data: { source: 'lending', target: 'hydration', type: 'blocked_by' } },
+                { data: { source: 'lp', target: 'hydration', type: 'blocked_by' } },
+                { data: { source: 'yieldv1', target: 'hydration', type: 'depends_on' } },
+                { data: { source: 'yieldv1', target: 'swaps', type: 'depends_on' } },
+                { data: { source: 'yieldv1', target: 'lending', type: 'depends_on' } },
+                { data: { source: 'yieldv1', target: 'lp', type: 'depends_on' } },
+                { data: { source: 'yieldv2', target: 'yieldv1', type: 'depends_on' } },
+                { data: { source: 'yieldv2', target: 'bridges', type: 'depends_on' } },
+                { data: { source: 'shots-real', target: 'legal', type: 'blocked_by' } },
+                { data: { source: 'chat', target: 'parity', type: 'depends_on' } },
+                { data: { source: 'contacts', target: 'parity', type: 'depends_on' } },
+                { data: { source: 'groups', target: 'parity', type: 'depends_on' } },
+                { data: { source: 'groups', target: 'did', type: 'depends_on' } },
+                { data: { source: 'social-payments', target: 'chat', type: 'depends_on' } },
+                { data: { source: 'social-payments', target: 'contacts', type: 'depends_on' } },
+                { data: { source: 'did', target: 'parity', type: 'depends_on' } },
+                { data: { source: 'credentials', target: 'parity', type: 'depends_on' } },
+                { data: { source: 'reputation', target: 'parity', type: 'depends_on' } },
+                { data: { source: 'pop', target: 'parity', type: 'depends_on' } },
 
-                // Payment Rails feeds into Social Payments
-                { data: { id: 'f6', source: 'payment-rails', target: 'social-payments', type: 'feeds_into' } },
-
-                // Chat enables cosmetics and social payments
-                { data: { id: 'f7', source: 'chat', target: 'themes', type: 'feeds_into' } },
-                { data: { id: 'f8', source: 'chat', target: 'profiles', type: 'feeds_into' } },
-                { data: { id: 'f9', source: 'chat', target: 'stickers', type: 'feeds_into' } },
-
-                // Contacts enables discovery
-                { data: { id: 'f10', source: 'contacts', target: 'dapp-browser', type: 'feeds_into' } },
-
-                // Credentials enables token-gated groups
-                { data: { id: 'f11', source: 'credentials', target: 'groups', type: 'feeds_into' } },
-
-                // XP enables cosmetics, status, and rewards
-                { data: { id: 'f12', source: 'xp-core', target: 'themes', type: 'feeds_into' } },
-                { data: { id: 'f13', source: 'xp-core', target: 'profiles', type: 'feeds_into' } },
-                { data: { id: 'f14', source: 'xp-core', target: 'stickers', type: 'feeds_into' } },
-                { data: { id: 'f15', source: 'xp-core', target: 'leaderboards', type: 'feeds_into' } },
-
-                // Quests part of XP System
-                { data: { id: 'f16', source: 'quests', target: 'xp-core', type: 'feeds_into' } }
+                // FEEDS INTO / ENABLES
+                { data: { source: 'shots-f2p', target: 'swaps', type: 'feeds_into' } },
+                { data: { source: 'shots-f2p', target: 'lending', type: 'feeds_into' } },
+                { data: { source: 'shots-f2p', target: 'staking', type: 'feeds_into' } },
+                { data: { source: 'shots-f2p', target: 'social-payments', type: 'feeds_into' } },
+                { data: { source: 'shots-f2p', target: 'yieldv1', type: 'feeds_into' } },
+                { data: { source: 'payment-rails', target: 'social-payments', type: 'feeds_into' } },
+                { data: { source: 'chat', target: 'themes', type: 'feeds_into' } },
+                { data: { source: 'chat', target: 'profiles', type: 'feeds_into' } },
+                { data: { source: 'chat', target: 'stickers', type: 'feeds_into' } },
+                { data: { source: 'contacts', target: 'dapp-browser', type: 'feeds_into' } },
+                { data: { source: 'credentials', target: 'groups', type: 'feeds_into' } },
+                { data: { source: 'xp-core', target: 'themes', type: 'feeds_into' } },
+                { data: { source: 'xp-core', target: 'profiles', type: 'feeds_into' } },
+                { data: { source: 'xp-core', target: 'stickers', type: 'feeds_into' } },
+                { data: { source: 'xp-core', target: 'leaderboards', type: 'feeds_into' } },
+                { data: { source: 'quests', target: 'xp-core', type: 'feeds_into' } }
             ]
         };
 
@@ -501,21 +519,57 @@
             elements: elements,
 
             style: [
-                // Base node styles
+                // Root node
                 {
-                    selector: 'node',
+                    selector: 'node[?isRoot]',
                     style: {
                         'label': 'data(label)',
                         'text-valign': 'center',
                         'text-halign': 'center',
-                        'font-size': '11px',
+                        'font-size': '16px',
+                        'font-weight': '700',
+                        'color': '#fff',
+                        'width': '120px',
+                        'height': '40px',
+                        'background-color': '#2c3e50',
+                        'border-width': 3,
+                        'border-color': '#1a252f',
+                        'shape': 'roundrectangle'
+                    }
+                },
+
+                // Layer nodes
+                {
+                    selector: 'node[?isLayer]',
+                    style: {
+                        'label': 'data(label)',
+                        'text-valign': 'center',
+                        'text-halign': 'center',
+                        'font-size': '12px',
+                        'font-weight': '600',
+                        'color': '#fff',
+                        'width': '100px',
+                        'height': '32px',
+                        'background-color': 'data(layerColor)',
+                        'border-width': 2,
+                        'border-color': '#333',
+                        'shape': 'roundrectangle'
+                    }
+                },
+
+                // Feature nodes (default)
+                {
+                    selector: 'node[layer]',
+                    style: {
+                        'label': 'data(label)',
+                        'text-valign': 'center',
+                        'text-halign': 'center',
+                        'font-size': '10px',
                         'font-weight': '500',
                         'color': '#333',
-                        'text-outline-color': '#fff',
-                        'text-outline-width': '1px',
                         'width': 'label',
-                        'height': '32px',
-                        'padding': '12px',
+                        'height': '26px',
+                        'padding': '6px',
                         'shape': 'roundrectangle',
                         'background-color': '#f8f9fa',
                         'border-width': 2,
@@ -551,32 +605,31 @@
                 {
                     selector: 'node[status="external"]',
                     style: {
-                        'background-color': '#f5f5f5',
-                        'border-color': '#999',
+                        'background-color': '#ecf0f1',
+                        'border-color': '#7f8c8d',
                         'border-style': 'dashed',
                         'border-width': 2,
                         'font-style': 'italic'
                     }
                 },
 
-                // Edge styles
+                // Hierarchy edges (hidden - tree implied by position)
                 {
-                    selector: 'edge',
+                    selector: 'edge[type="hierarchy"]',
                     style: {
-                        'width': 2,
-                        'target-arrow-shape': 'triangle',
-                        'curve-style': 'bezier',
-                        'arrow-scale': 1.2,
-                        'line-color': '#ccc',
-                        'target-arrow-color': '#ccc'
+                        'display': 'none'
                     }
                 },
+
+                // Dependency edges
                 {
                     selector: 'edge[type="blocked_by"]',
                     style: {
                         'line-color': '#e74c3c',
                         'target-arrow-color': '#e74c3c',
-                        'width': 3
+                        'target-arrow-shape': 'triangle',
+                        'width': 2,
+                        'curve-style': 'bezier'
                     }
                 },
                 {
@@ -584,7 +637,9 @@
                     style: {
                         'line-color': '#f39c12',
                         'target-arrow-color': '#f39c12',
-                        'width': 2
+                        'target-arrow-shape': 'triangle',
+                        'width': 2,
+                        'curve-style': 'bezier'
                     }
                 },
                 {
@@ -592,7 +647,9 @@
                     style: {
                         'line-color': '#27ae60',
                         'target-arrow-color': '#27ae60',
-                        'width': 2
+                        'target-arrow-shape': 'triangle',
+                        'width': 2,
+                        'curve-style': 'bezier'
                     }
                 },
 
@@ -635,17 +692,21 @@
                 }
             ],
 
+            // Layout - dagre for hierarchical tree
             layout: {
                 name: 'dagre',
-                rankDir: 'TB',
-                nodeSep: 60,
-                rankSep: 80,
+                rankDir: 'LR',
+                nodeSep: 25,
+                rankSep: 120,
+                edgeSep: 10,
                 fit: true,
-                padding: 50
+                padding: 50,
+                animate: false,
+                nodeDimensionsIncludeLabels: true
             },
 
             // Interaction options
-            minZoom: 0.3,
+            minZoom: 0.2,
             maxZoom: 3,
             wheelSensitivity: 0.3
         });
@@ -681,21 +742,16 @@
 
             switch(filterType) {
                 case 'blockers':
-                    // Hide feeds_into edges, show only blocked_by and depends_on
                     cy.edges().filter('[type="feeds_into"]').hide();
                     break;
                 case 'enablers':
-                    // Hide blocked_by and depends_on edges, show only feeds_into
                     cy.edges().filter('[type="blocked_by"],[type="depends_on"]').hide();
                     break;
                 case 'all':
-                    // Already showing all
                     break;
             }
 
-            // Hide info panel when filter changes
             infoPanel.style.display = 'none';
-
             cy.endBatch();
         }
 
@@ -710,16 +766,16 @@
             applyFilter('enablers');
         });
 
-        // Node tap handler
-        cy.on('tap', 'node', function(evt) {
+        // Node tap handler (for feature nodes)
+        cy.on('tap', 'node[layer]', function(evt) {
             var node = evt.target;
 
             cy.startBatch();
 
-            // Reset all styles but preserve filter visibility
+            // Reset all styles
             cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight');
 
-            // Re-apply current filter to ensure edge visibility is correct
+            // Re-apply current filter
             cy.edges().show();
             if (currentFilter === 'blockers') {
                 cy.edges().filter('[type="feeds_into"]').hide();
@@ -730,42 +786,35 @@
             // Highlight selected node
             node.addClass('highlighted');
 
-            // Track connected elements for fading
             var connected = node;
-            var blockerNodesCount = 0;
-            var enablerNodesCount = 0;
 
-            // Find blockers (what this node is blocked by / depends on) - only if filter allows
+            // Find blockers
             if (currentFilter === 'all' || currentFilter === 'blockers') {
                 var blockerEdges = node.outgoers('edge').filter('[type="blocked_by"],[type="depends_on"]');
                 var blockerNodes = blockerEdges.targets();
                 blockerEdges.addClass('highlighted');
                 blockerNodes.addClass('blocker-highlight');
                 connected = connected.union(blockerEdges).union(blockerNodes);
-                blockerNodesCount = blockerNodes.length;
             }
 
-            // Find what feeds into this node and what this node feeds into - only if filter allows
+            // Find enablers
             if (currentFilter === 'all' || currentFilter === 'enablers') {
-                // Find what feeds into this node (things that enable this)
                 var enablerEdges = node.incomers('edge').filter('[type="feeds_into"]');
                 var enabledByNodes = enablerEdges.sources();
                 enablerEdges.addClass('highlighted');
                 enabledByNodes.addClass('enabler-highlight');
                 connected = connected.union(enablerEdges).union(enabledByNodes);
 
-                // Also find what this node feeds into (what it enables)
                 var feedsIntoEdges = node.outgoers('edge').filter('[type="feeds_into"]');
                 var feedsIntoNodes = feedsIntoEdges.targets();
                 feedsIntoEdges.addClass('highlighted');
                 feedsIntoNodes.addClass('enabler-highlight');
                 connected = connected.union(feedsIntoEdges).union(feedsIntoNodes);
-
-                enablerNodesCount = feedsIntoNodes.length + enabledByNodes.length;
             }
 
-            // Fade everything not connected (only visible elements)
-            cy.elements(':visible').not(connected).addClass('faded');
+            // Fade non-connected feature nodes
+            cy.nodes('[layer]:visible').not(connected).addClass('faded');
+            cy.edges(':visible').not(connected).addClass('faded');
 
             cy.endBatch();
 
@@ -778,7 +827,6 @@
             infoStatus.textContent = nodeData.status.charAt(0).toUpperCase() + nodeData.status.slice(1);
             infoStatus.className = 'info-value ' + statusClass;
 
-            // Calculate counts based on all relationships, not just filtered
             var allBlockerEdges = node.outgoers('edge').filter('[type="blocked_by"],[type="depends_on"]');
             var allFeedsIntoEdges = node.outgoers('edge').filter('[type="feeds_into"]');
             var allEnabledByEdges = node.incomers('edge').filter('[type="feeds_into"]');
@@ -789,11 +837,10 @@
             infoPanel.style.display = 'block';
         });
 
-        // Background tap to reset (preserves filter state)
+        // Background tap to reset
         cy.on('tap', function(evt) {
             if (evt.target === cy) {
                 cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight');
-                // Re-apply current filter to maintain edge visibility
                 cy.edges().show();
                 if (currentFilter === 'blockers') {
                     cy.edges().filter('[type="feeds_into"]').hide();
@@ -803,16 +850,6 @@
                 infoPanel.style.display = 'none';
             }
         });
-
-        // Run layout after initialization
-        cy.layout({
-            name: 'dagre',
-            rankDir: 'TB',
-            nodeSep: 60,
-            rankSep: 80,
-            fit: true,
-            padding: 50
-        }).run();
     </script>
 </body>
 </html>
