@@ -866,6 +866,7 @@
                     }
                 },
                 // Status distinction via border in revenue mode
+                // Note: Cytoscape supports solid, dotted, dashed, double (but double may render as solid)
                 {
                     selector: 'node[status="live"].revenue-mode',
                     style: {
@@ -877,9 +878,9 @@
                 {
                     selector: 'node[status="blocked"].revenue-mode',
                     style: {
-                        'border-width': 4,
+                        'border-width': 5,
                         'border-color': '#c0392b',
-                        'border-style': 'double'
+                        'border-style': 'dashed'
                     }
                 },
                 {
@@ -887,7 +888,7 @@
                     style: {
                         'border-width': 2,
                         'border-color': '#7f8c8d',
-                        'border-style': 'dashed'
+                        'border-style': 'dotted'
                     }
                 }
             ],
@@ -985,6 +986,14 @@
 
             // Clear any highlights first
             cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight');
+
+            // Reset revenue mode when switching to non-revenue filter
+            if (filterType !== 'revenue') {
+                revenueMode = false;
+                cy.nodes().removeClass('revenue-mode');
+                document.getElementById('revenue-legend').style.display = 'none';
+                document.getElementById('revenue-table').style.display = 'none';
+            }
 
             // Show all elements first
             cy.elements().show();
