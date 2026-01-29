@@ -1,6 +1,7 @@
 # Generated outputs
 output/*
 !output/.gitkeep
+!output/nova-explorer.html
 
 # OS files
 .DS_Store

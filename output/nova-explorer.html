@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova 2.0 Interactive Dependency Explorer</title>
+    <script src="https://unpkg.com/cytoscape@3.33.0/dist/cytoscape.min.js"></script>
+    <script src="https://unpkg.com/dagre@0.7.4/dist/dagre.js"></script>
+    <script src="https://unpkg.com/cytoscape-dagre@2.5.0/cytoscape-dagre.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #1a1a2e;
+            overflow: hidden;
+        }
+
+        #cy {
+            width: 100vw;
+            height: 100vh;
+            background: #1a1a2e;
+        }
+
+        #control-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            max-width: 280px;
+        }
+
+        #control-panel h1 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+
+        #control-panel p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        #info-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            min-width: 220px;
+            max-width: 300px;
+            display: none;
+        }
+
+        #info-panel h2 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 6px;
+        }
+
+        #info-panel .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+
+        #info-panel .info-label {
+            color: #666;
+        }
+
+        #info-panel .info-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        #info-panel .status-live { color: #27ae60; }
+        #info-panel .status-blocked { color: #e74c3c; }
+        #info-panel .status-planned { color: #f39c12; }
+        #info-panel .status-external { color: #999; }
+
+        #legend {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+
+        #legend h3 {
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .legend-section {
+            margin-bottom: 12px;
+        }
+
+        .legend-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .legend-title {
+            font-size: 10px;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 4px;
+            font-size: 11px;
+            color: #555;
+        }
+
+        .legend-node {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            margin-right: 8px;
+            border: 2px solid;
+        }
+
+        .legend-node.live {
+            background: #d4edda;
+            border-color: #27ae60;
+        }
+
+        .legend-node.blocked {
+            background: #ffcccc;
+            border-color: #e74c3c;
+        }
+
+        .legend-node.planned {
+            background: #fff3cd;
+            border-color: #ffc107;
+        }
+
+        .legend-node.external {
+            background: #f5f5f5;
+            border-color: #999;
+            border-style: dashed;
+        }
+
+        .legend-edge {
+            width: 24px;
+            height: 3px;
+            margin-right: 8px;
+            position: relative;
+        }
+
+        .legend-edge::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -3px;
+            border: 4px solid transparent;
+        }
+
+        .legend-edge.blocked-by {
+            background: #e74c3c;
+        }
+
+        .legend-edge.blocked-by::after {
+            border-left-color: #e74c3c;
+        }
+
+        .legend-edge.depends-on {
+            background: #f39c12;
+        }
+
+        .legend-edge.depends-on::after {
+            border-left-color: #f39c12;
+        }
+
+        .legend-edge.feeds-into {
+            background: #27ae60;
+        }
+
+        .legend-edge.feeds-into::after {
+            border-left-color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div id="cy"></div>
+
+    <div id="control-panel">
+        <h1>Nova 2.0 Architecture</h1>
+        <p>Click any node to explore dependencies:</p>
+        <p style="margin-top: 8px;">
+            <strong style="color: #e74c3c;">Red highlight</strong> = What blocks this<br>
+            <strong style="color: #27ae60;">Green highlight</strong> = What this enables
+        </p>
+        <p style="margin-top: 8px; font-size: 11px; color: #999;">
+            Click background to reset view
+        </p>
+    </div>
+
+    <div id="info-panel">
+        <h2 id="info-name">Node Name</h2>
+        <div class="info-row">
+            <span class="info-label">Layer:</span>
+            <span class="info-value" id="info-layer">-</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Status:</span>
+            <span class="info-value" id="info-status">-</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Blockers:</span>
+            <span class="info-value" id="info-blockers">0</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Enables:</span>
+            <span class="info-value" id="info-enables">0</span>
+        </div>
+    </div>
+
+    <div id="legend">
+        <h3>Legend</h3>
+        <div class="legend-section">
+            <div class="legend-title">Node Status</div>
+            <div class="legend-item">
+                <div class="legend-node live"></div>
+                <span>Live</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-node blocked"></div>
+                <span>Blocked</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-node planned"></div>
+                <span>Planned</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-node external"></div>
+                <span>External</span>
+            </div>
+        </div>
+        <div class="legend-section">
+            <div class="legend-title">Edge Types</div>
+            <div class="legend-item">
+                <div class="legend-edge blocked-by"></div>
+                <span>BLOCKED BY</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-edge depends-on"></div>
+                <span>DEPENDS ON</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-edge feeds-into"></div>
+                <span>FEEDS INTO</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Nova 2.0 Architecture Data Model
+        // Extracted from: nova-architecture.md, deps-depends-on.md, deps-feeds-into.md
+
+        var elements = {
+            nodes: [
+                // ========================================
+                // EXTERNAL SYSTEMS
+                // ========================================
+                { data: { id: 'hydration', label: 'Hydration', layer: 'External', status: 'external' } },
+                { data: { id: 'parity', label: 'Parity Primitives', layer: 'External', status: 'external' } },
+                { data: { id: 'legal', label: 'Legal Structure', layer: 'External', status: 'external' } },
+
+                // ========================================
+                // FINANCIAL LAYER - DeFi Corner
+                // ========================================
+                { data: { id: 'swaps', label: 'Swaps', layer: 'Financial', status: 'live' } },
+                { data: { id: 'lending', label: 'Lending', layer: 'Financial', status: 'blocked' } },
+                { data: { id: 'lp', label: 'LP Provision', layer: 'Financial', status: 'blocked' } },
+                { data: { id: 'bridges', label: 'Bridges', layer: 'Financial', status: 'live' } },
+                { data: { id: 'yieldv1', label: 'Yield Optimizer V1', layer: 'Financial', status: 'blocked' } },
+                { data: { id: 'yieldv2', label: 'Yield Optimizer V2', layer: 'Financial', status: 'blocked' } },
+
+                // FINANCIAL LAYER - Staking
+                { data: { id: 'staking', label: 'Staking', layer: 'Financial', status: 'live' } },
+                { data: { id: 'dot-staking', label: 'DOT/KSM Staking', layer: 'Financial', status: 'live' } },
+                { data: { id: 'parachain-staking', label: 'Parachain Staking', layer: 'Financial', status: 'live' } },
+
+                // FINANCIAL LAYER - Payments & Fiat
+                { data: { id: 'onoff-ramps', label: 'On/Off Ramps', layer: 'Financial', status: 'live' } },
+                { data: { id: 'debit-card', label: 'Polkadot Debit Card', layer: 'Financial', status: 'live' } },
+                { data: { id: 'payment-rails', label: 'Payment Rails', layer: 'Financial', status: 'planned' } },
+
+                // FINANCIAL LAYER - Prediction Markets
+                { data: { id: 'shots-f2p', label: 'Nova Shots F2P', layer: 'Financial', status: 'live' } },
+                { data: { id: 'shots-real', label: 'Nova Shots Real-Money', layer: 'Financial', status: 'blocked' } },
+
+                // ========================================
+                // SOCIAL LAYER
+                // ========================================
+                { data: { id: 'chat', label: 'Chat', layer: 'Social', status: 'planned' } },
+                { data: { id: 'contacts', label: 'Contacts', layer: 'Social', status: 'planned' } },
+                { data: { id: 'groups', label: 'Groups', layer: 'Social', status: 'planned' } },
+                { data: { id: 'social-payments', label: 'Social Payments', layer: 'Social', status: 'planned' } },
+
+                // ========================================
+                // IDENTITY LAYER
+                // ========================================
+                { data: { id: 'did', label: 'DID', layer: 'Identity', status: 'planned' } },
+                { data: { id: 'credentials', label: 'Credentials', layer: 'Identity', status: 'planned' } },
+                { data: { id: 'reputation', label: 'Reputation', layer: 'Identity', status: 'planned' } },
+                { data: { id: 'pop', label: 'Proof of Personhood', layer: 'Identity', status: 'planned' } },
+
+                // ========================================
+                // CUSTOMIZATION LAYER
+                // ========================================
+                { data: { id: 'themes', label: 'Wallet Themes', layer: 'Customization', status: 'planned' } },
+                { data: { id: 'profiles', label: 'Profile Customization', layer: 'Customization', status: 'planned' } },
+                { data: { id: 'stickers', label: 'Stickers & Emojis', layer: 'Customization', status: 'planned' } },
+                { data: { id: 'rarity', label: 'Rarity Tiers', layer: 'Customization', status: 'planned' } },
+
+                // ========================================
+                // DISCOVERY LAYER
+                // ========================================
+                { data: { id: 'dapp-browser', label: 'DApp Browser', layer: 'Discovery', status: 'live' } },
+                { data: { id: 'news-feed', label: 'News Feed', layer: 'Discovery', status: 'planned' } },
+                { data: { id: 'alerts', label: 'Alerts & Opportunities', layer: 'Discovery', status: 'live' } },
+                { data: { id: 'banner-ads', label: 'Banner Ads', layer: 'Discovery', status: 'planned' } },
+                { data: { id: 'push-notifs', label: 'Push Notifications', layer: 'Discovery', status: 'live' } },
+                { data: { id: 'asset-screen', label: 'Asset Screen', layer: 'Discovery', status: 'live' } },
+
+                // ========================================
+                // ENTERTAINMENT LAYER
+                // ========================================
+                { data: { id: 'quests', label: 'Quests', layer: 'Entertainment', status: 'planned' } },
+
+                // ========================================
+                // XP SYSTEM
+                // ========================================
+                { data: { id: 'xp-core', label: 'XP Core', layer: 'XP System', status: 'planned' } },
+                { data: { id: 'leaderboards', label: 'Leaderboards', layer: 'XP System', status: 'planned' } },
+                { data: { id: 'partner-tasks', label: 'Partner Task Integration', layer: 'XP System', status: 'planned' } },
+
+                // ========================================
+                // CORE WALLET
+                // ========================================
+                { data: { id: 'account-mgmt', label: 'Account Management', layer: 'Core Wallet', status: 'live' } },
+                { data: { id: 'network-support', label: 'Network Support', layer: 'Core Wallet', status: 'live' } },
+                { data: { id: 'connectivity', label: 'Connectivity', layer: 'Core Wallet', status: 'live' } },
+                { data: { id: 'hardware-wallets', label: 'Hardware Wallets', layer: 'Core Wallet', status: 'live' } },
+                { data: { id: 'governance', label: 'Governance', layer: 'Core Wallet', status: 'live' } },
+                { data: { id: 'address-book', label: 'Address Book', layer: 'Core Wallet', status: 'planned' } },
+                { data: { id: 'multichain-history', label: 'Multi-chain History', layer: 'Core Wallet', status: 'planned' } },
+                { data: { id: 'light-clients', label: 'Light Clients', layer: 'Core Wallet', status: 'planned' } }
+            ],
+
+            edges: [
+                // ========================================
+                // BLOCKED BY / DEPENDS ON RELATIONSHIPS
+                // (from deps-depends-on.md)
+                // ========================================
+
+                // DeFi blocked by Hydration
+                { data: { id: 'e1', source: 'lending', target: 'hydration', type: 'blocked_by' } },
+                { data: { id: 'e2', source: 'lp', target: 'hydration', type: 'blocked_by' } },
+                { data: { id: 'e3', source: 'yieldv1', target: 'hydration', type: 'depends_on' } },
+
+                // Yield V1 requires internal features
+                { data: { id: 'e4', source: 'yieldv1', target: 'swaps', type: 'depends_on' } },
+                { data: { id: 'e5', source: 'yieldv1', target: 'lending', type: 'depends_on' } },
+                { data: { id: 'e6', source: 'yieldv1', target: 'lp', type: 'depends_on' } },
+
+                // Yield V2 requires V1 and bridges
+                { data: { id: 'e7', source: 'yieldv2', target: 'yieldv1', type: 'depends_on' } },
+                { data: { id: 'e8', source: 'yieldv2', target: 'bridges', type: 'depends_on' } },
+
+                // Nova Shots Real-Money blocked by Legal
+                { data: { id: 'e9', source: 'shots-real', target: 'legal', type: 'blocked_by' } },
+
+                // Social Layer depends on Parity
+                { data: { id: 'e10', source: 'chat', target: 'parity', type: 'depends_on' } },
+                { data: { id: 'e11', source: 'contacts', target: 'parity', type: 'depends_on' } },
+                { data: { id: 'e12', source: 'groups', target: 'parity', type: 'depends_on' } },
+
+                // Groups requires DID
+                { data: { id: 'e13', source: 'groups', target: 'did', type: 'depends_on' } },
+
+                // Social Payments depends on Chat + Contacts
+                { data: { id: 'e14', source: 'social-payments', target: 'chat', type: 'depends_on' } },
+                { data: { id: 'e15', source: 'social-payments', target: 'contacts', type: 'depends_on' } },
+
+                // Identity Layer depends on Parity
+                { data: { id: 'e16', source: 'did', target: 'parity', type: 'depends_on' } },
+                { data: { id: 'e17', source: 'credentials', target: 'parity', type: 'depends_on' } },
+                { data: { id: 'e18', source: 'reputation', target: 'parity', type: 'depends_on' } },
+                { data: { id: 'e19', source: 'pop', target: 'parity', type: 'depends_on' } },
+
+                // ========================================
+                // FEEDS INTO / ENABLES RELATIONSHIPS
+                // (from deps-feeds-into.md)
+                // ========================================
+
+                // Nova Shots F2P feeds into monetizable features
+                { data: { id: 'f1', source: 'shots-f2p', target: 'swaps', type: 'feeds_into' } },
+                { data: { id: 'f2', source: 'shots-f2p', target: 'lending', type: 'feeds_into' } },
+                { data: { id: 'f3', source: 'shots-f2p', target: 'staking', type: 'feeds_into' } },
+                { data: { id: 'f4', source: 'shots-f2p', target: 'social-payments', type: 'feeds_into' } },
+                { data: { id: 'f5', source: 'shots-f2p', target: 'yieldv1', type: 'feeds_into' } },
+
+                // Payment Rails feeds into Social Payments
+                { data: { id: 'f6', source: 'payment-rails', target: 'social-payments', type: 'feeds_into' } },
+
+                // Chat enables cosmetics and social payments
+                { data: { id: 'f7', source: 'chat', target: 'themes', type: 'feeds_into' } },
+                { data: { id: 'f8', source: 'chat', target: 'profiles', type: 'feeds_into' } },
+                { data: { id: 'f9', source: 'chat', target: 'stickers', type: 'feeds_into' } },
+
+                // Contacts enables discovery
+                { data: { id: 'f10', source: 'contacts', target: 'dapp-browser', type: 'feeds_into' } },
+
+                // Credentials enables token-gated groups
+                { data: { id: 'f11', source: 'credentials', target: 'groups', type: 'feeds_into' } },
+
+                // XP enables cosmetics, status, and rewards
+                { data: { id: 'f12', source: 'xp-core', target: 'themes', type: 'feeds_into' } },
+                { data: { id: 'f13', source: 'xp-core', target: 'profiles', type: 'feeds_into' } },
+                { data: { id: 'f14', source: 'xp-core', target: 'stickers', type: 'feeds_into' } },
+                { data: { id: 'f15', source: 'xp-core', target: 'leaderboards', type: 'feeds_into' } },
+
+                // Quests part of XP System
+                { data: { id: 'f16', source: 'quests', target: 'xp-core', type: 'feeds_into' } }
+            ]
+        };
+
+        // Initialize Cytoscape
+        var cy = cytoscape({
+            container: document.getElementById('cy'),
+
+            elements: elements,
+
+            style: [
+                // Base node styles
+                {
+                    selector: 'node',
+                    style: {
+                        'label': 'data(label)',
+                        'text-valign': 'center',
+                        'text-halign': 'center',
+                        'font-size': '11px',
+                        'font-weight': '500',
+                        'color': '#333',
+                        'text-outline-color': '#fff',
+                        'text-outline-width': '1px',
+                        'width': 'label',
+                        'height': '32px',
+                        'padding': '12px',
+                        'shape': 'roundrectangle',
+                        'background-color': '#f8f9fa',
+                        'border-width': 2,
+                        'border-color': '#6c757d'
+                    }
+                },
+
+                // Status-based colors
+                {
+                    selector: 'node[status="live"]',
+                    style: {
+                        'background-color': '#d4edda',
+                        'border-color': '#27ae60',
+                        'border-width': 2
+                    }
+                },
+                {
+                    selector: 'node[status="blocked"]',
+                    style: {
+                        'background-color': '#ffcccc',
+                        'border-color': '#e74c3c',
+                        'border-width': 3
+                    }
+                },
+                {
+                    selector: 'node[status="planned"]',
+                    style: {
+                        'background-color': '#fff3cd',
+                        'border-color': '#ffc107',
+                        'border-width': 2
+                    }
+                },
+                {
+                    selector: 'node[status="external"]',
+                    style: {
+                        'background-color': '#f5f5f5',
+                        'border-color': '#999',
+                        'border-style': 'dashed',
+                        'border-width': 2,
+                        'font-style': 'italic'
+                    }
+                },
+
+                // Edge styles
+                {
+                    selector: 'edge',
+                    style: {
+                        'width': 2,
+                        'target-arrow-shape': 'triangle',
+                        'curve-style': 'bezier',
+                        'arrow-scale': 1.2,
+                        'line-color': '#ccc',
+                        'target-arrow-color': '#ccc'
+                    }
+                },
+                {
+                    selector: 'edge[type="blocked_by"]',
+                    style: {
+                        'line-color': '#e74c3c',
+                        'target-arrow-color': '#e74c3c',
+                        'width': 3
+                    }
+                },
+                {
+                    selector: 'edge[type="depends_on"]',
+                    style: {
+                        'line-color': '#f39c12',
+                        'target-arrow-color': '#f39c12',
+                        'width': 2
+                    }
+                },
+                {
+                    selector: 'edge[type="feeds_into"]',
+                    style: {
+                        'line-color': '#27ae60',
+                        'target-arrow-color': '#27ae60',
+                        'width': 2
+                    }
+                },
+
+                // Highlight states
+                {
+                    selector: '.highlighted',
+                    style: {
+                        'border-width': 4,
+                        'border-color': '#3498db'
+                    }
+                },
+                {
+                    selector: '.faded',
+                    style: {
+                        'opacity': 0.15
+                    }
+                },
+                {
+                    selector: '.blocker-highlight',
+                    style: {
+                        'border-color': '#e74c3c',
+                        'border-width': 5,
+                        'background-color': '#ffe0e0'
+                    }
+                },
+                {
+                    selector: '.enabler-highlight',
+                    style: {
+                        'border-color': '#27ae60',
+                        'border-width': 5,
+                        'background-color': '#e0ffe0'
+                    }
+                },
+                {
+                    selector: 'edge.highlighted',
+                    style: {
+                        'width': 4,
+                        'opacity': 1
+                    }
+                }
+            ],
+
+            layout: {
+                name: 'dagre',
+                rankDir: 'TB',
+                nodeSep: 60,
+                rankSep: 80,
+                fit: true,
+                padding: 50
+            },
+
+            // Interaction options
+            minZoom: 0.3,
+            maxZoom: 3,
+            wheelSensitivity: 0.3
+        });
+
+        // Info panel elements
+        var infoPanel = document.getElementById('info-panel');
+        var infoName = document.getElementById('info-name');
+        var infoLayer = document.getElementById('info-layer');
+        var infoStatus = document.getElementById('info-status');
+        var infoBlockers = document.getElementById('info-blockers');
+        var infoEnables = document.getElementById('info-enables');
+
+        // Node tap handler
+        cy.on('tap', 'node', function(evt) {
+            var node = evt.target;
+
+            cy.startBatch();
+
+            // Reset all styles
+            cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight');
+
+            // Highlight selected node
+            node.addClass('highlighted');
+
+            // Find blockers (what this node is blocked by / depends on)
+            var blockerEdges = node.outgoers('edge').filter('[type="blocked_by"],[type="depends_on"]');
+            var blockerNodes = blockerEdges.targets();
+            blockerEdges.addClass('highlighted');
+            blockerNodes.addClass('blocker-highlight');
+
+            // Find what feeds into this node (things that enable this)
+            var enablerEdges = node.incomers('edge').filter('[type="feeds_into"]');
+            var enabledByNodes = enablerEdges.sources();
+            enablerEdges.addClass('highlighted');
+            enabledByNodes.addClass('enabler-highlight');
+
+            // Also find what this node feeds into (what it enables)
+            var feedsIntoEdges = node.outgoers('edge').filter('[type="feeds_into"]');
+            var feedsIntoNodes = feedsIntoEdges.targets();
+            feedsIntoEdges.addClass('highlighted');
+            feedsIntoNodes.addClass('enabler-highlight');
+
+            // Fade everything not connected
+            var connected = node.union(blockerEdges).union(blockerNodes)
+                               .union(enablerEdges).union(enabledByNodes)
+                               .union(feedsIntoEdges).union(feedsIntoNodes);
+            cy.elements().not(connected).addClass('faded');
+
+            cy.endBatch();
+
+            // Update info panel
+            var nodeData = node.data();
+            infoName.textContent = nodeData.label;
+            infoLayer.textContent = nodeData.layer;
+
+            var statusClass = 'status-' + nodeData.status;
+            infoStatus.textContent = nodeData.status.charAt(0).toUpperCase() + nodeData.status.slice(1);
+            infoStatus.className = 'info-value ' + statusClass;
+
+            infoBlockers.textContent = blockerNodes.length;
+            infoEnables.textContent = feedsIntoNodes.length + enabledByNodes.length;
+
+            infoPanel.style.display = 'block';
+        });
+
+        // Background tap to reset
+        cy.on('tap', function(evt) {
+            if (evt.target === cy) {
+                cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight');
+                infoPanel.style.display = 'none';
+            }
+        });
+
+        // Run layout after initialization
+        cy.layout({
+            name: 'dagre',
+            rankDir: 'TB',
+            nodeSep: 60,
+            rankSep: 80,
+            fit: true,
+            padding: 50
+        }).run();
+    </script>
+</body>
+</html>
