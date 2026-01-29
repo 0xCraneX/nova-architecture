@@ -239,6 +239,35 @@
         .legend-edge.feeds-into::after {
             border-left-color: #27ae60;
         }
+
+        #revenue-legend {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #eee;
+        }
+
+        .revenue-tier {
+            display: flex;
+            align-items: center;
+            margin-bottom: 4px;
+            font-size: 11px;
+            color: #555;
+        }
+
+        .revenue-swatch {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            margin-right: 8px;
+            border: 2px solid #333;
+        }
+
+        .revenue-swatch.tier-5 { background: #e74c3c; }
+        .revenue-swatch.tier-4 { background: #f39c12; }
+        .revenue-swatch.tier-3 { background: #f1c40f; }
+        .revenue-swatch.tier-2 { background: #3498db; }
+        .revenue-swatch.tier-1 { background: #bdc3c7; }
     </style>
 </head>
 <body>
@@ -251,6 +280,7 @@
             <button id="filter-all" class="filter-btn active">All</button>
             <button id="filter-blockers" class="filter-btn">Blockers</button>
             <button id="filter-enablers" class="filter-btn">Enablers</button>
+            <button id="filter-revenue" class="filter-btn">Revenue</button>
         </div>
         <p style="margin-top: 10px;">Click any node to explore dependencies:</p>
         <p style="margin-top: 8px;">
@@ -279,6 +309,10 @@
         <div class="info-row">
             <span class="info-label">Enables:</span>
             <span class="info-value" id="info-enables">0</span>
+        </div>
+        <div class="info-row" id="info-revenue-row" style="display: none;">
+            <span class="info-label">Revenue:</span>
+            <span class="info-value" id="info-revenue">-</span>
         </div>
     </div>
 
@@ -316,6 +350,29 @@
             <div class="legend-item">
                 <div class="legend-edge feeds-into"></div>
                 <span>FEEDS INTO</span>
+            </div>
+        </div>
+        <div id="revenue-legend" class="legend-section">
+            <div class="legend-title">Revenue Tiers</div>
+            <div class="revenue-tier">
+                <div class="revenue-swatch tier-5"></div>
+                <span>$$$$$ (Highest)</span>
+            </div>
+            <div class="revenue-tier">
+                <div class="revenue-swatch tier-4"></div>
+                <span>$$$$</span>
+            </div>
+            <div class="revenue-tier">
+                <div class="revenue-swatch tier-3"></div>
+                <span>$$$</span>
+            </div>
+            <div class="revenue-tier">
+                <div class="revenue-swatch tier-2"></div>
+                <span>$$</span>
+            </div>
+            <div class="revenue-tier">
+                <div class="revenue-swatch tier-1"></div>
+                <span>$ (Lowest)</span>
             </div>
         </div>
     </div>
@@ -689,6 +746,70 @@
                         'width': 4,
                         'opacity': 1
                     }
+                },
+
+                // Revenue mode styles - background color by tier
+                {
+                    selector: 'node[revenue=5].revenue-mode',
+                    style: {
+                        'background-color': '#e74c3c'
+                    }
+                },
+                {
+                    selector: 'node[revenue=4].revenue-mode',
+                    style: {
+                        'background-color': '#f39c12'
+                    }
+                },
+                {
+                    selector: 'node[revenue=3].revenue-mode',
+                    style: {
+                        'background-color': '#f1c40f'
+                    }
+                },
+                {
+                    selector: 'node[revenue=2].revenue-mode',
+                    style: {
+                        'background-color': '#3498db'
+                    }
+                },
+                {
+                    selector: 'node[revenue=1].revenue-mode',
+                    style: {
+                        'background-color': '#bdc3c7'
+                    }
+                },
+                {
+                    selector: 'node[revenue=0].revenue-mode, node[!revenue].revenue-mode',
+                    style: {
+                        'background-color': '#ecf0f1',
+                        'opacity': 0.5
+                    }
+                },
+                // Status distinction via border in revenue mode
+                {
+                    selector: 'node[status="live"].revenue-mode',
+                    style: {
+                        'border-width': 3,
+                        'border-color': '#27ae60',
+                        'border-style': 'solid'
+                    }
+                },
+                {
+                    selector: 'node[status="blocked"].revenue-mode',
+                    style: {
+                        'border-width': 4,
+                        'border-color': '#c0392b',
+                        'border-style': 'double'
+                    }
+                },
+                {
+                    selector: 'node[status="planned"].revenue-mode',
+                    style: {
+                        'border-width': 2,
+                        'border-color': '#7f8c8d',
+                        'border-style': 'dashed'
+                    }
                 }
             ],
 
@@ -766,6 +887,49 @@
             applyFilter('enablers');
         });
 
+        // Revenue mode state
+        var revenueMode = false;
+
+        document.getElementById('filter-revenue').addEventListener('click', function() {
+            revenueMode = !revenueMode;
+
+            // Update button states - revenue is exclusive
+            document.querySelectorAll('.filter-btn').forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+
+            if (revenueMode) {
+                this.classList.add('active');
+                currentFilter = 'revenue';
+            } else {
+                document.getElementById('filter-all').classList.add('active');
+                currentFilter = 'all';
+            }
+
+            cy.startBatch();
+
+            // Clear any existing highlights
+            cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight');
+
+            if (revenueMode) {
+                // Enable revenue styling on feature nodes
+                cy.nodes('[layer]').addClass('revenue-mode');
+                // Hide dependency edges for cleaner view
+                cy.edges('[type!="hierarchy"]').hide();
+            } else {
+                // Disable revenue styling
+                cy.nodes().removeClass('revenue-mode');
+                // Show all edges
+                cy.edges().show();
+            }
+
+            cy.endBatch();
+
+            // Toggle revenue legend visibility
+            document.getElementById('revenue-legend').style.display = revenueMode ? 'block' : 'none';
+            infoPanel.style.display = 'none';
+        });
+
         // Node tap handler (for feature nodes)
         cy.on('tap', 'node[layer]', function(evt) {
             var node = evt.target;
@@ -833,6 +997,12 @@
 
             infoBlockers.textContent = allBlockerEdges.targets().length;
             infoEnables.textContent = allFeedsIntoEdges.targets().length + allEnabledByEdges.sources().length;
+
+            // Revenue tier display
+            var revenueValue = nodeData.revenue || 0;
+            var tierSymbols = { 5: '$$$$$', 4: '$$$$', 3: '$$$', 2: '$$', 1: '$', 0: '-' };
+            document.getElementById('info-revenue').textContent = tierSymbols[revenueValue];
+            document.getElementById('info-revenue-row').style.display = revenueMode ? 'block' : 'none';
 
             infoPanel.style.display = 'block';
         });
