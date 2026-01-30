@@ -476,7 +476,7 @@
 
     <script>
         // Nova 2.0 Architecture Data Model
-        // Flat nodes with tree edges (no compound nesting)
+        // Full hierarchy with subcategories matching Markmap depth
 
         var elements = {
             nodes: [
@@ -494,72 +494,114 @@
                 { data: { id: 'layer-xp', label: 'XP System', isLayer: true, layerColor: '#2ecc71' } },
                 { data: { id: 'layer-core', label: 'Core Wallet', isLayer: true, layerColor: '#34495e' } },
 
-                // EXTERNAL SYSTEMS (no direct revenue)
-                { data: { id: 'hydration', label: 'Hydration', layer: 'External', status: 'external', revenue: 0, description: 'Hydration DeFi hub - required for lending and LP.' } },
-                { data: { id: 'parity', label: 'Parity Primitives', layer: 'External', status: 'external', revenue: 0, description: 'Parity primitives for P2P messaging and identity.' } },
-                { data: { id: 'legal', label: 'Legal Structure', layer: 'External', status: 'external', revenue: 0, description: 'Legal entity structure for gambling/predictions.' } },
+                // SUBCATEGORY NODES - Financial Layer
+                { data: { id: 'sub-defi', label: 'DeFi Corner', isSubcategory: true, parentLayer: 'Financial', layerColor: '#e74c3c', description: 'Revenue engine. Hydration dependency caps fee splits.' } },
+                { data: { id: 'sub-staking', label: 'Staking', isSubcategory: true, parentLayer: 'Financial', layerColor: '#e74c3c', description: '3M+ DOT in pools. Zero-fee differentiator.' } },
+                { data: { id: 'sub-payments', label: 'Payments & Fiat', isSubcategory: true, parentLayer: 'Financial', layerColor: '#e74c3c', description: 'On/off ramps and payment rails.' } },
+                { data: { id: 'sub-predictions', label: 'Prediction Markets', isSubcategory: true, parentLayer: 'Financial', layerColor: '#e74c3c', description: 'Highest ceiling. Legal blockers.' } },
 
-                // FINANCIAL LAYER
-                { data: { id: 'swaps', label: 'Swaps', layer: 'Financial', status: 'live', revenue: 3, description: 'Current: ~$2.1M volume/month. Revenue from Hydration referral fees.' } },
-                { data: { id: 'lending', label: 'Lending', layer: 'Financial', status: 'blocked', revenue: 3, description: 'Blocked by Hydration DeFi hub. Enables staking yield strategies.' } },
-                { data: { id: 'lp', label: 'LP Provision', layer: 'Financial', status: 'blocked', revenue: 2, description: 'LP Provision - Blocked by Hydration. Required for Yield V1.' } },
-                { data: { id: 'bridges', label: 'Bridges', layer: 'Financial', status: 'live', revenue: 2, description: 'Cross-chain transfers between Polkadot and external chains.' } },
-                { data: { id: 'yieldv1', label: 'Yield V1', layer: 'Financial', status: 'blocked', revenue: 4, description: 'Aggregated yield from Swaps + Lending + LP. First yield product.' } },
-                { data: { id: 'yieldv2', label: 'Yield V2', layer: 'Financial', status: 'blocked', revenue: 5, description: 'Multi-chain yield aggregation. Highest revenue potential ($$$$$).' } },
-                { data: { id: 'staking', label: 'Staking', layer: 'Financial', status: 'live', revenue: 3, description: 'Native DOT/KSM staking with nomination pools support.' } },
-                { data: { id: 'onoff-ramps', label: 'On/Off Ramps', layer: 'Financial', status: 'live', revenue: 1, description: 'Fiat on/off ramps via third-party integrations.' } },
-                { data: { id: 'debit-card', label: 'Debit Card', layer: 'Financial', status: 'live', revenue: 1, description: 'Crypto debit card for real-world spending.' } },
-                { data: { id: 'payment-rails', label: 'Payment Rails', layer: 'Financial', status: 'planned', revenue: 0, description: 'Planned rails for social payments and B2B transactions.' } },
-                { data: { id: 'shots-f2p', label: 'Nova Shots F2P', layer: 'Financial', status: 'live', revenue: 0, description: 'Free-to-play prediction game. User acquisition funnel.' } },
-                { data: { id: 'shots-real', label: 'Nova Shots Real', layer: 'Financial', status: 'blocked', revenue: 5, description: 'Real-money predictions. Blocked by legal structure. ($$$$$)' } },
+                // SUBCATEGORY NODES - XP System
+                { data: { id: 'sub-xp-mechanics', label: 'Core Mechanics', isSubcategory: true, parentLayer: 'XP System', layerColor: '#2ecc71', description: 'Points, levels, decay, lifetime score.' } },
+                { data: { id: 'sub-xp-sources', label: 'XP Sources', isSubcategory: true, parentLayer: 'XP System', layerColor: '#2ecc71', description: 'What earns XP: staking, trading, social.' } },
+                { data: { id: 'sub-xp-unlocks', label: 'XP Unlocks', isSubcategory: true, parentLayer: 'XP System', layerColor: '#2ecc71', description: 'What XP gets you: cosmetics, status, raffles.' } },
 
-                // SOCIAL LAYER (no direct revenue)
-                { data: { id: 'chat', label: 'Chat', layer: 'Social', status: 'planned', revenue: 0, description: 'P2P encrypted messaging built on Parity primitives.' } },
-                { data: { id: 'contacts', label: 'Contacts', layer: 'Social', status: 'planned', revenue: 0, description: 'On-chain contacts with optional DID linking.' } },
-                { data: { id: 'groups', label: 'Groups', layer: 'Social', status: 'planned', revenue: 0, description: 'Group chats with credential-gated access.' } },
-                { data: { id: 'social-payments', label: 'Social Payments', layer: 'Social', status: 'planned', revenue: 0, description: 'Payments integrated into chat flows.' } },
+                // SUBCATEGORY NODES - Customization Layer
+                { data: { id: 'sub-cosmetics', label: 'Cosmetics', isSubcategory: true, parentLayer: 'Customization', layerColor: '#1abc9c', description: 'Visual customization items.' } },
+                { data: { id: 'sub-acquisition', label: 'Acquisition Paths', isSubcategory: true, parentLayer: 'Customization', layerColor: '#1abc9c', description: 'Earn via XP or purchase directly.' } },
 
-                // IDENTITY LAYER (no direct revenue)
-                { data: { id: 'did', label: 'DID', layer: 'Identity', status: 'planned', revenue: 0, description: 'Decentralized identity anchored on-chain.' } },
-                { data: { id: 'credentials', label: 'Credentials', layer: 'Identity', status: 'planned', revenue: 0, description: 'Verifiable credentials for KYC, membership, access.' } },
-                { data: { id: 'reputation', label: 'Reputation', layer: 'Identity', status: 'planned', revenue: 0, description: 'On-chain reputation scoring.' } },
-                { data: { id: 'pop', label: 'Proof of Personhood', layer: 'Identity', status: 'planned', revenue: 0, description: 'Proof of Personhood for sybil resistance.' } },
+                // EXTERNAL SYSTEMS
+                { data: { id: 'hydration', label: 'Hydration', layer: 'External', status: 'external', revenue: 0, description: 'Hydration DeFi hub - required for lending and LP. Revenue capped by fee split negotiation.' } },
+                { data: { id: 'parity', label: 'Parity Primitives', layer: 'External', status: 'external', revenue: 0, description: 'P2P messaging and identity infrastructure. ~6 months out.' } },
+                { data: { id: 'legal', label: 'Legal Structure', layer: 'External', status: 'external', revenue: 0, description: 'Singapore Ltd, jurisdiction decisions, KYC, geo-blocking.' } },
 
-                // CUSTOMIZATION LAYER (no direct revenue)
-                { data: { id: 'themes', label: 'Themes', layer: 'Customization', status: 'planned', revenue: 0, description: 'Visual themes unlocked through XP.' } },
-                { data: { id: 'profiles', label: 'Profiles', layer: 'Customization', status: 'planned', revenue: 0, description: 'Customizable user profiles.' } },
-                { data: { id: 'stickers', label: 'Stickers', layer: 'Customization', status: 'planned', revenue: 0, description: 'Digital stickers for chat, tradeable.' } },
-                { data: { id: 'rarity', label: 'Rarity Tiers', layer: 'Customization', status: 'planned', revenue: 0, description: 'Tier system for collectibles (Common to Mythic).' } },
+                // FINANCIAL > DEFI CORNER
+                { data: { id: 'swaps', label: 'Swaps', layer: 'Financial', subcategory: 'DeFi Corner', status: 'live', revenue: 3, description: '~$2.1M volume/month, ~$1.3k/month revenue. Potential: batch fee addition like MetaMask = ~$18k/month at 0.85%.' } },
+                { data: { id: 'lending', label: 'Lending/Borrow', layer: 'Financial', subcategory: 'DeFi Corner', status: 'blocked', revenue: 3, description: 'Reskin Hydration lending in Nova UI. Fee on each action. BLOCKED BY Hydration launch timeline.' } },
+                { data: { id: 'lp', label: 'LP Provision', layer: 'Financial', subcategory: 'DeFi Corner', status: 'blocked', revenue: 2, description: 'Reskin Hydration LP provision. Fee on deposits/withdrawals. Question: do mobile users want to LP?' } },
+                { data: { id: 'bridges', label: 'Bridges', layer: 'Financial', subcategory: 'DeFi Corner', status: 'live', revenue: 2, description: 'XCM (410+ routes), Snowbridge, Chainflip, Houdini. Revenue: fee on bridge transactions.' } },
+                { data: { id: 'yieldv1', label: 'Yield V1', layer: 'Financial', subcategory: 'DeFi Corner', status: 'blocked', revenue: 4, description: 'THE INTELLIGENCE LAYER. User gives USDC, Nova scans ALL Polkadot options, recommends best. Performance fee on yield. Ceiling: Polkadot TVL.' } },
+                { data: { id: 'yieldv2', label: 'Yield V2', layer: 'Financial', subcategory: 'DeFi Corner', status: 'blocked', revenue: 5, description: 'Cross-chain yield optimizer. Scans Aave, Curve, Yearn across ALL chains. ESCAPES Hydration dependency. Ceiling: ALL of DeFi.' } },
+
+                // FINANCIAL > STAKING
+                { data: { id: 'dot-staking', label: 'DOT/KSM Staking', layer: 'Financial', subcategory: 'Staking', status: 'live', revenue: 3, description: '3M+ DOT in nomination pools, 3-4 validators. Zero-fee = differentiator. Revenue options: commission, validator routing fees, expand validator set.' } },
+                { data: { id: 'parachain-staking', label: 'Parachain Staking', layer: 'Financial', subcategory: 'Staking', status: 'live', revenue: 1, description: 'Multiple networks. Needs cost review. TODO: remove dead networks, talk to projects about grants.' } },
+
+                // FINANCIAL > PAYMENTS & FIAT
+                { data: { id: 'onoff-ramps', label: 'On/Off Ramps', layer: 'Financial', subcategory: 'Payments & Fiat', status: 'live', revenue: 1, description: 'Partners: Mercuryo, Banxa, MoonPay. Rev-share model. Question: room to renegotiate?' } },
+                { data: { id: 'debit-card', label: 'Debit Card', layer: 'Financial', subcategory: 'Payments & Fiat', status: 'live', revenue: 1, description: 'Polkadot debit card via Mercuryo/Mastercard. EEA only. Revenue: interchange fees.' } },
+                { data: { id: 'payment-rails', label: 'Payment Rails', layer: 'Financial', subcategory: 'Payments & Fiat', status: 'planned', revenue: 1, description: 'Send crypto to anyone. Reframe of Crypto Gifts. Social payments with context.' } },
+
+                // FINANCIAL > PREDICTION MARKETS
+                { data: { id: 'shots-f2p', label: 'Nova Shots F2P', layer: 'Financial', subcategory: 'Prediction Markets', status: 'live', revenue: 0, description: '21k wallets, 2.8M transactions, 89% repeat rate. ~$25k USDC prize pool per event. BLAST partnership ends June 2026. Purpose: user acquisition funnel.' } },
+                { data: { id: 'shots-real', label: 'Nova Shots Real', layer: 'Financial', subcategory: 'Prediction Markets', status: 'blocked', revenue: 5, description: 'HIGHEST CEILING. Convert F2P to real deposits. Trading fees + spread capture + rake. We control pools, fees, experience. BLOCKED BY legal structure.' } },
+
+                // SOCIAL LAYER
+                { data: { id: 'chat', label: 'Chat', layer: 'Social', status: 'planned', revenue: 0, description: 'Encrypted messaging, context-rich (badges, status, cosmetics). ENABLES cosmetics value ("the flex factor").' } },
+                { data: { id: 'contacts', label: 'Contacts', layer: 'Social', status: 'planned', revenue: 0, description: 'On-chain contact book. ENABLES social payments, discovery.' } },
+                { data: { id: 'groups', label: 'Groups', layer: 'Social', status: 'planned', revenue: 0, description: 'Community spaces. Token-gated access requires Identity layer. ENABLES community building, retention.' } },
+                { data: { id: 'social-payments', label: 'Social Payments', layer: 'Social', status: 'planned', revenue: 0, description: 'Send crypto with context. Activity feed like Venmo. "Venmo for crypto". DEPENDS ON Chat + Contacts.' } },
+
+                // IDENTITY LAYER
+                { data: { id: 'did', label: 'DID', layer: 'Identity', status: 'planned', revenue: 0, description: 'Decentralized identity. Own your identity across apps.' } },
+                { data: { id: 'credentials', label: 'Credentials', layer: 'Identity', status: 'planned', revenue: 0, description: 'Verifiable claims. ENABLES token-gated groups.' } },
+                { data: { id: 'reputation', label: 'Reputation', layer: 'Identity', status: 'planned', revenue: 0, description: 'On-chain history builds trust. Portable across ecosystem.' } },
+                { data: { id: 'pop', label: 'Proof of Personhood', layer: 'Identity', status: 'planned', revenue: 0, description: 'Human verification without full KYC. Anti-bot, anti-sybil. ENABLES fair airdrops, trusted interactions.' } },
+
+                // CUSTOMIZATION > COSMETICS
+                { data: { id: 'themes', label: 'Wallet Themes', layer: 'Customization', subcategory: 'Cosmetics', status: 'planned', revenue: 0, description: 'Dark mode variants, color schemes (Polkadot pink, seasonal), partner branded, minimalist vs detailed.' } },
+                { data: { id: 'profiles', label: 'Profile Customization', layer: 'Customization', subcategory: 'Cosmetics', status: 'planned', revenue: 0, description: 'Badges (achievement/status), frames, borders, animated elements, custom backgrounds.' } },
+                { data: { id: 'stickers', label: 'Stickers & Emojis', layer: 'Customization', subcategory: 'Cosmetics', status: 'planned', revenue: 0, description: 'Custom packs (pay to unlock). Sender uses, recipient sees but must pay to use. Viral acquisition mechanic.' } },
+                { data: { id: 'rarity', label: 'Rarity Tiers', layer: 'Customization', subcategory: 'Cosmetics', status: 'planned', revenue: 0, description: 'Common, Rare, Legendary. Time-limited exclusives create urgency.' } },
+
+                // CUSTOMIZATION > ACQUISITION
+                { data: { id: 'earn-xp', label: 'Earn via XP', layer: 'Customization', subcategory: 'Acquisition Paths', status: 'planned', revenue: 0, description: 'Time investment path. Some items XP-only.' } },
+                { data: { id: 'purchase', label: 'Purchase Directly', layer: 'Customization', subcategory: 'Acquisition Paths', status: 'planned', revenue: 2, description: 'Financial investment path. Some items cash-only. Zero marginal cost after creation.' } },
 
                 // DISCOVERY LAYER
-                { data: { id: 'dapp-browser', label: 'DApp Browser', layer: 'Discovery', status: 'live', revenue: 1, description: 'Integrated DApp browser with WalletConnect.' } },
-                { data: { id: 'news-feed', label: 'News Feed', layer: 'Discovery', status: 'planned', revenue: 0, description: 'Curated crypto news and alerts.' } },
-                { data: { id: 'alerts', label: 'Alerts', layer: 'Discovery', status: 'live', revenue: 0, description: 'Price and transaction alerts.' } },
-                { data: { id: 'banner-ads', label: 'Banner Ads', layer: 'Discovery', status: 'planned', revenue: 1, description: 'Sponsored placement revenue stream.' } },
-                { data: { id: 'push-notifs', label: 'Push Notifications', layer: 'Discovery', status: 'live', revenue: 1, description: 'Push notification service with targeting.' } },
-                { data: { id: 'asset-screen', label: 'Asset Screen', layer: 'Discovery', status: 'live', revenue: 1, description: 'Portfolio view with sponsored token listings.' } },
+                { data: { id: 'dapp-browser', label: 'DApp Browser', layer: 'Discovery', status: 'live', revenue: 1, description: '100+ networks. Best Polkadot discoverability. Revenue: sponsored placements, featured badges. TODO: popular section = only revenue-generating dApps.' } },
+                { data: { id: 'news-feed', label: 'News Feed', layer: 'Discovery', status: 'planned', revenue: 0, description: 'Ecosystem news. Daily engagement driver. Partner content opportunities.' } },
+                { data: { id: 'alerts', label: 'Alerts & Opportunities', layer: 'Discovery', status: 'live', revenue: 0, description: 'Price alerts, yield opportunities, governance notifications.' } },
+                { data: { id: 'banner-ads', label: 'Banner Ads', layer: 'Discovery', status: 'planned', revenue: 1, description: 'CPM/CPC model. Promote revenue features internally. Requires analytics to know reach.' } },
+                { data: { id: 'push-notifs', label: 'Push Notifications', layer: 'Discovery', status: 'live', revenue: 1, description: 'Feature promotion, partner announcements (paid). TODO: determine acceptable frequency.' } },
+                { data: { id: 'asset-screen', label: 'Asset Screen', layer: 'Discovery', status: 'live', revenue: 1, description: 'Sponsored token placements. TODO: remove non-beneficial defaults, add more networks button.' } },
 
-                // ENTERTAINMENT LAYER (no direct revenue)
-                { data: { id: 'quests', label: 'Quests', layer: 'Entertainment', status: 'planned', revenue: 0, description: 'Gamified tasks that reward XP.' } },
+                // ENTERTAINMENT LAYER
+                { data: { id: 'quests', label: 'Quests', layer: 'Entertainment', status: 'planned', revenue: 0, description: 'Daily, weekly, tournament/event quests. Part of XP System.' } },
 
-                // XP SYSTEM
-                { data: { id: 'xp-core', label: 'XP Core', layer: 'XP System', status: 'planned', revenue: 0, description: 'Central XP tracking and leveling system.' } },
-                { data: { id: 'leaderboards', label: 'Leaderboards', layer: 'XP System', status: 'planned', revenue: 0, description: 'Competitive rankings across features.' } },
-                { data: { id: 'partner-tasks', label: 'Partner Tasks', layer: 'XP System', status: 'planned', revenue: 2, description: 'Sponsored tasks for B2B revenue ($$).' } },
+                // XP SYSTEM > CORE MECHANICS
+                { data: { id: 'xp-points', label: 'Points/Levels', layer: 'XP System', subcategory: 'Core Mechanics', status: 'planned', revenue: 0, description: 'Visible progression system.' } },
+                { data: { id: 'xp-decay', label: 'Decay (10%/mo)', layer: 'XP System', subcategory: 'Core Mechanics', status: 'planned', revenue: 0, description: 'Keeps users engaged. Cannot hit level and stop.' } },
+                { data: { id: 'xp-lifetime', label: 'Lifetime Score', layer: 'XP System', subcategory: 'Core Mechanics', status: 'planned', revenue: 0, description: 'Permanent. Rewards long-term loyalty. Separate from decaying score.' } },
+
+                // XP SYSTEM > XP SOURCES
+                { data: { id: 'xp-staking', label: 'Staking XP', layer: 'XP System', subcategory: 'XP Sources', status: 'planned', revenue: 0, description: 'Staking earns XP.' } },
+                { data: { id: 'xp-trading', label: 'Trading XP', layer: 'XP System', subcategory: 'XP Sources', status: 'planned', revenue: 0, description: 'Trading/Swaps earn XP.' } },
+                { data: { id: 'xp-defi', label: 'DeFi XP', layer: 'XP System', subcategory: 'XP Sources', status: 'planned', revenue: 0, description: 'DeFi actions earn XP.' } },
+                { data: { id: 'xp-social', label: 'Social XP', layer: 'XP System', subcategory: 'XP Sources', status: 'planned', revenue: 0, description: 'Social actions earn XP (when Social Layer exists).' } },
+                { data: { id: 'xp-referrals', label: 'Referral XP', layer: 'XP System', subcategory: 'XP Sources', status: 'planned', revenue: 0, description: 'Referrals earn XP (with anti-gaming measures).' } },
+
+                // XP SYSTEM > XP UNLOCKS
+                { data: { id: 'xp-cosmetics', label: 'Cosmetics Unlock', layer: 'XP System', subcategory: 'XP Unlocks', status: 'planned', revenue: 0, description: 'Themes, badges, frames, animated items.' } },
+                { data: { id: 'xp-status', label: 'Status Unlock', layer: 'XP System', subcategory: 'XP Unlocks', status: 'planned', revenue: 0, description: 'Leaderboard position, visible rank.' } },
+                { data: { id: 'xp-raffles', label: 'Raffles & Rewards', layer: 'XP System', subcategory: 'XP Unlocks', status: 'planned', revenue: 0, description: 'Prize drawings, airdrops.' } },
+
+                // XP SYSTEM > ENGAGEMENT
+                { data: { id: 'leaderboards', label: 'Leaderboards', layer: 'XP System', status: 'planned', revenue: 0, description: 'Social proof, competition.' } },
+                { data: { id: 'partner-tasks', label: 'Partner Tasks', layer: 'XP System', status: 'planned', revenue: 2, description: 'Partners pay for task inclusion. B2B revenue.' } },
 
                 // CORE WALLET
-                { data: { id: 'account-mgmt', label: 'Account Mgmt', layer: 'Core Wallet', status: 'live', revenue: 0, description: 'Multi-account and derivation path management.' } },
-                { data: { id: 'network-support', label: 'Networks', layer: 'Core Wallet', status: 'live', revenue: 0, description: '50+ chain support including parachains.' } },
-                { data: { id: 'connectivity', label: 'Connectivity', layer: 'Core Wallet', status: 'live', revenue: 0, description: 'WalletConnect v2 and dApp connections.' } },
-                { data: { id: 'hardware-wallets', label: 'Hardware Wallets', layer: 'Core Wallet', status: 'live', revenue: 0, description: 'Ledger, Polkadot Vault, Parity Signer support.' } },
-                { data: { id: 'governance', label: 'Governance', layer: 'Core Wallet', status: 'live', revenue: 1, description: 'On-chain voting for DOT, KSM, parachains.' } },
-                { data: { id: 'address-book', label: 'Address Book', layer: 'Core Wallet', status: 'planned', revenue: 0, description: 'Saved addresses with labels.' } },
-                { data: { id: 'multichain-history', label: 'History', layer: 'Core Wallet', status: 'planned', revenue: 0, description: 'Unified transaction history across chains.' } },
-                { data: { id: 'light-clients', label: 'Light Clients', layer: 'Core Wallet', status: 'planned', revenue: 0, description: 'Smoldot-based light client support.' } }
+                { data: { id: 'account-mgmt', label: 'Account Mgmt', layer: 'Core Wallet', status: 'live', revenue: 0, description: 'Create wallet, import, cloud backup (Google/Apple), multi-account support.' } },
+                { data: { id: 'network-support', label: 'Network Support', layer: 'Core Wallet', status: 'live', revenue: 0, description: '100+ networks (Substrate + EVM). TODO: add popular ETH L2s, feasibility of Solana.' } },
+                { data: { id: 'connectivity', label: 'Connectivity', layer: 'Core Wallet', status: 'live', revenue: 0, description: 'WalletConnect v2, DApp browser integration.' } },
+                { data: { id: 'hardware-wallets', label: 'Hardware Wallets', layer: 'Core Wallet', status: 'live', revenue: 0, description: 'Ledger support, Polkadot Vault integration.' } },
+                { data: { id: 'governance', label: 'Governance', layer: 'Core Wallet', status: 'live', revenue: 1, description: 'Full OpenGov support, voting interface, delegation registry. Potential: premium governance tools.' } },
+                { data: { id: 'address-book', label: 'Address Book', layer: 'Core Wallet', status: 'planned', revenue: 0, description: 'UX improvement.' } },
+                { data: { id: 'multichain-history', label: 'Multi-chain History', layer: 'Core Wallet', status: 'planned', revenue: 0, description: 'UX improvement.' } },
+                { data: { id: 'light-clients', label: 'Light Clients', layer: 'Core Wallet', status: 'planned', revenue: 0, description: 'Trustless, censorship-resistant via Smoldot.' } }
             ],
 
             edges: [
-                // TREE STRUCTURE EDGES (hierarchy)
+                // ROOT TO LAYERS
                 { data: { source: 'nova', target: 'layer-external', type: 'hierarchy' } },
                 { data: { source: 'nova', target: 'layer-financial', type: 'hierarchy' } },
                 { data: { source: 'nova', target: 'layer-social', type: 'hierarchy' } },
@@ -570,39 +612,65 @@
                 { data: { source: 'nova', target: 'layer-xp', type: 'hierarchy' } },
                 { data: { source: 'nova', target: 'layer-core', type: 'hierarchy' } },
 
-                // Layer to features
+                // EXTERNAL LAYER TO FEATURES (direct)
                 { data: { source: 'layer-external', target: 'hydration', type: 'hierarchy' } },
                 { data: { source: 'layer-external', target: 'parity', type: 'hierarchy' } },
                 { data: { source: 'layer-external', target: 'legal', type: 'hierarchy' } },
 
-                { data: { source: 'layer-financial', target: 'swaps', type: 'hierarchy' } },
-                { data: { source: 'layer-financial', target: 'lending', type: 'hierarchy' } },
-                { data: { source: 'layer-financial', target: 'lp', type: 'hierarchy' } },
-                { data: { source: 'layer-financial', target: 'bridges', type: 'hierarchy' } },
-                { data: { source: 'layer-financial', target: 'yieldv1', type: 'hierarchy' } },
-                { data: { source: 'layer-financial', target: 'yieldv2', type: 'hierarchy' } },
-                { data: { source: 'layer-financial', target: 'staking', type: 'hierarchy' } },
-                { data: { source: 'layer-financial', target: 'onoff-ramps', type: 'hierarchy' } },
-                { data: { source: 'layer-financial', target: 'debit-card', type: 'hierarchy' } },
-                { data: { source: 'layer-financial', target: 'payment-rails', type: 'hierarchy' } },
-                { data: { source: 'layer-financial', target: 'shots-f2p', type: 'hierarchy' } },
-                { data: { source: 'layer-financial', target: 'shots-real', type: 'hierarchy' } },
+                // FINANCIAL LAYER TO SUBCATEGORIES
+                { data: { source: 'layer-financial', target: 'sub-defi', type: 'hierarchy' } },
+                { data: { source: 'layer-financial', target: 'sub-staking', type: 'hierarchy' } },
+                { data: { source: 'layer-financial', target: 'sub-payments', type: 'hierarchy' } },
+                { data: { source: 'layer-financial', target: 'sub-predictions', type: 'hierarchy' } },
 
+                // FINANCIAL > DEFI CORNER TO FEATURES
+                { data: { source: 'sub-defi', target: 'swaps', type: 'hierarchy' } },
+                { data: { source: 'sub-defi', target: 'lending', type: 'hierarchy' } },
+                { data: { source: 'sub-defi', target: 'lp', type: 'hierarchy' } },
+                { data: { source: 'sub-defi', target: 'bridges', type: 'hierarchy' } },
+                { data: { source: 'sub-defi', target: 'yieldv1', type: 'hierarchy' } },
+                { data: { source: 'sub-defi', target: 'yieldv2', type: 'hierarchy' } },
+
+                // FINANCIAL > STAKING TO FEATURES
+                { data: { source: 'sub-staking', target: 'dot-staking', type: 'hierarchy' } },
+                { data: { source: 'sub-staking', target: 'parachain-staking', type: 'hierarchy' } },
+
+                // FINANCIAL > PAYMENTS TO FEATURES
+                { data: { source: 'sub-payments', target: 'onoff-ramps', type: 'hierarchy' } },
+                { data: { source: 'sub-payments', target: 'debit-card', type: 'hierarchy' } },
+                { data: { source: 'sub-payments', target: 'payment-rails', type: 'hierarchy' } },
+
+                // FINANCIAL > PREDICTIONS TO FEATURES
+                { data: { source: 'sub-predictions', target: 'shots-f2p', type: 'hierarchy' } },
+                { data: { source: 'sub-predictions', target: 'shots-real', type: 'hierarchy' } },
+
+                // SOCIAL LAYER TO FEATURES (direct)
                 { data: { source: 'layer-social', target: 'chat', type: 'hierarchy' } },
                 { data: { source: 'layer-social', target: 'contacts', type: 'hierarchy' } },
                 { data: { source: 'layer-social', target: 'groups', type: 'hierarchy' } },
                 { data: { source: 'layer-social', target: 'social-payments', type: 'hierarchy' } },
 
+                // IDENTITY LAYER TO FEATURES (direct)
                 { data: { source: 'layer-identity', target: 'did', type: 'hierarchy' } },
                 { data: { source: 'layer-identity', target: 'credentials', type: 'hierarchy' } },
                 { data: { source: 'layer-identity', target: 'reputation', type: 'hierarchy' } },
                 { data: { source: 'layer-identity', target: 'pop', type: 'hierarchy' } },
 
-                { data: { source: 'layer-customization', target: 'themes', type: 'hierarchy' } },
-                { data: { source: 'layer-customization', target: 'profiles', type: 'hierarchy' } },
-                { data: { source: 'layer-customization', target: 'stickers', type: 'hierarchy' } },
-                { data: { source: 'layer-customization', target: 'rarity', type: 'hierarchy' } },
+                // CUSTOMIZATION LAYER TO SUBCATEGORIES
+                { data: { source: 'layer-customization', target: 'sub-cosmetics', type: 'hierarchy' } },
+                { data: { source: 'layer-customization', target: 'sub-acquisition', type: 'hierarchy' } },
 
+                // CUSTOMIZATION > COSMETICS TO FEATURES
+                { data: { source: 'sub-cosmetics', target: 'themes', type: 'hierarchy' } },
+                { data: { source: 'sub-cosmetics', target: 'profiles', type: 'hierarchy' } },
+                { data: { source: 'sub-cosmetics', target: 'stickers', type: 'hierarchy' } },
+                { data: { source: 'sub-cosmetics', target: 'rarity', type: 'hierarchy' } },
+
+                // CUSTOMIZATION > ACQUISITION TO FEATURES
+                { data: { source: 'sub-acquisition', target: 'earn-xp', type: 'hierarchy' } },
+                { data: { source: 'sub-acquisition', target: 'purchase', type: 'hierarchy' } },
+
+                // DISCOVERY LAYER TO FEATURES (direct)
                 { data: { source: 'layer-discovery', target: 'dapp-browser', type: 'hierarchy' } },
                 { data: { source: 'layer-discovery', target: 'news-feed', type: 'hierarchy' } },
                 { data: { source: 'layer-discovery', target: 'alerts', type: 'hierarchy' } },
@@ -610,12 +678,34 @@
                 { data: { source: 'layer-discovery', target: 'push-notifs', type: 'hierarchy' } },
                 { data: { source: 'layer-discovery', target: 'asset-screen', type: 'hierarchy' } },
 
+                // ENTERTAINMENT LAYER TO FEATURES (direct)
                 { data: { source: 'layer-entertainment', target: 'quests', type: 'hierarchy' } },
 
-                { data: { source: 'layer-xp', target: 'xp-core', type: 'hierarchy' } },
+                // XP SYSTEM LAYER TO SUBCATEGORIES
+                { data: { source: 'layer-xp', target: 'sub-xp-mechanics', type: 'hierarchy' } },
+                { data: { source: 'layer-xp', target: 'sub-xp-sources', type: 'hierarchy' } },
+                { data: { source: 'layer-xp', target: 'sub-xp-unlocks', type: 'hierarchy' } },
                 { data: { source: 'layer-xp', target: 'leaderboards', type: 'hierarchy' } },
                 { data: { source: 'layer-xp', target: 'partner-tasks', type: 'hierarchy' } },
 
+                // XP > CORE MECHANICS TO FEATURES
+                { data: { source: 'sub-xp-mechanics', target: 'xp-points', type: 'hierarchy' } },
+                { data: { source: 'sub-xp-mechanics', target: 'xp-decay', type: 'hierarchy' } },
+                { data: { source: 'sub-xp-mechanics', target: 'xp-lifetime', type: 'hierarchy' } },
+
+                // XP > SOURCES TO FEATURES
+                { data: { source: 'sub-xp-sources', target: 'xp-staking', type: 'hierarchy' } },
+                { data: { source: 'sub-xp-sources', target: 'xp-trading', type: 'hierarchy' } },
+                { data: { source: 'sub-xp-sources', target: 'xp-defi', type: 'hierarchy' } },
+                { data: { source: 'sub-xp-sources', target: 'xp-social', type: 'hierarchy' } },
+                { data: { source: 'sub-xp-sources', target: 'xp-referrals', type: 'hierarchy' } },
+
+                // XP > UNLOCKS TO FEATURES
+                { data: { source: 'sub-xp-unlocks', target: 'xp-cosmetics', type: 'hierarchy' } },
+                { data: { source: 'sub-xp-unlocks', target: 'xp-status', type: 'hierarchy' } },
+                { data: { source: 'sub-xp-unlocks', target: 'xp-raffles', type: 'hierarchy' } },
+
+                // CORE WALLET TO FEATURES (direct)
                 { data: { source: 'layer-core', target: 'account-mgmt', type: 'hierarchy' } },
                 { data: { source: 'layer-core', target: 'network-support', type: 'hierarchy' } },
                 { data: { source: 'layer-core', target: 'connectivity', type: 'hierarchy' } },
@@ -649,7 +739,7 @@
                 // FEEDS INTO / ENABLES
                 { data: { source: 'shots-f2p', target: 'swaps', type: 'feeds_into' } },
                 { data: { source: 'shots-f2p', target: 'lending', type: 'feeds_into' } },
-                { data: { source: 'shots-f2p', target: 'staking', type: 'feeds_into' } },
+                { data: { source: 'shots-f2p', target: 'dot-staking', type: 'feeds_into' } },
                 { data: { source: 'shots-f2p', target: 'social-payments', type: 'feeds_into' } },
                 { data: { source: 'shots-f2p', target: 'yieldv1', type: 'feeds_into' } },
                 { data: { source: 'payment-rails', target: 'social-payments', type: 'feeds_into' } },
@@ -658,11 +748,22 @@
                 { data: { source: 'chat', target: 'stickers', type: 'feeds_into' } },
                 { data: { source: 'contacts', target: 'dapp-browser', type: 'feeds_into' } },
                 { data: { source: 'credentials', target: 'groups', type: 'feeds_into' } },
-                { data: { source: 'xp-core', target: 'themes', type: 'feeds_into' } },
-                { data: { source: 'xp-core', target: 'profiles', type: 'feeds_into' } },
-                { data: { source: 'xp-core', target: 'stickers', type: 'feeds_into' } },
-                { data: { source: 'xp-core', target: 'leaderboards', type: 'feeds_into' } },
-                { data: { source: 'quests', target: 'xp-core', type: 'feeds_into' } }
+                { data: { source: 'xp-cosmetics', target: 'themes', type: 'feeds_into' } },
+                { data: { source: 'xp-cosmetics', target: 'profiles', type: 'feeds_into' } },
+                { data: { source: 'xp-cosmetics', target: 'stickers', type: 'feeds_into' } },
+                { data: { source: 'quests', target: 'xp-points', type: 'feeds_into' } },
+                { data: { source: 'xp-staking', target: 'xp-points', type: 'feeds_into' } },
+                { data: { source: 'xp-trading', target: 'xp-points', type: 'feeds_into' } },
+                { data: { source: 'xp-defi', target: 'xp-points', type: 'feeds_into' } },
+                { data: { source: 'xp-social', target: 'xp-points', type: 'feeds_into' } },
+                { data: { source: 'xp-referrals', target: 'xp-points', type: 'feeds_into' } },
+                { data: { source: 'xp-points', target: 'xp-cosmetics', type: 'feeds_into' } },
+                { data: { source: 'xp-points', target: 'xp-status', type: 'feeds_into' } },
+                { data: { source: 'xp-points', target: 'xp-raffles', type: 'feeds_into' } },
+                { data: { source: 'xp-status', target: 'leaderboards', type: 'feeds_into' } },
+                { data: { source: 'earn-xp', target: 'xp-points', type: 'feeds_into' } },
+                { data: { source: 'purchase', target: 'themes', type: 'feeds_into' } },
+                { data: { source: 'purchase', target: 'stickers', type: 'feeds_into' } }
             ]
         };
 

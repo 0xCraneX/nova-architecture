@@ -171,11 +171,12 @@ Plans:
 
 **Rationale:** Polish pass makes sense only after all content exists. Research warns about export fragility (works in editor but breaks in export) and inconsistent styling across views. This phase validates the complete presentation workflow.
 
-**Plans:** 2 plans
+**Plans:** 3 plans
 
 Plans:
-- [ ] 05-01-PLAN.md - Visual overhaul + feature descriptions + timestamp
+- [x] 05-01-PLAN.md - Visual overhaul + feature descriptions + timestamp
 - [ ] 05-02-PLAN.md - PNG/SVG export buttons + Playwright automation + verification
+- [ ] 05-03-PLAN.md - Full subcategory depth matching Markmap hierarchy
 
 ---
 
