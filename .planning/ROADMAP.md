@@ -175,8 +175,8 @@ Plans:
 
 Plans:
 - [x] 05-01-PLAN.md - Visual overhaul + feature descriptions + timestamp
-- [ ] 05-02-PLAN.md - PNG/SVG export buttons + Playwright automation + verification
-- [ ] 05-03-PLAN.md - Full subcategory depth matching Markmap hierarchy
+- [x] 05-02-PLAN.md - PNG/SVG export buttons + Playwright automation + verification
+- [x] 05-03-PLAN.md - Full subcategory depth matching Markmap hierarchy
 
 ---
 
@@ -189,7 +189,7 @@ Plans:
 | 3 | Dependency & Flow Diagrams | Complete | DEP-01, DEP-02, DEP-03, DEP-04, DEP-05 |
 | 3.1 | Interactive Dependency Explorer | Complete | INT-01, INT-02, INT-03, INT-04, INT-05 |
 | 4 | Revenue Visualization | Complete | REV-01, REV-02, REV-03 |
-| 5 | Polish & Export | Pending | CORE-01 |
+| 5 | Polish & Export | Complete | CORE-01 |
 
 ## Coverage Validation
 
@@ -228,4 +228,5 @@ Plans:
 *Phase 3.1 inserted: 2026-01-29 — Interactive Dependency Explorer*
 *Phase 3.1 pivoted: 2026-01-29 — Cytoscape.js → Excalidraw (layout issues)*
 *Phase 4 completed: 2026-01-29 — Revenue heatmap + summary table in Cytoscape*
-*Next: `/gsd:plan-phase 5`*
+*Phase 5 completed: 2026-01-30 — Export capabilities + multi-select + tabbed documentation*
+*All phases complete! Ready for `/gsd:add-phase` or `/gsd:new-milestone`*
