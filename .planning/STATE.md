@@ -9,11 +9,11 @@
 ## Current Position
 
 **Phase:** 5 of 6 (Polish & Export)
-**Plan:** 1 of 3 complete, 2 in progress
+**Plan:** 2 of 3 complete (05-01 done, 05-02 at checkpoint, 05-03 done)
 **Status:** In progress
-**Last activity:** 2026-01-30 - 05-02 at checkpoint, 05-03 data model done (styling pending)
+**Last activity:** 2026-01-30 - Completed 05-03-PLAN.md (subcategory hierarchy depth)
 
-**Progress:** [##########] 95%
+**Progress:** [##########] 97%
 
 ### Phase Goal
 Significantly improve Cytoscape explorer visual quality to Figma/FigJam-level aesthetics, add feature descriptions, and implement presentation-ready exports.
@@ -23,15 +23,16 @@ Significantly improve Cytoscape explorer visual quality to Figma/FigJam-level ae
 2. [x] All feature nodes have descriptions (POLISH-02) - DONE
 3. [x] Legend explains all node statuses, edge types, revenue tiers (POLISH-03) - DONE
 4. [x] Legend includes last updated timestamp (POLISH-04) - DONE
-5. [ ] Export capabilities ready (POLISH-05) - Plan 2
+5. [ ] Export capabilities ready (POLISH-05) - Plan 2 at checkpoint
+6. [x] Full hierarchy depth matching Markmap (POLISH-06) - Plan 3 DONE
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
 | Phases Completed | 5/6 (including 3.1 and Phase 4 complete) |
-| Requirements Completed | 25/26 |
-| Plans Executed | 10 |
+| Requirements Completed | 26/27 |
+| Plans Executed | 11 |
 | Blockers Encountered | 2 (Cytoscape layout - resolved, swim-lane layout - resolved) |
 
 ## Accumulated Context
@@ -61,6 +62,8 @@ Significantly improve Cytoscape explorer visual quality to Figma/FigJam-level ae
 | Dynamic table from node data | generateRevenueTable() creates sorted ranking from cy.nodes() | 04 |
 | Warm-neutral palette for status colors | Soft backgrounds (#e8f5e9, #ffebee, etc.) with strong borders | 05 |
 | Feature descriptions in info panel | Click-to-reveal descriptions provide CEO/COO context | 05 |
+| Subcategory styling: dashed border + 70% opacity | Distinguishes from solid-bordered layers while maintaining color | 05 |
+| Layout: tighter spacing for deeper hierarchy | nodeSep:15, rankSep:80, zoom:0.6 accommodates 4 levels | 05 |
 
 ### Technical Notes
 
@@ -72,8 +75,10 @@ Significantly improve Cytoscape explorer visual quality to Figma/FigJam-level ae
   - Filter toggles: All / Blockers / Enablers / Revenue
   - Click-to-highlight dependencies
   - Revenue heatmap mode with 5-tier coloring
-  - **45+ feature descriptions with info panel display**
+  - **58 feature descriptions with info panel display**
   - **Figma/FigJam-level visual polish**
+  - **4-level hierarchy: Root > Layer > Subcategory > Feature**
+  - **9 subcategories with distinct styling**
 - Excalidraw tree diagrams (output/nova-tree.excalidraw, output/nova-tree-deps.excalidraw)
 - Source markdown in source/ directory
 - Generated outputs in output/ directory
@@ -85,6 +90,7 @@ Significantly improve Cytoscape explorer visual quality to Figma/FigJam-level ae
 - Phase 3.1 completed with Cytoscape explorer as primary deliverable
 - Phase 4 complete: Revenue heatmap toggle and summary table
 - Phase 5 Plan 1 complete: Visual overhaul with descriptions
+- Phase 5 Plan 3 complete: Full subcategory hierarchy depth
 - User decision: "Cytoscape is the real MVP if finetuned"
 
 ### TODOs
@@ -102,34 +108,23 @@ Significantly improve Cytoscape explorer visual quality to Figma/FigJam-level ae
 - [x] Plan Phase 5 (Polish & Export)
 - [x] Execute Phase 5 Plan 1 (Visual overhaul & descriptions) - COMPLETE
 - [ ] Execute Phase 5 Plan 2 (Export capabilities) - AT CHECKPOINT
-- [ ] Execute Phase 5 Plan 3 (Subcategory depth) - DATA MODEL DONE, STYLING PENDING
+- [x] Execute Phase 5 Plan 3 (Subcategory depth) - COMPLETE
 
 ### Blockers
 
 (none)
 
-### Pending Work (05-03)
-
-Subcategory data model added to nova-explorer.html but styling incomplete:
-1. Add `node[?isSubcategory]` style block (dashed border, 70% opacity)
-2. Add tap handler for subcategory nodes (info panel)
-3. Adjust layout params for deeper hierarchy (nodeSep: 15, rankSep: 80, zoom: 0.6)
-4. Update legend with subcategory swatch
-5. Screenshot verification
-
-See: `.planning/phases/05-polish-export/05-03-PLAN.md`
-
 ## Session Continuity
 
 ### Last Session
-**Date:** 2026-01-29
-**Completed:** Phase 5 Plan 1 - Visual overhaul & descriptions
-**Stopped at:** 05-01-PLAN.md complete
+**Date:** 2026-01-30
+**Completed:** Phase 5 Plan 3 - Subcategory hierarchy depth
+**Stopped at:** 05-03-PLAN.md complete
 
 ### Next Session
-**Resume with:** Execute 05-02-PLAN.md (Export capabilities)
-**Context needed:** Visual polish complete, ready for export implementation
+**Resume with:** Continue 05-02-PLAN.md (Export capabilities) from checkpoint
+**Context needed:** Export buttons added, awaiting user verification
 
 ---
 *State initialized: 2026-01-29*
-*Last updated: 2026-01-29*
+*Last updated: 2026-01-30*
