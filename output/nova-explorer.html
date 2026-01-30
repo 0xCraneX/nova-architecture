@@ -815,6 +815,29 @@
                     }
                 },
 
+                // Subcategory nodes - between layer and feature prominence
+                {
+                    selector: 'node[?isSubcategory]',
+                    style: {
+                        'label': 'data(label)',
+                        'text-valign': 'center',
+                        'text-halign': 'center',
+                        'font-size': '13px',
+                        'font-weight': '600',
+                        'color': '#fff',
+                        'width': '120px',
+                        'height': '34px',
+                        'background-color': 'data(layerColor)',
+                        'background-opacity': 0.7,
+                        'border-width': 2,
+                        'border-color': '#444',
+                        'border-style': 'dashed',
+                        'shape': 'roundrectangle',
+                        'corner-radius': 6,
+                        'min-zoomed-font-size': 10
+                    }
+                },
+
                 // Feature nodes (default)
                 {
                     selector: 'node[layer]',
