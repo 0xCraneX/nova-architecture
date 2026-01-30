@@ -1042,15 +1042,15 @@
                 }
             ],
 
-            // Layout - dagre for hierarchical tree
+            // Layout - dagre for hierarchical tree (adjusted for deeper hierarchy)
             layout: {
                 name: 'dagre',
                 rankDir: 'LR',
-                nodeSep: 20,
-                rankSep: 100,
-                edgeSep: 8,
+                nodeSep: 15,      // Tighter (was 20)
+                rankSep: 80,      // Tighter (was 100)
+                edgeSep: 6,       // Tighter (was 8)
                 fit: false,
-                padding: 30,
+                padding: 20,
                 animate: false,
                 nodeDimensionsIncludeLabels: true
             },
@@ -1061,9 +1061,9 @@
             wheelSensitivity: 0.3
         });
 
-        // Set initial view: zoom level that shows readable text, centered on root
+        // Set initial view: zoom level for larger graph with subcategories
         cy.ready(function() {
-            cy.zoom(0.75);  // Readable zoom level
+            cy.zoom(0.6);  // Slightly more zoomed out for deeper hierarchy
             cy.center(cy.$('#nova'));  // Center on root node
         });
 
