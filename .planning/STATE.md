@@ -9,9 +9,9 @@
 ## Current Position
 
 **Phase:** 5 of 6 (Polish & Export)
-**Plan:** 1 of 2 complete
+**Plan:** 1 of 3 complete, 2 in progress
 **Status:** In progress
-**Last activity:** 2026-01-29 - Completed 05-01-PLAN.md (Visual Overhaul & Descriptions)
+**Last activity:** 2026-01-30 - 05-02 at checkpoint, 05-03 data model done (styling pending)
 
 **Progress:** [##########] 95%
 
@@ -101,11 +101,23 @@ Significantly improve Cytoscape explorer visual quality to Figma/FigJam-level ae
 - [x] Execute Phase 4 Plan 2 (Revenue summary table) - COMPLETE
 - [x] Plan Phase 5 (Polish & Export)
 - [x] Execute Phase 5 Plan 1 (Visual overhaul & descriptions) - COMPLETE
-- [ ] Execute Phase 5 Plan 2 (Export capabilities)
+- [ ] Execute Phase 5 Plan 2 (Export capabilities) - AT CHECKPOINT
+- [ ] Execute Phase 5 Plan 3 (Subcategory depth) - DATA MODEL DONE, STYLING PENDING
 
 ### Blockers
 
 (none)
+
+### Pending Work (05-03)
+
+Subcategory data model added to nova-explorer.html but styling incomplete:
+1. Add `node[?isSubcategory]` style block (dashed border, 70% opacity)
+2. Add tap handler for subcategory nodes (info panel)
+3. Adjust layout params for deeper hierarchy (nodeSep: 15, rankSep: 80, zoom: 0.6)
+4. Update legend with subcategory swatch
+5. Screenshot verification
+
+See: `.planning/phases/05-polish-export/05-03-PLAN.md`
 
 ## Session Continuity
 
