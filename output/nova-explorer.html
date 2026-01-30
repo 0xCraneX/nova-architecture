@@ -1377,6 +1377,34 @@
             infoPanel.style.display = 'block';
         });
 
+        // Subcategory tap handler
+        cy.on('tap', 'node[?isSubcategory]', function(evt) {
+            var node = evt.target;
+            var nodeData = node.data();
+
+            infoName.textContent = nodeData.label;
+            infoLayer.textContent = nodeData.parentLayer || '-';
+            infoStatus.textContent = 'Subcategory';
+            infoStatus.className = 'info-value';
+            infoBlockers.textContent = '-';
+            infoEnables.textContent = '-';
+
+            // Hide revenue row for subcategories
+            document.getElementById('info-revenue-row').style.display = 'none';
+
+            // Description handling
+            var descSection = document.getElementById('info-description-section');
+            var descText = document.getElementById('info-description');
+            if (nodeData.description) {
+                descText.textContent = nodeData.description;
+                descSection.style.display = 'block';
+            } else {
+                descSection.style.display = 'none';
+            }
+
+            infoPanel.style.display = 'block';
+        });
+
         // Background tap to reset
         cy.on('tap', function(evt) {
             if (evt.target === cy) {
