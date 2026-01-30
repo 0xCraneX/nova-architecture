@@ -92,44 +92,270 @@
             position: fixed;
             top: 20px;
             right: 20px;
-            background: rgba(255, 255, 255, 0.95);
-            padding: 15px 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.98);
+            padding: 0;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
             z-index: 1000;
-            min-width: 220px;
-            max-width: 300px;
+            min-width: 380px;
+            max-width: 420px;
+            max-height: 85vh;
+            overflow: hidden;
             display: none;
         }
 
+        #info-panel .panel-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 12px 12px 0 0;
+        }
+
         #info-panel h2 {
-            font-size: 14px;
+            font-size: 16px;
+            color: white;
+            margin: 0 0 4px 0;
+            font-weight: 600;
+        }
+
+        #info-panel .panel-subtitle {
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        #info-panel .selection-count {
+            background: #3498db;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-left: 8px;
+        }
+
+        .panel-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .panel-tab {
+            flex: 1;
+            padding: 10px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .panel-tab:hover {
+            background: #e9ecef;
             color: #333;
-            margin-bottom: 10px;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 6px;
+        }
+
+        .panel-tab.active {
+            background: white;
+            color: #3498db;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .panel-content {
+            padding: 16px 20px;
+            overflow-y: auto;
+            max-height: calc(85vh - 140px);
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .info-section {
+            margin-bottom: 16px;
+        }
+
+        .info-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-section-title {
+            font-size: 10px;
+            font-weight: 700;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #eee;
         }
 
         #info-panel .info-row {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             font-size: 12px;
+            line-height: 1.4;
         }
 
         #info-panel .info-label {
             color: #666;
+            flex-shrink: 0;
+            margin-right: 12px;
         }
 
         #info-panel .info-value {
             font-weight: 600;
             color: #333;
+            text-align: right;
+        }
+
+        #info-panel .info-text {
+            font-size: 12px;
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        #info-panel .info-text:last-child {
+            margin-bottom: 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-badge.live { background: #d4edda; color: #155724; }
+        .status-badge.blocked { background: #f8d7da; color: #721c24; }
+        .status-badge.planned { background: #fff3cd; color: #856404; }
+        .status-badge.external { background: #e2e3e5; color: #383d41; }
+
+        .priority-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .priority-badge.p1 { background: #e74c3c; color: white; }
+        .priority-badge.p2 { background: #f39c12; color: white; }
+        .priority-badge.p3 { background: #3498db; color: white; }
+        .priority-badge.p4 { background: #95a5a6; color: white; }
+
+        .risk-item {
+            background: #fff5f5;
+            border-left: 3px solid #e74c3c;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: #444;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            background: #e8f4f8;
+            color: #2980b9;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            margin: 2px 4px 2px 0;
+        }
+
+        .blocker-list, .enabler-list {
+            margin-top: 8px;
+        }
+
+        .blocker-item, .enabler-item {
+            display: flex;
+            align-items: center;
+            padding: 6px 10px;
+            margin-bottom: 4px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .blocker-item {
+            background: #fff5f5;
+            border-left: 3px solid #e74c3c;
+        }
+
+        .blocker-item:hover {
+            background: #ffe8e8;
+        }
+
+        .enabler-item {
+            background: #f0fff4;
+            border-left: 3px solid #27ae60;
+        }
+
+        .enabler-item:hover {
+            background: #dcffe4;
+        }
+
+        /* Multi-select styles */
+        .multi-select-summary {
+            padding: 16px 20px;
+        }
+
+        .selected-nodes-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .selected-node-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .selected-node-item:hover {
+            background: #e9ecef;
+        }
+
+        .selected-node-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .selected-node-layer {
+            font-size: 11px;
+            color: #666;
         }
 
         #info-panel .status-live { color: #27ae60; }
         #info-panel .status-blocked { color: #e74c3c; }
         #info-panel .status-planned { color: #f39c12; }
         #info-panel .status-external { color: #999; }
+
+        /* Selection indicator on canvas */
+        .selected-indicator {
+            font-size: 10px;
+            color: #666;
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
 
         #legend {
             position: fixed;
@@ -356,7 +582,7 @@
             Export SVG
           </button>
         </div>
-        <p style="margin-top: 10px;">Click any node to explore dependencies:</p>
+        <p style="margin-top: 10px;">Click any node to explore dependencies.<br><strong>Ctrl+click</strong> to multi-select.</p>
         <p style="margin-top: 8px;">
             <strong style="color: #e74c3c;">Red highlight</strong> = What blocks this<br>
             <strong style="color: #27ae60;">Green highlight</strong> = What this enables
@@ -367,30 +593,131 @@
     </div>
 
     <div id="info-panel">
-        <h2 id="info-name">Node Name</h2>
-        <div class="info-row">
-            <span class="info-label">Layer:</span>
-            <span class="info-value" id="info-layer">-</span>
+        <!-- Single node view -->
+        <div id="single-node-view">
+            <div class="panel-header">
+                <h2 id="info-name">Node Name</h2>
+                <div class="panel-subtitle">
+                    <span id="info-layer">Layer</span> · <span id="info-subcategory"></span>
+                </div>
+            </div>
+
+            <div class="panel-tabs">
+                <button class="panel-tab active" data-tab="overview">Overview</button>
+                <button class="panel-tab" data-tab="business">Business</button>
+                <button class="panel-tab" data-tab="technical">Technical</button>
+            </div>
+
+            <div class="panel-content">
+                <!-- Overview Tab -->
+                <div id="tab-overview" class="tab-pane active">
+                    <div class="info-section">
+                        <div class="info-row">
+                            <span class="info-label">Status:</span>
+                            <span id="info-status" class="status-badge">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Priority:</span>
+                            <span id="info-priority" class="priority-badge">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Target:</span>
+                            <span class="info-value" id="info-target">-</span>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <div class="info-section-title">Description</div>
+                        <div id="info-description" class="info-text">-</div>
+                    </div>
+
+                    <div class="info-section" id="blockers-section">
+                        <div class="info-section-title">Blocked By (<span id="info-blockers-count">0</span>)</div>
+                        <div id="info-blockers-list" class="blocker-list"></div>
+                    </div>
+
+                    <div class="info-section" id="enablers-section">
+                        <div class="info-section-title">Enables (<span id="info-enables-count">0</span>)</div>
+                        <div id="info-enablers-list" class="enabler-list"></div>
+                    </div>
+                </div>
+
+                <!-- Business Tab -->
+                <div id="tab-business" class="tab-pane">
+                    <div class="info-section">
+                        <div class="info-row">
+                            <span class="info-label">Revenue Tier:</span>
+                            <span class="info-value" id="info-revenue">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Strategic Value:</span>
+                            <span class="info-value" id="info-strategic">-</span>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <div class="info-section-title">Business Context</div>
+                        <div id="info-business-notes" class="info-text">-</div>
+                    </div>
+
+                    <div class="info-section" id="risks-section">
+                        <div class="info-section-title">Risks & Blockers</div>
+                        <div id="info-risks" class="info-text">-</div>
+                    </div>
+                </div>
+
+                <!-- Technical Tab -->
+                <div id="tab-technical" class="tab-pane">
+                    <div class="info-section">
+                        <div class="info-row">
+                            <span class="info-label">Effort:</span>
+                            <span class="info-value" id="info-effort">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Team:</span>
+                            <span class="info-value" id="info-team">-</span>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <div class="info-section-title">Tech Stack</div>
+                        <div id="info-tech-stack"></div>
+                    </div>
+
+                    <div class="info-section">
+                        <div class="info-section-title">Implementation Notes</div>
+                        <div id="info-impl-notes" class="info-text">-</div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="info-row">
-            <span class="info-label">Status:</span>
-            <span class="info-value" id="info-status">-</span>
-        </div>
-        <div class="info-row">
-            <span class="info-label">Blockers:</span>
-            <span class="info-value" id="info-blockers">0</span>
-        </div>
-        <div class="info-row">
-            <span class="info-label">Enables:</span>
-            <span class="info-value" id="info-enables">0</span>
-        </div>
-        <div class="info-row" id="info-revenue-row" style="display: none;">
-            <span class="info-label">Revenue:</span>
-            <span class="info-value" id="info-revenue">-</span>
-        </div>
-        <div id="info-description-section" style="margin-top: 12px; display: none; border-top: 1px solid #eee; padding-top: 10px;">
-            <div class="info-label" style="margin-bottom: 4px;">Description:</div>
-            <div id="info-description" style="font-size: 12px; color: #444; line-height: 1.5;"></div>
+
+        <!-- Multi-select view -->
+        <div id="multi-node-view" style="display: none;">
+            <div class="panel-header">
+                <h2>Multiple Selected <span id="multi-count" class="selection-count">0</span></h2>
+                <div class="panel-subtitle">Ctrl+click to add/remove nodes</div>
+            </div>
+            <div class="multi-select-summary">
+                <div class="info-section">
+                    <div class="info-section-title">Selected Nodes</div>
+                    <div id="selected-nodes-list" class="selected-nodes-list"></div>
+                </div>
+                <div class="info-section" style="margin-top: 16px;">
+                    <div class="info-row">
+                        <span class="info-label">Total Revenue Potential:</span>
+                        <span class="info-value" id="multi-revenue">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Blocked:</span>
+                        <span class="info-value" id="multi-blocked">0</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Live:</span>
+                        <span class="info-value" id="multi-live">0</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -519,16 +846,80 @@
                 { data: { id: 'legal', label: 'Legal Structure', layer: 'External', status: 'external', revenue: 0, description: 'Singapore Ltd, jurisdiction decisions, KYC, geo-blocking.' } },
 
                 // FINANCIAL > DEFI CORNER
-                { data: { id: 'swaps', label: 'Swaps', layer: 'Financial', subcategory: 'DeFi Corner', status: 'live', revenue: 3, description: '~$2.1M volume/month, ~$1.3k/month revenue. Potential: batch fee addition like MetaMask = ~$18k/month at 0.85%.' } },
-                { data: { id: 'lending', label: 'Lending/Borrow', layer: 'Financial', subcategory: 'DeFi Corner', status: 'blocked', revenue: 3, description: 'Reskin Hydration lending in Nova UI. Fee on each action. BLOCKED BY Hydration launch timeline.' } },
-                { data: { id: 'lp', label: 'LP Provision', layer: 'Financial', subcategory: 'DeFi Corner', status: 'blocked', revenue: 2, description: 'Reskin Hydration LP provision. Fee on deposits/withdrawals. Question: do mobile users want to LP?' } },
-                { data: { id: 'bridges', label: 'Bridges', layer: 'Financial', subcategory: 'DeFi Corner', status: 'live', revenue: 2, description: 'XCM (410+ routes), Snowbridge, Chainflip, Houdini. Revenue: fee on bridge transactions.' } },
-                { data: { id: 'yieldv1', label: 'Yield V1', layer: 'Financial', subcategory: 'DeFi Corner', status: 'blocked', revenue: 4, description: 'THE INTELLIGENCE LAYER. User gives USDC, Nova scans ALL Polkadot options, recommends best. Performance fee on yield. Ceiling: Polkadot TVL.' } },
-                { data: { id: 'yieldv2', label: 'Yield V2', layer: 'Financial', subcategory: 'DeFi Corner', status: 'blocked', revenue: 5, description: 'Cross-chain yield optimizer. Scans Aave, Curve, Yearn across ALL chains. ESCAPES Hydration dependency. Ceiling: ALL of DeFi.' } },
+                { data: { id: 'swaps', label: 'Swaps', layer: 'Financial', subcategory: 'DeFi Corner', status: 'live', revenue: 3,
+                    description: '~$2.1M volume/month, ~$1.3k/month revenue. Potential: batch fee addition like MetaMask = ~$18k/month at 0.85%.',
+                    priority: 'P2', targetDate: 'Q1 2026', effort: 'M', team: 'DeFi Squad',
+                    techStack: ['Hydration SDK', 'XCM', 'React Native'],
+                    strategic: 'High',
+                    businessNotes: 'Current revenue: ~$1.3k/month from existing fee structure. MetaMask-style batch fees could 14x revenue to ~$18k/month. Key question: will users accept 0.85% fee when DEX alternatives exist? Competitive analysis needed.',
+                    risks: 'Fee sensitivity - users may switch to direct DEX access. Hydration dependency for liquidity.',
+                    implNotes: 'Batch fee implementation requires smart contract changes. Consider A/B testing fee levels. Need analytics to track conversion impact.'
+                } },
+                { data: { id: 'lending', label: 'Lending/Borrow', layer: 'Financial', subcategory: 'DeFi Corner', status: 'blocked', revenue: 3,
+                    description: 'Reskin Hydration lending in Nova UI. Fee on each action. BLOCKED BY Hydration launch timeline.',
+                    priority: 'P2', targetDate: 'Q2 2026', effort: 'L', team: 'DeFi Squad',
+                    techStack: ['Hydration Lending Protocol', 'React Native', 'Substrate'],
+                    strategic: 'High',
+                    businessNotes: 'Lending is table stakes for DeFi wallet. Revenue model: fee on borrow/repay actions. Market size depends on Polkadot DeFi TVL growth.',
+                    risks: 'Hydration timeline slippage. Smart contract risk exposure. Liquidation UX complexity.',
+                    implNotes: 'UI wrapper around Hydration lending. Need clear risk warnings, health factor display, liquidation alerts.'
+                } },
+                { data: { id: 'lp', label: 'LP Provision', layer: 'Financial', subcategory: 'DeFi Corner', status: 'blocked', revenue: 2,
+                    description: 'Reskin Hydration LP provision. Fee on deposits/withdrawals. Question: do mobile users want to LP?',
+                    priority: 'P3', targetDate: 'Q3 2026', effort: 'M', team: 'DeFi Squad',
+                    techStack: ['Hydration AMM', 'React Native'],
+                    strategic: 'Medium',
+                    businessNotes: 'Uncertain demand from mobile users. LP typically desktop activity. May be differentiator if UX is excellent.',
+                    risks: 'Impermanent loss education burden. Mobile users may not understand LP mechanics.',
+                    implNotes: 'Simplify IL explanation. Consider one-click LP strategies. Integrate with Yield V1 recommendations.'
+                } },
+                { data: { id: 'bridges', label: 'Bridges', layer: 'Financial', subcategory: 'DeFi Corner', status: 'live', revenue: 2,
+                    description: 'XCM (410+ routes), Snowbridge, Chainflip, Houdini. Revenue: fee on bridge transactions.',
+                    priority: 'P2', targetDate: 'Live', effort: 'S', team: 'Infrastructure',
+                    techStack: ['XCM', 'Snowbridge', 'Chainflip API', 'Houdini'],
+                    strategic: 'High',
+                    businessNotes: 'Critical infrastructure - enables cross-chain flows. 410+ XCM routes. Revenue from bridge fee markup. Snowbridge enables ETH ecosystem access.',
+                    risks: 'Bridge security incidents (industry-wide concern). Route maintenance overhead.',
+                    implNotes: 'Monitor bridge health. Auto-disable compromised routes. Consider bridge insurance integration.'
+                } },
+                { data: { id: 'yieldv1', label: 'Yield V1', layer: 'Financial', subcategory: 'DeFi Corner', status: 'blocked', revenue: 4,
+                    description: 'THE INTELLIGENCE LAYER. User gives USDC, Nova scans ALL Polkadot options, recommends best. Performance fee on yield. Ceiling: Polkadot TVL.',
+                    priority: 'P1', targetDate: 'Q2 2026', effort: 'XL', team: 'DeFi Squad + Data',
+                    techStack: ['Hydration', 'Acala', 'Parallel', 'Yield Aggregation Engine', 'Risk Scoring'],
+                    strategic: 'Critical',
+                    businessNotes: 'THE key differentiator. User deposits USDC, Nova finds best yield across all Polkadot DeFi. Performance fee model (% of yield generated). TAM: Polkadot DeFi TVL (~$500M). This is what makes Nova a "super-app" not just a wallet.',
+                    risks: 'Smart contract risk aggregation - if recommended protocol fails, Nova reputation hit. Hydration dependency. Complex risk modeling needed.',
+                    implNotes: 'Build yield aggregation engine. Risk scoring per protocol. Auto-rebalancing logic. Clear risk tiers for users. Start with vetted protocols only.'
+                } },
+                { data: { id: 'yieldv2', label: 'Yield V2', layer: 'Financial', subcategory: 'DeFi Corner', status: 'blocked', revenue: 5,
+                    description: 'Cross-chain yield optimizer. Scans Aave, Curve, Yearn across ALL chains. ESCAPES Hydration dependency. Ceiling: ALL of DeFi.',
+                    priority: 'P1', targetDate: 'Q4 2026', effort: 'XL', team: 'DeFi Squad + Infrastructure',
+                    techStack: ['Multi-chain bridges', 'Aave', 'Curve', 'Yearn', 'Compound', 'Cross-chain messaging'],
+                    strategic: 'Critical',
+                    businessNotes: 'THE MOONSHOT. Extends Yield V1 across ALL chains - Ethereum, Arbitrum, Optimism, etc. TAM: Entire DeFi TVL (~$50B+). Escapes Polkadot ecosystem limits. This is the "super-app" endgame.',
+                    risks: 'Massive complexity. Bridge risks multiply. Regulatory uncertainty on cross-chain yield products. Requires V1 success first.',
+                    implNotes: 'Depends on V1 success. Need robust cross-chain infrastructure. Consider partnerships with existing aggregators (Yearn, etc.). May need dedicated security audits per chain.'
+                } },
 
                 // FINANCIAL > STAKING
-                { data: { id: 'dot-staking', label: 'DOT/KSM Staking', layer: 'Financial', subcategory: 'Staking', status: 'live', revenue: 3, description: '3M+ DOT in nomination pools, 3-4 validators. Zero-fee = differentiator. Revenue options: commission, validator routing fees, expand validator set.' } },
-                { data: { id: 'parachain-staking', label: 'Parachain Staking', layer: 'Financial', subcategory: 'Staking', status: 'live', revenue: 1, description: 'Multiple networks. Needs cost review. TODO: remove dead networks, talk to projects about grants.' } },
+                { data: { id: 'dot-staking', label: 'DOT/KSM Staking', layer: 'Financial', subcategory: 'Staking', status: 'live', revenue: 3,
+                    description: '3M+ DOT in nomination pools, 3-4 validators. Zero-fee = differentiator. Revenue options: commission, validator routing fees, expand validator set.',
+                    priority: 'P2', targetDate: 'Live', effort: 'S', team: 'Staking Squad',
+                    techStack: ['Substrate Staking', 'Nomination Pools', 'Validator Infrastructure'],
+                    strategic: 'High',
+                    businessNotes: '3M+ DOT staked through Nova pools. Current zero-fee strategy drives adoption. Revenue pivot options: (1) Add small commission (risk: user flight), (2) Validator routing fees from projects, (3) Expand to more validators with project partnerships.',
+                    risks: 'Staking rewards compression ecosystem-wide. Commission addition may drive users to competitors.',
+                    implNotes: 'Current focus: maintain zero-fee advantage. Track competitor fee structures. Build validator partnership pipeline.'
+                } },
+                { data: { id: 'parachain-staking', label: 'Parachain Staking', layer: 'Financial', subcategory: 'Staking', status: 'live', revenue: 1,
+                    description: 'Multiple networks. Needs cost review. TODO: remove dead networks, talk to projects about grants.',
+                    priority: 'P4', targetDate: 'Live', effort: 'S', team: 'Staking Squad',
+                    techStack: ['Multi-chain Staking APIs'],
+                    strategic: 'Low',
+                    businessNotes: 'Maintenance mode. Remove dead networks to reduce support burden. Explore grant opportunities from active parachains.',
+                    risks: 'Network deprecation - some parachains may fail. Maintenance cost exceeds revenue.',
+                    implNotes: 'Audit current parachain list. Remove chains with <$10k TVL. Reach out to top 5 parachains for partnership grants.'
+                } },
 
                 // FINANCIAL > PAYMENTS & FIAT
                 { data: { id: 'onoff-ramps', label: 'On/Off Ramps', layer: 'Financial', subcategory: 'Payments & Fiat', status: 'live', revenue: 1, description: 'Partners: Mercuryo, Banxa, MoonPay. Rev-share model. Question: room to renegotiate?' } },
@@ -536,8 +927,24 @@
                 { data: { id: 'payment-rails', label: 'Payment Rails', layer: 'Financial', subcategory: 'Payments & Fiat', status: 'planned', revenue: 1, description: 'Send crypto to anyone. Reframe of Crypto Gifts. Social payments with context.' } },
 
                 // FINANCIAL > PREDICTION MARKETS
-                { data: { id: 'shots-f2p', label: 'Nova Shots F2P', layer: 'Financial', subcategory: 'Prediction Markets', status: 'live', revenue: 0, description: '21k wallets, 2.8M transactions, 89% repeat rate. ~$25k USDC prize pool per event. BLAST partnership ends June 2026. Purpose: user acquisition funnel.' } },
-                { data: { id: 'shots-real', label: 'Nova Shots Real', layer: 'Financial', subcategory: 'Prediction Markets', status: 'blocked', revenue: 5, description: 'HIGHEST CEILING. Convert F2P to real deposits. Trading fees + spread capture + rake. We control pools, fees, experience. BLOCKED BY legal structure.' } },
+                { data: { id: 'shots-f2p', label: 'Nova Shots F2P', layer: 'Financial', subcategory: 'Prediction Markets', status: 'live', revenue: 0,
+                    description: '21k wallets, 2.8M transactions, 89% repeat rate. ~$25k USDC prize pool per event. BLAST partnership ends June 2026. Purpose: user acquisition funnel.',
+                    priority: 'P2', targetDate: 'Live', effort: 'M', team: 'Gaming Squad',
+                    techStack: ['Custom Prediction Engine', 'BLAST API', 'Prize Pool Smart Contracts'],
+                    strategic: 'High',
+                    businessNotes: 'User acquisition engine, not revenue source. 21k wallets, incredible 89% repeat rate. BLAST partnership provides prize pools (~$25k/event). Partnership ends June 2026 - need renewal or alternative.',
+                    risks: 'BLAST partnership end. Prize pool funding post-partnership. Regulatory scrutiny as "gambling-adjacent".',
+                    implNotes: 'Focus on F2P→Real Money conversion funnel. Track cohort retention. Build BLAST relationship for renewal. Explore alternative prize pool sponsors.'
+                } },
+                { data: { id: 'shots-real', label: 'Nova Shots Real', layer: 'Financial', subcategory: 'Prediction Markets', status: 'blocked', revenue: 5,
+                    description: 'HIGHEST CEILING. Convert F2P to real deposits. Trading fees + spread capture + rake. We control pools, fees, experience. BLOCKED BY legal structure.',
+                    priority: 'P1', targetDate: 'Q3 2026', effort: 'XL', team: 'Gaming Squad + Legal',
+                    techStack: ['Prediction Markets Protocol', 'Liquidity Pools', 'Oracle Integration', 'KYC Integration'],
+                    strategic: 'Critical',
+                    businessNotes: 'HIGHEST REVENUE CEILING in entire roadmap. Convert F2P users (89% retention!) to real money. Revenue: trading fees + spread capture + rake on pools. We control the full stack: pools, fees, UX. Polymarket doing $500M+ volume - this is proven market.',
+                    risks: 'LEGAL BLOCKER - Need proper jurisdiction, licensing, KYC. Singapore structure may not permit. May need separate entity. Regulatory landscape evolving rapidly.',
+                    implNotes: 'Blocked until legal structure resolved. Work with legal on jurisdiction analysis. Consider geo-fenced launch (exclude US, etc.). KYC integration required. Start with sports/esports, expand to crypto/politics.'
+                } },
 
                 // SOCIAL LAYER
                 { data: { id: 'chat', label: 'Chat', layer: 'Social', status: 'planned', revenue: 0, description: 'Encrypted messaging, context-rich (badges, status, cosmetics). ENABLES cosmetics value ("the flex factor").' } },
@@ -951,6 +1358,18 @@
                     }
                 },
                 {
+                    selector: '.selected',
+                    style: {
+                        'border-width': 5,
+                        'border-color': '#9b59b6',
+                        'shadow-blur': 15,
+                        'shadow-color': '#9b59b6',
+                        'shadow-opacity': 0.6,
+                        'shadow-offset-x': 0,
+                        'shadow-offset-y': 0
+                    }
+                },
+                {
                     selector: '.faded',
                     style: {
                         'opacity': 0.15
@@ -1293,16 +1712,157 @@
           }
         });
 
-        // Node tap handler (for feature nodes)
-        cy.on('tap', 'node[layer]', function(evt) {
-            var node = evt.target;
+        // Multi-select state
+        var selectedNodes = [];
+        var tierSymbols = { 5: '$$$$$', 4: '$$$$', 3: '$$$', 2: '$$', 1: '$', 0: '-' };
+        var priorityLabels = { 'P1': 'Critical', 'P2': 'High', 'P3': 'Medium', 'P4': 'Low' };
 
+        // Tab switching
+        document.querySelectorAll('.panel-tab').forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.panel-tab').forEach(function(t) { t.classList.remove('active'); });
+                document.querySelectorAll('.tab-pane').forEach(function(p) { p.classList.remove('active'); });
+                this.classList.add('active');
+                document.getElementById('tab-' + this.getAttribute('data-tab')).classList.add('active');
+            });
+        });
+
+        // Update info panel for single node
+        function updateSingleNodePanel(node) {
+            var nodeData = node.data();
+
+            // Show single view, hide multi view
+            document.getElementById('single-node-view').style.display = 'block';
+            document.getElementById('multi-node-view').style.display = 'none';
+
+            // Header
+            document.getElementById('info-name').textContent = nodeData.label;
+            document.getElementById('info-layer').textContent = nodeData.layer || nodeData.parentLayer || '-';
+            document.getElementById('info-subcategory').textContent = nodeData.subcategory || (nodeData.isSubcategory ? 'Subcategory' : '');
+
+            // Overview tab
+            var statusEl = document.getElementById('info-status');
+            statusEl.textContent = nodeData.isSubcategory ? 'Subcategory' : (nodeData.status ? nodeData.status.charAt(0).toUpperCase() + nodeData.status.slice(1) : '-');
+            statusEl.className = 'status-badge ' + (nodeData.status || '');
+
+            var priorityEl = document.getElementById('info-priority');
+            if (nodeData.priority) {
+                priorityEl.textContent = nodeData.priority;
+                priorityEl.className = 'priority-badge ' + nodeData.priority.toLowerCase();
+            } else {
+                priorityEl.textContent = '-';
+                priorityEl.className = 'priority-badge';
+            }
+
+            document.getElementById('info-target').textContent = nodeData.targetDate || '-';
+            document.getElementById('info-description').textContent = nodeData.description || 'No description available.';
+
+            // Blockers list
+            var blockerEdges = node.outgoers('edge').filter('[type="blocked_by"],[type="depends_on"]');
+            var blockerNodes = blockerEdges.targets();
+            document.getElementById('info-blockers-count').textContent = blockerNodes.length;
+
+            var blockerListHtml = '';
+            blockerNodes.forEach(function(n) {
+                blockerListHtml += '<div class="blocker-item" data-node-id="' + n.id() + '">' + n.data('label') + '</div>';
+            });
+            document.getElementById('info-blockers-list').innerHTML = blockerListHtml || '<div style="font-size: 11px; color: #999;">None</div>';
+            document.getElementById('blockers-section').style.display = blockerNodes.length > 0 || nodeData.isSubcategory ? 'block' : 'block';
+
+            // Enablers list
+            var feedsIntoEdges = node.outgoers('edge').filter('[type="feeds_into"]');
+            var feedsIntoNodes = feedsIntoEdges.targets();
+            var enabledByEdges = node.incomers('edge').filter('[type="feeds_into"]');
+            var enabledByNodes = enabledByEdges.sources();
+            var totalEnables = feedsIntoNodes.length + enabledByNodes.length;
+            document.getElementById('info-enables-count').textContent = totalEnables;
+
+            var enablerListHtml = '';
+            feedsIntoNodes.forEach(function(n) {
+                enablerListHtml += '<div class="enabler-item" data-node-id="' + n.id() + '">→ ' + n.data('label') + '</div>';
+            });
+            enabledByNodes.forEach(function(n) {
+                enablerListHtml += '<div class="enabler-item" data-node-id="' + n.id() + '">← ' + n.data('label') + '</div>';
+            });
+            document.getElementById('info-enablers-list').innerHTML = enablerListHtml || '<div style="font-size: 11px; color: #999;">None</div>';
+
+            // Business tab
+            document.getElementById('info-revenue').textContent = tierSymbols[nodeData.revenue || 0];
+            document.getElementById('info-strategic').textContent = nodeData.strategic || '-';
+            document.getElementById('info-business-notes').textContent = nodeData.businessNotes || nodeData.description || 'No business context available.';
+            document.getElementById('info-risks').textContent = nodeData.risks || 'No risks identified.';
+
+            // Technical tab
+            document.getElementById('info-effort').textContent = nodeData.effort || '-';
+            document.getElementById('info-team').textContent = nodeData.team || '-';
+
+            var techStackHtml = '';
+            if (nodeData.techStack && nodeData.techStack.length > 0) {
+                nodeData.techStack.forEach(function(tech) {
+                    techStackHtml += '<span class="tech-tag">' + tech + '</span>';
+                });
+            } else {
+                techStackHtml = '<span style="font-size: 11px; color: #999;">Not specified</span>';
+            }
+            document.getElementById('info-tech-stack').innerHTML = techStackHtml;
+
+            document.getElementById('info-impl-notes').textContent = nodeData.implNotes || 'No implementation notes.';
+
+            // Add click handlers for blocker/enabler items
+            document.querySelectorAll('.blocker-item, .enabler-item').forEach(function(item) {
+                item.addEventListener('click', function() {
+                    var nodeId = this.getAttribute('data-node-id');
+                    var targetNode = cy.getElementById(nodeId);
+                    if (targetNode.length > 0) {
+                        cy.animate({ center: { eles: targetNode }, zoom: 1.2 }, { duration: 300 });
+                        selectedNodes = [targetNode];
+                        updateSingleNodePanel(targetNode);
+                        highlightSelected();
+                    }
+                });
+            });
+
+            infoPanel.style.display = 'block';
+        }
+
+        // Update info panel for multiple nodes
+        function updateMultiNodePanel() {
+            document.getElementById('single-node-view').style.display = 'none';
+            document.getElementById('multi-node-view').style.display = 'block';
+
+            document.getElementById('multi-count').textContent = selectedNodes.length;
+
+            var listHtml = '';
+            var totalRevenue = 0;
+            var blockedCount = 0;
+            var liveCount = 0;
+
+            selectedNodes.forEach(function(node) {
+                var d = node.data();
+                listHtml += '<div class="selected-node-item">' +
+                    '<div><span class="selected-node-name">' + d.label + '</span>' +
+                    '<div class="selected-node-layer">' + (d.layer || d.parentLayer || '') + '</div></div>' +
+                    '<span class="status-badge ' + (d.status || '') + '">' + (d.status || 'N/A') + '</span>' +
+                    '</div>';
+
+                totalRevenue += (d.revenue || 0);
+                if (d.status === 'blocked') blockedCount++;
+                if (d.status === 'live') liveCount++;
+            });
+
+            document.getElementById('selected-nodes-list').innerHTML = listHtml;
+            document.getElementById('multi-revenue').textContent = tierSymbols[Math.min(5, Math.round(totalRevenue / selectedNodes.length))] + ' avg';
+            document.getElementById('multi-blocked').textContent = blockedCount;
+            document.getElementById('multi-live').textContent = liveCount;
+
+            infoPanel.style.display = 'block';
+        }
+
+        // Highlight selected nodes
+        function highlightSelected() {
             cy.startBatch();
+            cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight selected');
 
-            // Reset all styles
-            cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight');
-
-            // Re-apply current filter
             cy.edges().show();
             if (currentFilter === 'blockers') {
                 cy.edges().filter('[type="feeds_into"]').hide();
@@ -1310,109 +1870,104 @@
                 cy.edges().filter('[type="blocked_by"],[type="depends_on"]').hide();
             }
 
-            // Highlight selected node
-            node.addClass('highlighted');
+            var connected = cy.collection();
 
-            var connected = node;
+            selectedNodes.forEach(function(node) {
+                node.addClass('highlighted selected');
+                connected = connected.union(node);
 
-            // Find blockers
-            if (currentFilter === 'all' || currentFilter === 'blockers') {
-                var blockerEdges = node.outgoers('edge').filter('[type="blocked_by"],[type="depends_on"]');
-                var blockerNodes = blockerEdges.targets();
-                blockerEdges.addClass('highlighted');
-                blockerNodes.addClass('blocker-highlight');
-                connected = connected.union(blockerEdges).union(blockerNodes);
+                if (currentFilter === 'all' || currentFilter === 'blockers') {
+                    var blockerEdges = node.outgoers('edge').filter('[type="blocked_by"],[type="depends_on"]');
+                    var blockerNodes = blockerEdges.targets();
+                    blockerEdges.addClass('highlighted');
+                    blockerNodes.addClass('blocker-highlight');
+                    connected = connected.union(blockerEdges).union(blockerNodes);
+                }
+
+                if (currentFilter === 'all' || currentFilter === 'enablers') {
+                    var enablerEdges = node.incomers('edge').filter('[type="feeds_into"]');
+                    var enabledByNodes = enablerEdges.sources();
+                    enablerEdges.addClass('highlighted');
+                    enabledByNodes.addClass('enabler-highlight');
+                    connected = connected.union(enablerEdges).union(enabledByNodes);
+
+                    var feedsIntoEdges = node.outgoers('edge').filter('[type="feeds_into"]');
+                    var feedsIntoNodes = feedsIntoEdges.targets();
+                    feedsIntoEdges.addClass('highlighted');
+                    feedsIntoNodes.addClass('enabler-highlight');
+                    connected = connected.union(feedsIntoEdges).union(feedsIntoNodes);
+                }
+            });
+
+            if (selectedNodes.length > 0) {
+                cy.nodes('[layer]:visible').not(connected).addClass('faded');
+                cy.edges(':visible').not(connected).addClass('faded');
             }
-
-            // Find enablers
-            if (currentFilter === 'all' || currentFilter === 'enablers') {
-                var enablerEdges = node.incomers('edge').filter('[type="feeds_into"]');
-                var enabledByNodes = enablerEdges.sources();
-                enablerEdges.addClass('highlighted');
-                enabledByNodes.addClass('enabler-highlight');
-                connected = connected.union(enablerEdges).union(enabledByNodes);
-
-                var feedsIntoEdges = node.outgoers('edge').filter('[type="feeds_into"]');
-                var feedsIntoNodes = feedsIntoEdges.targets();
-                feedsIntoEdges.addClass('highlighted');
-                feedsIntoNodes.addClass('enabler-highlight');
-                connected = connected.union(feedsIntoEdges).union(feedsIntoNodes);
-            }
-
-            // Fade non-connected feature nodes
-            cy.nodes('[layer]:visible').not(connected).addClass('faded');
-            cy.edges(':visible').not(connected).addClass('faded');
 
             cy.endBatch();
+        }
 
-            // Update info panel
-            var nodeData = node.data();
-            infoName.textContent = nodeData.label;
-            infoLayer.textContent = nodeData.layer;
+        // Node tap handler (for feature nodes)
+        cy.on('tap', 'node[layer]', function(evt) {
+            var node = evt.target;
+            var isCtrlClick = evt.originalEvent && (evt.originalEvent.ctrlKey || evt.originalEvent.metaKey);
 
-            var statusClass = 'status-' + nodeData.status;
-            infoStatus.textContent = nodeData.status.charAt(0).toUpperCase() + nodeData.status.slice(1);
-            infoStatus.className = 'info-value ' + statusClass;
-
-            var allBlockerEdges = node.outgoers('edge').filter('[type="blocked_by"],[type="depends_on"]');
-            var allFeedsIntoEdges = node.outgoers('edge').filter('[type="feeds_into"]');
-            var allEnabledByEdges = node.incomers('edge').filter('[type="feeds_into"]');
-
-            infoBlockers.textContent = allBlockerEdges.targets().length;
-            infoEnables.textContent = allFeedsIntoEdges.targets().length + allEnabledByEdges.sources().length;
-
-            // Revenue tier display
-            var revenueValue = nodeData.revenue || 0;
-            var tierSymbols = { 5: '$$$$$', 4: '$$$$', 3: '$$$', 2: '$$', 1: '$', 0: '-' };
-            document.getElementById('info-revenue').textContent = tierSymbols[revenueValue];
-            document.getElementById('info-revenue-row').style.display = revenueMode ? 'block' : 'none';
-
-            // Description handling
-            var descSection = document.getElementById('info-description-section');
-            var descText = document.getElementById('info-description');
-
-            if (nodeData.description) {
-                descText.textContent = nodeData.description;
-                descSection.style.display = 'block';
+            if (isCtrlClick) {
+                // Multi-select: toggle node in selection
+                var idx = selectedNodes.findIndex(function(n) { return n.id() === node.id(); });
+                if (idx >= 0) {
+                    selectedNodes.splice(idx, 1);
+                } else {
+                    selectedNodes.push(node);
+                }
             } else {
-                descSection.style.display = 'none';
+                // Single select: replace selection
+                selectedNodes = [node];
             }
 
-            infoPanel.style.display = 'block';
+            highlightSelected();
+
+            if (selectedNodes.length === 0) {
+                infoPanel.style.display = 'none';
+            } else if (selectedNodes.length === 1) {
+                updateSingleNodePanel(selectedNodes[0]);
+            } else {
+                updateMultiNodePanel();
+            }
         });
 
         // Subcategory tap handler
         cy.on('tap', 'node[?isSubcategory]', function(evt) {
             var node = evt.target;
-            var nodeData = node.data();
+            var isCtrlClick = evt.originalEvent && (evt.originalEvent.ctrlKey || evt.originalEvent.metaKey);
 
-            infoName.textContent = nodeData.label;
-            infoLayer.textContent = nodeData.parentLayer || '-';
-            infoStatus.textContent = 'Subcategory';
-            infoStatus.className = 'info-value';
-            infoBlockers.textContent = '-';
-            infoEnables.textContent = '-';
-
-            // Hide revenue row for subcategories
-            document.getElementById('info-revenue-row').style.display = 'none';
-
-            // Description handling
-            var descSection = document.getElementById('info-description-section');
-            var descText = document.getElementById('info-description');
-            if (nodeData.description) {
-                descText.textContent = nodeData.description;
-                descSection.style.display = 'block';
+            if (isCtrlClick) {
+                var idx = selectedNodes.findIndex(function(n) { return n.id() === node.id(); });
+                if (idx >= 0) {
+                    selectedNodes.splice(idx, 1);
+                } else {
+                    selectedNodes.push(node);
+                }
             } else {
-                descSection.style.display = 'none';
+                selectedNodes = [node];
             }
 
-            infoPanel.style.display = 'block';
+            highlightSelected();
+
+            if (selectedNodes.length === 0) {
+                infoPanel.style.display = 'none';
+            } else if (selectedNodes.length === 1) {
+                updateSingleNodePanel(selectedNodes[0]);
+            } else {
+                updateMultiNodePanel();
+            }
         });
 
         // Background tap to reset
         cy.on('tap', function(evt) {
             if (evt.target === cy) {
-                cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight');
+                selectedNodes = [];
+                cy.elements().removeClass('highlighted faded blocker-highlight enabler-highlight selected');
                 cy.edges().show();
                 if (currentFilter === 'blockers') {
                     cy.edges().filter('[type="feeds_into"]').hide();
